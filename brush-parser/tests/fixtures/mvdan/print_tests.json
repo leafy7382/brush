@@ -1,0 +1,3543 @@
+{
+  "canonical_sh": "#!/bin/bash\n\n# separate comment\n\n! foo bar >a &\n\nfoo() { bar; }\n\n{\n\tvar1=\"some long value\" # var1 comment\n\tvar2=short             # var2 comment\n}\n\nif foo; then bar; fi\n\nfor foo in a b c; do\n\tbar\ndone\n\ncase $foo in\na) A ;;\nb)\n\tB\n\t;;\nesac\n\nfoo | bar\nfoo &&\n\t$(bar) &&\n\t(more)\n\nfoo 2>&1\nfoo <<-EOF\n\tbar\nEOF\n\n$((3 + 4))\n",
+  "canonical_sh_expected_default": "#!/bin/bash\n\n# separate comment\n\n! foo bar >a &\n\nfoo() { bar; }\n\n{\n\tvar1=\"some long value\" # var1 comment\n\tvar2=short             # var2 comment\n}\n\nif foo; then bar; fi\n\nfor foo in a b c; do\n\tbar\ndone\n\ncase $foo in\na) A ;;\nb)\n\tB\n\t;;\nesac\n\nfoo | bar\nfoo &&\n\t$(bar) &&\n\t(more)\n\nfoo 2>&1\nfoo <<-EOF\n\tbar\nEOF\n\n$((3 + 4))\n",
+  "canonical_sh_expected_minify": "#!/bin/bash\n! foo bar >a&\nfoo(){ bar;}\n{\nvar1=\"some long value\"\nvar2=short\n}\nif foo;then bar;fi\nfor foo in a b c;do\nbar\ndone\ncase $foo in\na)A;;\nb)B\nesac\nfoo|bar\nfoo&&$(bar)&&(more)\nfoo 2>&1\nfoo <<-EOF\n\tbar\nEOF\n$((3+4))\n",
+  "canonical_sh_expected_single_line": "#!/bin/bash\n\n# separate comment\n\n! foo bar >a & foo() { bar; }; { var1=\"some long value\"; # var1 comment\n\tvar2=short # var2 comment\n}; if foo; then bar; fi; for foo in a b c; do bar; done; case $foo in a) A ;; b) B ;; esac; foo | bar; foo && $(bar) && (more); foo 2>&1; foo <<-EOF; $((3 + 4))\n\tbar\nEOF\n",
+  "cases": [
+    {
+      "index": 0,
+      "input": "fo○ b\\år",
+      "expected_default": "fo○ b\\år\n",
+      "expected_minify": "fo○ b\\år\n",
+      "expected_single_line": "fo○ b\\år\n"
+    },
+    {
+      "index": 1,
+      "input": "\"fo○ b\\år\"",
+      "expected_default": "\"fo○ b\\år\"\n",
+      "expected_minify": "\"fo○ b\\år\"\n",
+      "expected_single_line": "\"fo○ b\\år\"\n"
+    },
+    {
+      "index": 2,
+      "input": "'fo○ b\\år'",
+      "expected_default": "'fo○ b\\år'\n",
+      "expected_minify": "'fo○ b\\år'\n",
+      "expected_single_line": "'fo○ b\\år'\n"
+    },
+    {
+      "index": 3,
+      "input": "${a#fo○ b\\år}",
+      "expected_default": "${a#fo○ b\\år}\n",
+      "expected_minify": "${a#fo○ b\\år}\n",
+      "expected_single_line": "${a#fo○ b\\år}\n"
+    },
+    {
+      "index": 4,
+      "input": "#fo○ b\\år",
+      "expected_default": "#fo○ b\\år\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#fo○ b\\år\n"
+    },
+    {
+      "index": 5,
+      "input": "<<EOF\nfo○ b\\år\nEOF",
+      "expected_default": "<<EOF\nfo○ b\\år\nEOF\n",
+      "expected_minify": "<<EOF\nfo○ b\\år\nEOF\n",
+      "expected_single_line": "<<EOF\nfo○ b\\år\nEOF\n"
+    },
+    {
+      "index": 6,
+      "input": "$'○ b\\år'",
+      "expected_default": "$'○ b\\år'\n",
+      "expected_minify": "$'○ b\\år'\n",
+      "expected_single_line": "$'○ b\\år'\n"
+    },
+    {
+      "index": 7,
+      "input": "${a/b//○}",
+      "expected_default": "${a/b//○}\n",
+      "expected_minify": "${a/b//○}\n",
+      "expected_single_line": "${a/b//○}\n"
+    },
+    {
+      "index": 8,
+      "input": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ○",
+      "expected_default": "○\n",
+      "expected_minify": "○\n",
+      "expected_single_line": "○\n"
+    },
+    {
+      "index": 9,
+      "input": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ○",
+      "expected_default": "○\n",
+      "expected_minify": "○\n",
+      "expected_single_line": "○\n"
+    },
+    {
+      "index": 10,
+      "input": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ○",
+      "expected_default": "○\n",
+      "expected_minify": "○\n",
+      "expected_single_line": "○\n"
+    },
+    {
+      "index": 11,
+      "input": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ○",
+      "expected_default": "○\n",
+      "expected_minify": "○\n",
+      "expected_single_line": "○\n"
+    },
+    {
+      "index": 12,
+      "input": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              >(a)",
+      "expected_default": ">(a)\n",
+      "expected_minify": ">(a)\n",
+      "expected_single_line": ">(a)\n"
+    },
+    {
+      "index": 13,
+      "input": "a                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \\\nb",
+      "expected_default": "a \\\n\tb\n",
+      "expected_minify": "a \\\nb\n",
+      "expected_single_line": "a b\n"
+    },
+    {
+      "index": 14,
+      "input": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ${a/b//○}",
+      "expected_default": "${a/b//○}\n",
+      "expected_minify": "${a/b//○}\n",
+      "expected_single_line": "${a/b//○}\n"
+    },
+    {
+      "index": 15,
+      "input": "a                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                b",
+      "expected_default": "a b\n",
+      "expected_minify": "a b\n",
+      "expected_single_line": "a b\n"
+    },
+    {
+      "index": 16,
+      "input": "a                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \nb",
+      "expected_default": "a\nb\n",
+      "expected_minify": "a\nb\n",
+      "expected_single_line": "a; b\n"
+    },
+    {
+      "index": 17,
+      "input": "foo; bar",
+      "expected_default": "foo\nbar\n",
+      "expected_minify": "foo\nbar\n",
+      "expected_single_line": "foo; bar\n"
+    },
+    {
+      "index": 18,
+      "input": "main \"$@\"; exit $?",
+      "expected_default": "main \"$@\"; exit $?\n",
+      "expected_minify": "main \"$@\"\nexit $?\n",
+      "expected_single_line": "main \"$@\"; exit $?\n"
+    },
+    {
+      "index": 19,
+      "input": "a=$1; shift",
+      "expected_default": "a=$1; shift\n",
+      "expected_minify": "a=$1\nshift\n",
+      "expected_single_line": "a=$1; shift\n"
+    },
+    {
+      "index": 20,
+      "input": "foo; return $?",
+      "expected_default": "foo; return $?\n",
+      "expected_minify": "foo\nreturn $?\n",
+      "expected_single_line": "foo; return $?\n"
+    },
+    {
+      "index": 21,
+      "input": "foo; break",
+      "expected_default": "foo; break\n",
+      "expected_minify": "foo\nbreak\n",
+      "expected_single_line": "foo; break\n"
+    },
+    {
+      "index": 22,
+      "input": "foo; continue",
+      "expected_default": "foo; continue\n",
+      "expected_minify": "foo\ncontinue\n",
+      "expected_single_line": "foo; continue\n"
+    },
+    {
+      "index": 23,
+      "input": "foo; ! exit 1",
+      "expected_default": "foo; ! exit 1\n",
+      "expected_minify": "foo\n! exit 1\n",
+      "expected_single_line": "foo; ! exit 1\n"
+    },
+    {
+      "index": 24,
+      "input": "foo & exit 1",
+      "expected_default": "foo & exit 1\n",
+      "expected_minify": "foo&\nexit 1\n",
+      "expected_single_line": "foo & exit 1\n"
+    },
+    {
+      "index": 25,
+      "input": "{ echo $(a &); }",
+      "expected_default": "{ echo $(a &); }\n",
+      "expected_minify": "{ echo $(a&);}\n",
+      "expected_single_line": "{ echo $(a &); }\n"
+    },
+    {
+      "index": 26,
+      "input": "{ echo >$(a &); }",
+      "expected_default": "{ echo >$(a &); }\n",
+      "expected_minify": "{ echo >$(a&);}\n",
+      "expected_single_line": "{ echo >$(a &); }\n"
+    },
+    {
+      "index": 27,
+      "input": "for f in $(a &); do b; done",
+      "expected_default": "for f in $(a &); do b; done\n",
+      "expected_minify": "for f in $(a&);do b;done\n",
+      "expected_single_line": "for f in $(a &); do b; done\n"
+    },
+    {
+      "index": 28,
+      "input": "select f in <(a &); do b; done",
+      "expected_default": "select f in <(a &); do b; done\n",
+      "expected_minify": "select f in <(a&);do b;done\n",
+      "expected_single_line": "select f in <(a &); do b; done\n"
+    },
+    {
+      "index": 29,
+      "input": "echo $((x))<(a) `b`<(c)",
+      "expected_default": "echo $((x))<(a) $(b)<(c)\n",
+      "expected_minify": "echo $((x))<(a) $(b)<(c)\n",
+      "expected_single_line": "echo $((x))<(a) $(b)<(c)\n"
+    },
+    {
+      "index": 30,
+      "input": "echo 2> <(a)<(b)<(c) d",
+      "expected_default": "echo 2> <(a)<(b)<(c) d\n",
+      "expected_minify": "echo 2> <(a)<(b)<(c) d\n",
+      "expected_single_line": "echo 2> <(a)<(b)<(c) d\n"
+    },
+    {
+      "index": 31,
+      "input": "a=([1]=<(b) [2]=<(c))",
+      "expected_default": "a=([1]=<(b) [2]=<(c))\n",
+      "expected_minify": "a=([1]=<(b) [2]=<(c))\n",
+      "expected_single_line": "a=([1]=<(b) [2]=<(c))\n"
+    },
+    {
+      "index": 32,
+      "input": "declare a[1]=<(b)",
+      "expected_default": "declare a[1]=<(b)\n",
+      "expected_minify": "declare a[1]=<(b)\n",
+      "expected_single_line": "declare a[1]=<(b)\n"
+    },
+    {
+      "index": 33,
+      "input": "[[ ! <(a)<(b) =~ c ]]",
+      "expected_default": "[[ ! <(a)<(b) =~ c ]]\n",
+      "expected_minify": "[[ ! <(a)<(b) =~ c ]]\n",
+      "expected_single_line": "[[ ! <(a)<(b) =~ c ]]\n"
+    },
+    {
+      "index": 34,
+      "input": "case $(a)<(b) in c) d ;; esac",
+      "expected_default": "case $(a)<(b) in c) d ;; esac\n",
+      "expected_minify": "case $(a)<(b) in c)d;esac\n",
+      "expected_single_line": "case $(a)<(b) in c) d ;; esac\n"
+    },
+    {
+      "index": 35,
+      "input": "for f in x; do case a in b) c ;; esac; done",
+      "expected_default": "for f in x; do case a in b) c ;; esac; done\n",
+      "expected_minify": "for f in x;do case a in b)c;esac;done\n",
+      "expected_single_line": "for f in x; do case a in b) c ;; esac; done\n"
+    },
+    {
+      "index": 36,
+      "input": "cat <<DOC; exit 1\nbody\nDOC",
+      "expected_default": "cat <<DOC; exit 1\nbody\nDOC\n",
+      "expected_minify": "cat <<DOC\nbody\nDOC\nexit 1\n",
+      "expected_single_line": "cat <<DOC; exit 1\nbody\nDOC\n"
+    },
+    {
+      "index": 37,
+      "input": "foo; exit 1; bar",
+      "expected_default": "foo; exit 1\nbar\n",
+      "expected_minify": "foo\nexit 1\nbar\n",
+      "expected_single_line": "foo; exit 1; bar\n"
+    },
+    {
+      "index": 38,
+      "input": "if a; then b; exit 1; fi",
+      "expected_default": "if a; then\n\tb; exit 1\nfi\n",
+      "expected_minify": "if a;then\nb\nexit 1\nfi\n",
+      "expected_single_line": "if a; then b; exit 1; fi\n"
+    },
+    {
+      "index": 39,
+      "input": "foo || { echo err; exit 1; }",
+      "expected_default": "foo || {\n\techo err; exit 1\n}\n",
+      "expected_minify": "foo||{\necho err\nexit 1\n}\n",
+      "expected_single_line": "foo || { echo err; exit 1; }\n"
+    },
+    {
+      "index": 40,
+      "input": "case $1 in\n-v) x=1; break ;;\nesac",
+      "expected_default": "case $1 in\n-v)\n\tx=1; break\n\t;;\nesac\n",
+      "expected_minify": "case $1 in\n-v)x=1\nbreak\nesac\n",
+      "expected_single_line": "case $1 in -v) x=1; break ;; esac\n"
+    },
+    {
+      "index": 41,
+      "input": "exit 1; foo",
+      "expected_default": "exit 1\nfoo\n",
+      "expected_minify": "exit 1\nfoo\n",
+      "expected_single_line": "exit 1; foo\n"
+    },
+    {
+      "index": 42,
+      "input": "foo; \"exit\" 1",
+      "expected_default": "foo\n\"exit\" 1\n",
+      "expected_minify": "foo\n\"exit\" 1\n",
+      "expected_single_line": "foo; \"exit\" 1\n"
+    },
+    {
+      "index": 43,
+      "input": "foo; exit=1",
+      "expected_default": "foo\nexit=1\n",
+      "expected_minify": "foo\nexit=1\n",
+      "expected_single_line": "foo; exit=1\n"
+    },
+    {
+      "index": 44,
+      "input": "foo\nexit 1",
+      "expected_default": "foo\nexit 1\n",
+      "expected_minify": "foo\nexit 1\n",
+      "expected_single_line": "foo; exit 1\n"
+    },
+    {
+      "index": 45,
+      "input": "foo\n\n\nbar",
+      "expected_default": "foo\n\nbar\n",
+      "expected_minify": "foo\nbar\n",
+      "expected_single_line": "foo; bar\n"
+    },
+    {
+      "index": 46,
+      "input": "foo\n\n",
+      "expected_default": "foo\n",
+      "expected_minify": "foo\n",
+      "expected_single_line": "foo\n"
+    },
+    {
+      "index": 47,
+      "input": "\n\nfoo",
+      "expected_default": "foo\n",
+      "expected_minify": "foo\n",
+      "expected_single_line": "foo\n"
+    },
+    {
+      "index": 48,
+      "input": "# foo \n # bar\t",
+      "expected_default": "# foo\n# bar\n",
+      "expected_minify": "\n",
+      "expected_single_line": "# foo\n# bar\n"
+    },
+    {
+      "index": 49,
+      "input": "#",
+      "expected_default": "#\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#\n"
+    },
+    {
+      "index": 50,
+      "input": "#c1\\\n#c2",
+      "expected_default": "#c1\\\n#c2\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#c1\\\n#c2\n"
+    },
+    {
+      "index": 51,
+      "input": "#\\\n#",
+      "expected_default": "#\\\n#\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#\\\n#\n"
+    },
+    {
+      "index": 52,
+      "input": "#\\\r\n#",
+      "expected_default": "#\\\n#\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#\\\n#\n"
+    },
+    {
+      "index": 53,
+      "input": "foo #\\\r\nbar",
+      "expected_default": "foo #\\\nbar\n",
+      "expected_minify": "foo\nbar\n",
+      "expected_single_line": "foo; #\\\nbar\n"
+    },
+    {
+      "index": 54,
+      "input": "{\n\tfoo\n\t# bar \\\n}",
+      "expected_default": "{\n\tfoo\n\t# bar \\\n}\n",
+      "expected_minify": "{\nfoo\n}\n",
+      "expected_single_line": "{ foo\n\t# bar \\\n}\n"
+    },
+    {
+      "index": 55,
+      "input": "time # c",
+      "expected_default": "time # c\n",
+      "expected_minify": "time\n",
+      "expected_single_line": "time # c\n"
+    },
+    {
+      "index": 56,
+      "input": "{\n\ttime # c\n}",
+      "expected_default": "{\n\ttime # c\n}\n",
+      "expected_minify": "{\ntime\n}\n",
+      "expected_single_line": "{ time # c\n}\n"
+    },
+    {
+      "index": 57,
+      "input": "foo\\\\\nbar",
+      "expected_default": "foo\\\\\nbar\n",
+      "expected_minify": "foo\\\\\nbar\n",
+      "expected_single_line": "foo\\\\; bar\n"
+    },
+    {
+      "index": 58,
+      "input": "a=b # inline\nbar",
+      "expected_default": "a=b # inline\nbar\n",
+      "expected_minify": "a=b\nbar\n",
+      "expected_single_line": "a=b; # inline\nbar\n"
+    },
+    {
+      "index": 59,
+      "input": "a=$(b) # inline",
+      "expected_default": "a=$(b) # inline\n",
+      "expected_minify": "a=$(b)\n",
+      "expected_single_line": "a=$(b) # inline\n"
+    },
+    {
+      "index": 60,
+      "input": "foo # inline\n# after",
+      "expected_default": "foo # inline\n# after\n",
+      "expected_minify": "foo\n",
+      "expected_single_line": "foo # inline\n# after\n"
+    },
+    {
+      "index": 61,
+      "input": "$(a) $(b)",
+      "expected_default": "$(a) $(b)\n",
+      "expected_minify": "$(a) $(b)\n",
+      "expected_single_line": "$(a) $(b)\n"
+    },
+    {
+      "index": 62,
+      "input": "if a\nthen\n\tb\nfi",
+      "expected_default": "if a; then\n\tb\nfi\n",
+      "expected_minify": "if a;then\nb\nfi\n",
+      "expected_single_line": "if a; then b; fi\n"
+    },
+    {
+      "index": 63,
+      "input": "if a; then\n\tb\nelse\n\tc\nfi",
+      "expected_default": "if a; then\n\tb\nelse\n\tc\nfi\n",
+      "expected_minify": "if a;then\nb\nelse\nc\nfi\n",
+      "expected_single_line": "if a; then b; else c; fi\n"
+    },
+    {
+      "index": 64,
+      "input": "if a; then b\nelse c\nfi",
+      "expected_default": "if a; then\n\tb\nelse\n\tc\nfi\n",
+      "expected_minify": "if a;then\nb\nelse\nc\nfi\n",
+      "expected_single_line": "if a; then b; else c; fi\n"
+    },
+    {
+      "index": 65,
+      "input": "foo >&2 <f bar",
+      "expected_default": "foo >&2 <f bar\n",
+      "expected_minify": "foo >&2 <f bar\n",
+      "expected_single_line": "foo >&2 <f bar\n"
+    },
+    {
+      "index": 66,
+      "input": "foo >&2 bar <f",
+      "expected_default": "foo >&2 bar <f\n",
+      "expected_minify": "foo >&2 bar <f\n",
+      "expected_single_line": "foo >&2 bar <f\n"
+    },
+    {
+      "index": 67,
+      "input": ">&2 foo bar <f",
+      "expected_default": ">&2 foo bar <f\n",
+      "expected_minify": ">&2 foo bar <f\n",
+      "expected_single_line": ">&2 foo bar <f\n"
+    },
+    {
+      "index": 68,
+      "input": ">&2 foo",
+      "expected_default": ">&2 foo\n",
+      "expected_minify": ">&2 foo\n",
+      "expected_single_line": ">&2 foo\n"
+    },
+    {
+      "index": 69,
+      "input": ">&2 foo 2>&1 bar <f",
+      "expected_default": ">&2 foo 2>&1 bar <f\n",
+      "expected_minify": ">&2 foo 2>&1 bar <f\n",
+      "expected_single_line": ">&2 foo 2>&1 bar <f\n"
+    },
+    {
+      "index": 70,
+      "input": "foo >&2>/dev/null",
+      "expected_default": "foo >&2 >/dev/null\n",
+      "expected_minify": "foo >&2 >/dev/null\n",
+      "expected_single_line": "foo >&2 >/dev/null\n"
+    },
+    {
+      "index": 71,
+      "input": "exec {foo[1]}>&-",
+      "expected_default": "exec {foo[1]}>&-\n",
+      "expected_minify": "exec {foo[1]}>&-\n",
+      "expected_single_line": "exec {foo[1]}>&-\n"
+    },
+    {
+      "index": 72,
+      "input": "exec {foo}>&-",
+      "expected_default": "exec {foo}>&-\n",
+      "expected_minify": "exec {foo}>&-\n",
+      "expected_single_line": "exec {foo}>&-\n"
+    },
+    {
+      "index": 73,
+      "input": "foo <<EOF bar\nl1\nEOF",
+      "expected_default": "foo bar <<EOF\nl1\nEOF\n",
+      "expected_minify": "foo bar <<EOF\nl1\nEOF\n",
+      "expected_single_line": "foo bar <<EOF\nl1\nEOF\n"
+    },
+    {
+      "index": 74,
+      "input": "foo <<\\\\\\\\EOF\nbar\n\\\\EOF",
+      "expected_default": "foo <<\\\\\\\\EOF\nbar\n\\\\EOF\n",
+      "expected_minify": "foo <<\\\\\\\\EOF\nbar\n\\\\EOF\n",
+      "expected_single_line": "foo <<\\\\\\\\EOF\nbar\n\\\\EOF\n"
+    },
+    {
+      "index": 75,
+      "input": "foo <<\"\\EOF\"\nbar\n\\EOF",
+      "expected_default": "foo <<\"\\EOF\"\nbar\n\\EOF\n",
+      "expected_minify": "foo <<\"\\EOF\"\nbar\n\\EOF\n",
+      "expected_single_line": "foo <<\"\\EOF\"\nbar\n\\EOF\n"
+    },
+    {
+      "index": 76,
+      "input": "foo <<'EOF'2\nbar\\\nEOF2",
+      "expected_default": "foo <<'EOF'2\nbar\\\nEOF2\n",
+      "expected_minify": "foo <<'EOF'2\nbar\\\nEOF2\n",
+      "expected_single_line": "foo <<'EOF'2\nbar\\\nEOF2\n"
+    },
+    {
+      "index": 77,
+      "input": "foo <<\"EOF\"\nbar\nEOF\nbar",
+      "expected_default": "foo <<\"EOF\"\nbar\nEOF\nbar\n",
+      "expected_minify": "foo <<\"EOF\"\nbar\nEOF\nbar\n",
+      "expected_single_line": "foo <<\"EOF\"; bar\nbar\nEOF\n"
+    },
+    {
+      "index": 78,
+      "input": "foo <<EOF && bar\nl1\nEOF",
+      "expected_default": "foo <<EOF && bar\nl1\nEOF\n",
+      "expected_minify": "foo <<EOF&&bar\nl1\nEOF\n",
+      "expected_single_line": "foo <<EOF && bar\nl1\nEOF\n"
+    },
+    {
+      "index": 79,
+      "input": "foo <<EOF &&\nl1\nEOF\n\tbar",
+      "expected_default": "foo <<EOF &&\nl1\nEOF\n\tbar\n",
+      "expected_minify": "foo <<EOF&&bar\nl1\nEOF\n",
+      "expected_single_line": "foo <<EOF && bar\nl1\nEOF\n"
+    },
+    {
+      "index": 80,
+      "input": "foo <<EOF\nl1\nEOF\n\nfoo2",
+      "expected_default": "foo <<EOF\nl1\nEOF\n\nfoo2\n",
+      "expected_minify": "foo <<EOF\nl1\nEOF\nfoo2\n",
+      "expected_single_line": "foo <<EOF; foo2\nl1\nEOF\n"
+    },
+    {
+      "index": 81,
+      "input": "<<EOF\nfoo\\\nbar\nEOF",
+      "expected_default": "<<EOF\nfoo\\\nbar\nEOF\n",
+      "expected_minify": "<<EOF\nfoo\\\nbar\nEOF\n",
+      "expected_single_line": "<<EOF\nfoobar\nEOF\n"
+    },
+    {
+      "index": 82,
+      "input": "<<'EOF'\nfoo\\\nbar\nEOF",
+      "expected_default": "<<'EOF'\nfoo\\\nbar\nEOF\n",
+      "expected_minify": "<<'EOF'\nfoo\\\nbar\nEOF\n",
+      "expected_single_line": "<<'EOF'\nfoo\\\nbar\nEOF\n"
+    },
+    {
+      "index": 83,
+      "input": "<<EOF\n\\\n$foo\nEOF",
+      "expected_default": "<<EOF\n\\\n$foo\nEOF\n",
+      "expected_minify": "<<EOF\n\\\n$foo\nEOF\n",
+      "expected_single_line": "<<EOF\n$foo\nEOF\n"
+    },
+    {
+      "index": 84,
+      "input": "<<'EOF'\n\\\nEOF",
+      "expected_default": "<<'EOF'\n\\\nEOF\n",
+      "expected_minify": "<<'EOF'\n\\\nEOF\n",
+      "expected_single_line": "<<'EOF'\n\\\nEOF\n"
+    },
+    {
+      "index": 85,
+      "input": "{\n\t<<EOF\nfoo\\\nbar\nEOF\n}",
+      "expected_default": "{\n\t<<EOF\nfoo\\\nbar\nEOF\n}\n",
+      "expected_minify": "{\n<<EOF\nfoo\\\nbar\nEOF\n}\n",
+      "expected_single_line": "{ <<EOF; }\nfoobar\nEOF\n"
+    },
+    {
+      "index": 86,
+      "input": "{\n\t<<'EOF'\nfoo\\\nbar\nEOF\n}",
+      "expected_default": "{\n\t<<'EOF'\nfoo\\\nbar\nEOF\n}\n",
+      "expected_minify": "{\n<<'EOF'\nfoo\\\nbar\nEOF\n}\n",
+      "expected_single_line": "{ <<'EOF'; }\nfoo\\\nbar\nEOF\n"
+    },
+    {
+      "index": 87,
+      "input": "<<EOF\nEOF",
+      "expected_default": "<<EOF\nEOF\n",
+      "expected_minify": "<<EOF\nEOF\n",
+      "expected_single_line": "<<EOF\nEOF\n"
+    },
+    {
+      "index": 88,
+      "input": "foo <<EOF\nEOF\n\nbar",
+      "expected_default": "foo <<EOF\nEOF\n\nbar\n",
+      "expected_minify": "foo <<EOF\nEOF\nbar\n",
+      "expected_single_line": "foo <<EOF; bar\nEOF\n"
+    },
+    {
+      "index": 89,
+      "input": "foo <<'EOF'\nEOF\n\nbar",
+      "expected_default": "foo <<'EOF'\nEOF\n\nbar\n",
+      "expected_minify": "foo <<'EOF'\nEOF\nbar\n",
+      "expected_single_line": "foo <<'EOF'; bar\nEOF\n"
+    },
+    {
+      "index": 90,
+      "input": "if cmd <<EOF\nbody\nEOF\nthen\n\tfoo\nfi",
+      "expected_default": "if cmd <<EOF\nbody\nEOF\nthen\n\tfoo\nfi\n",
+      "expected_minify": "if cmd <<EOF\nbody\nEOF\nthen\nfoo\nfi\n",
+      "expected_single_line": "if cmd <<EOF\nbody\nEOF\nthen foo; fi\n"
+    },
+    {
+      "index": 91,
+      "input": "while cmd <<EOF\nbody\nEOF\ndo\n\tfoo\ndone",
+      "expected_default": "while cmd <<EOF\nbody\nEOF\ndo\n\tfoo\ndone\n",
+      "expected_minify": "while cmd <<EOF\nbody\nEOF\ndo\nfoo\ndone\n",
+      "expected_single_line": "while cmd <<EOF\nbody\nEOF\ndo foo; done\n"
+    },
+    {
+      "index": 92,
+      "input": "if true; then\n\tcat <<-EOF # comment\n\t\tcontent\n\tEOF\nfi",
+      "expected_default": "if true; then\n\tcat <<-EOF # comment\n\t\tcontent\n\tEOF\nfi\n",
+      "expected_minify": "if true;then\ncat <<-EOF\n\t\tcontent\n\tEOF\nfi\n",
+      "expected_single_line": "if true; then cat <<-EOF # comment\n\tcontent\nEOF\nfi\n"
+    },
+    {
+      "index": 93,
+      "input": "{ foo; bar; }",
+      "expected_default": "{\n\tfoo\n\tbar\n}\n",
+      "expected_minify": "{\nfoo\nbar\n}\n",
+      "expected_single_line": "{ foo; bar; }\n"
+    },
+    {
+      "index": 94,
+      "input": "{ foo; bar; }\n#etc",
+      "expected_default": "{\n\tfoo\n\tbar\n}\n#etc\n",
+      "expected_minify": "{\nfoo\nbar\n}\n",
+      "expected_single_line": "{ foo; bar; }\n#etc\n"
+    },
+    {
+      "index": 95,
+      "input": "{\n\tfoo; }",
+      "expected_default": "{\n\tfoo\n}\n",
+      "expected_minify": "{\nfoo\n}\n",
+      "expected_single_line": "{ foo; }\n"
+    },
+    {
+      "index": 96,
+      "input": "{ foo\n}",
+      "expected_default": "{\n\tfoo\n}\n",
+      "expected_minify": "{\nfoo\n}\n",
+      "expected_single_line": "{ foo; }\n"
+    },
+    {
+      "index": 97,
+      "input": "(foo\n)",
+      "expected_default": "(\n\tfoo\n)\n",
+      "expected_minify": "(foo)\n",
+      "expected_single_line": "(foo)\n"
+    },
+    {
+      "index": 98,
+      "input": "$(foo\n)",
+      "expected_default": "$(\n\tfoo\n)\n",
+      "expected_minify": "$(foo)\n",
+      "expected_single_line": "$(foo)\n"
+    },
+    {
+      "index": 99,
+      "input": "a\n\n\n# etc\nb",
+      "expected_default": "a\n\n# etc\nb\n",
+      "expected_minify": "a\nb\n",
+      "expected_single_line": "a;\n\n# etc\nb\n"
+    },
+    {
+      "index": 100,
+      "input": "a b\\\nc d",
+      "expected_default": "a bc d\n",
+      "expected_minify": "a bc d\n",
+      "expected_single_line": "a bc d\n"
+    },
+    {
+      "index": 101,
+      "input": "a bb\\\ncc d",
+      "expected_default": "a bbcc d\n",
+      "expected_minify": "a bbcc d\n",
+      "expected_single_line": "a bbcc d\n"
+    },
+    {
+      "index": 102,
+      "input": "a b\\\n\"c\" d",
+      "expected_default": "a b\"c\" d\n",
+      "expected_minify": "a b\"c\" d\n",
+      "expected_single_line": "a b\"c\" d\n"
+    },
+    {
+      "index": 103,
+      "input": "a b\\\n$((c)) d",
+      "expected_default": "a b$((c)) d\n",
+      "expected_minify": "a b$((c)) d\n",
+      "expected_single_line": "a b$((c)) d\n"
+    },
+    {
+      "index": 104,
+      "input": "a \"b\"\\\n\"c\" d",
+      "expected_default": "a \"b\"\"c\" d\n",
+      "expected_minify": "a \"b\"\"c\" d\n",
+      "expected_single_line": "a \"b\"\"c\" d\n"
+    },
+    {
+      "index": 105,
+      "input": "a 'b'\\\n$((c)) d",
+      "expected_default": "a 'b'$((c)) d\n",
+      "expected_minify": "a 'b'$((c)) d\n",
+      "expected_single_line": "a 'b'$((c)) d\n"
+    },
+    {
+      "index": 106,
+      "input": "a <<< \\\n\\\n\t\"b\"",
+      "expected_default": "a <<< \\\n\t\"b\"\n",
+      "expected_minify": "a <<< \\\n\"b\"\n",
+      "expected_single_line": "a <<<\"b\"\n"
+    },
+    {
+      "index": 107,
+      "input": "a \\\n\tb \\\n\t\"c\" \\\n\t;",
+      "expected_default": "a \\\n\tb \\\n\t\"c\" \\\n\t;\n",
+      "expected_minify": "a \\\nb \\\n\"c\" \\\n;\n",
+      "expected_single_line": "a b \"c\"\n"
+    },
+    {
+      "index": 108,
+      "input": "a=1 \\\n\tb=2 \\\n\tc=\"3\" \\\n\t;",
+      "expected_default": "a=1 \\\n\tb=2 \\\n\tc=\"3\" \\\n\t;\n",
+      "expected_minify": "a=1 b=2 c=\"3\" \\\n;\n",
+      "expected_single_line": "a=1 b=2 c=\"3\"\n"
+    },
+    {
+      "index": 109,
+      "input": "a\\\n\tb\\\n\t\"c\"\\\n\t;",
+      "expected_default": "a \\\n\tb \\\n\t\"c\" \\\n\t;\n",
+      "expected_minify": "a \\\nb \\\n\"c\" \\\n;\n",
+      "expected_single_line": "a b \"c\"\n"
+    },
+    {
+      "index": 110,
+      "input": "a=1\\\n\tb=2\\\n\tc=\"3\"\\\n\t;",
+      "expected_default": "a=1 \\\n\tb=2 \\\n\tc=\"3\" \\\n\t;\n",
+      "expected_minify": "a=1 b=2 c=\"3\" \\\n;\n",
+      "expected_single_line": "a=1 b=2 c=\"3\"\n"
+    },
+    {
+      "index": 111,
+      "input": "a\\\n\tb\\\n\tc",
+      "expected_default": "a \\\n\tb \\\n\tc\n",
+      "expected_minify": "a \\\nb \\\nc\n",
+      "expected_single_line": "a b c\n"
+    },
+    {
+      "index": 112,
+      "input": "a $b\\\n\tc",
+      "expected_default": "a $b \\\n\tc\n",
+      "expected_minify": "a $b \\\nc\n",
+      "expected_single_line": "a $b c\n"
+    },
+    {
+      "index": 113,
+      "input": "if a\\\n\t; then b; fi",
+      "expected_default": "if a \\\n\t; then b; fi\n",
+      "expected_minify": "if a \\\n;then b;fi\n",
+      "expected_single_line": "if a; then b; fi\n"
+    },
+    {
+      "index": 114,
+      "input": "a=\\\nfoo\nb=\\\n\"bar\"\nc=\\\n'baz'",
+      "expected_default": "a=foo\nb=\"bar\"\nc='baz'\n",
+      "expected_minify": "a=foo\nb=\"bar\"\nc='baz'\n",
+      "expected_single_line": "a=foo; b=\"bar\"; c='baz'\n"
+    },
+    {
+      "index": 115,
+      "input": "if a \\\n\t; then b; fi",
+      "expected_default": "if a \\\n\t; then b; fi\n",
+      "expected_minify": "if a \\\n;then b;fi\n",
+      "expected_single_line": "if a; then b; fi\n"
+    },
+    {
+      "index": 116,
+      "input": "a > \\\n\tfoo",
+      "expected_default": "a > \\\n\tfoo\n",
+      "expected_minify": "a > \\\nfoo\n",
+      "expected_single_line": "a >foo\n"
+    },
+    {
+      "index": 117,
+      "input": "a <<< \\\n\t\"foo\"",
+      "expected_default": "a <<< \\\n\t\"foo\"\n",
+      "expected_minify": "a <<< \\\n\"foo\"\n",
+      "expected_single_line": "a <<<\"foo\"\n"
+    },
+    {
+      "index": 118,
+      "input": "a 'b\nb' c",
+      "expected_default": "a 'b\nb' c\n",
+      "expected_minify": "a 'b\nb' c\n",
+      "expected_single_line": "a 'b\nb' c\n"
+    },
+    {
+      "index": 119,
+      "input": "a $'b\nb' c",
+      "expected_default": "a $'b\nb' c\n",
+      "expected_minify": "a $'b\nb' c\n",
+      "expected_single_line": "a $'b\nb' c\n"
+    },
+    {
+      "index": 120,
+      "input": "(foo; bar)",
+      "expected_default": "(\n\tfoo\n\tbar\n)\n",
+      "expected_minify": "(foo\nbar)\n",
+      "expected_single_line": "(foo; bar)\n"
+    },
+    {
+      "index": 121,
+      "input": "{\nfoo\nbar; }",
+      "expected_default": "{\n\tfoo\n\tbar\n}\n",
+      "expected_minify": "{\nfoo\nbar\n}\n",
+      "expected_single_line": "{ foo; bar; }\n"
+    },
+    {
+      "index": 122,
+      "input": "\"$foo\"\n{\n\tbar\n}",
+      "expected_default": "\"$foo\"\n{\n\tbar\n}\n",
+      "expected_minify": "\"$foo\"\n{\nbar\n}\n",
+      "expected_single_line": "\"$foo\"; { bar; }\n"
+    },
+    {
+      "index": 123,
+      "input": "{\nbar\n# extra\n}",
+      "expected_default": "{\n\tbar\n\t# extra\n}\n",
+      "expected_minify": "{\nbar\n}\n",
+      "expected_single_line": "{ bar\n\t# extra\n}\n"
+    },
+    {
+      "index": 124,
+      "input": "foo\nbar  # extra",
+      "expected_default": "foo\nbar # extra\n",
+      "expected_minify": "foo\nbar\n",
+      "expected_single_line": "foo; bar # extra\n"
+    },
+    {
+      "index": 125,
+      "input": "foo # 1\nfooo # 2\nfo # 3",
+      "expected_default": "foo  # 1\nfooo # 2\nfo   # 3\n",
+      "expected_minify": "foo\nfooo\nfo\n",
+      "expected_single_line": "foo;  # 1\nfooo; # 2\nfo    # 3\n"
+    },
+    {
+      "index": 126,
+      "input": " foo # 1\n fooo # 2\n fo # 3",
+      "expected_default": "foo  # 1\nfooo # 2\nfo   # 3\n",
+      "expected_minify": "foo\nfooo\nfo\n",
+      "expected_single_line": "foo;  # 1\nfooo; # 2\nfo    # 3\n"
+    },
+    {
+      "index": 127,
+      "input": "foo   # 1\nfooo  # 2\nfo    # 3",
+      "expected_default": "foo  # 1\nfooo # 2\nfo   # 3\n",
+      "expected_minify": "foo\nfooo\nfo\n",
+      "expected_single_line": "foo;  # 1\nfooo; # 2\nfo    # 3\n"
+    },
+    {
+      "index": 128,
+      "input": "foooooa\nfoo # 1\nfooo # 2\nfo # 3\nfooooo",
+      "expected_default": "foooooa\nfoo  # 1\nfooo # 2\nfo   # 3\nfooooo\n",
+      "expected_minify": "foooooa\nfoo\nfooo\nfo\nfooooo\n",
+      "expected_single_line": "foooooa; foo; # 1\nfooo;         # 2\nfo;           # 3\nfooooo\n"
+    },
+    {
+      "index": 129,
+      "input": "foo\nbar\nfoo # 1\nfooo # 2",
+      "expected_default": "foo\nbar\nfoo  # 1\nfooo # 2\n",
+      "expected_minify": "foo\nbar\nfoo\nfooo\n",
+      "expected_single_line": "foo; bar; foo; # 1\nfooo           # 2\n"
+    },
+    {
+      "index": 130,
+      "input": "foobar # 1\nfoo\nfoo # 2",
+      "expected_default": "foobar # 1\nfoo\nfoo # 2\n",
+      "expected_minify": "foobar\nfoo\nfoo\n",
+      "expected_single_line": "foobar;  # 1\nfoo; foo # 2\n"
+    },
+    {
+      "index": 131,
+      "input": "foobar # 1\n#foo\nfoo # 2",
+      "expected_default": "foobar # 1\n#foo\nfoo # 2\n",
+      "expected_minify": "foobar\nfoo\n",
+      "expected_single_line": "foobar; # 1\n#foo\nfoo # 2\n"
+    },
+    {
+      "index": 132,
+      "input": "foobar # 1\n\nfoo # 2",
+      "expected_default": "foobar # 1\n\nfoo # 2\n",
+      "expected_minify": "foobar\nfoo\n",
+      "expected_single_line": "foobar; # 1\n\nfoo # 2\n"
+    },
+    {
+      "index": 133,
+      "input": "foo # 2\nfoo2 bar # 1",
+      "expected_default": "foo      # 2\nfoo2 bar # 1\n",
+      "expected_minify": "foo\nfoo2 bar\n",
+      "expected_single_line": "foo;     # 2\nfoo2 bar # 1\n"
+    },
+    {
+      "index": 134,
+      "input": "foo bar # 1\n! foo # 2",
+      "expected_default": "foo bar # 1\n! foo   # 2\n",
+      "expected_minify": "foo bar\n! foo\n",
+      "expected_single_line": "foo bar; # 1\n! foo    # 2\n"
+    },
+    {
+      "index": 135,
+      "input": "aa #b\nc  #d\ne\nf #g",
+      "expected_default": "aa #b\nc  #d\ne\nf #g\n",
+      "expected_minify": "aa\nc\ne\nf\n",
+      "expected_single_line": "aa;  #b\nc;   #d\ne; f #g\n"
+    },
+    {
+      "index": 136,
+      "input": "{ a; } #x\nbbb #y\n{ #z\nc\n}",
+      "expected_default": "{ a; } #x\nbbb    #y\n{      #z\n\tc\n}\n",
+      "expected_minify": "{ a;}\nbbb\n{\nc\n}\n",
+      "expected_single_line": "{ a; }; #x\nbbb;    #y\n{       #z\n\tc; }\n"
+    },
+    {
+      "index": 137,
+      "input": "foo; foooo # 1",
+      "expected_default": "foo\nfoooo # 1\n",
+      "expected_minify": "foo\nfoooo\n",
+      "expected_single_line": "foo; foooo # 1\n"
+    },
+    {
+      "index": 138,
+      "input": "aaa; b #1\nc #2",
+      "expected_default": "aaa\nb #1\nc #2\n",
+      "expected_minify": "aaa\nb\nc\n",
+      "expected_single_line": "aaa; b; #1\nc       #2\n"
+    },
+    {
+      "index": 139,
+      "input": "a #1\nbbb; c #2\nd #3",
+      "expected_default": "a #1\nbbb\nc #2\nd #3\n",
+      "expected_minify": "a\nbbb\nc\nd\n",
+      "expected_single_line": "a;      #1\nbbb; c; #2\nd       #3\n"
+    },
+    {
+      "index": 140,
+      "input": "aa #c1\n{  #c2\n\tb\n}",
+      "expected_default": "aa #c1\n{  #c2\n\tb\n}\n",
+      "expected_minify": "aa\n{\nb\n}\n",
+      "expected_single_line": "aa; #c1\n{   #c2\n\tb; }\n"
+    },
+    {
+      "index": 141,
+      "input": "aa #c1\n{ b; c; } #c2",
+      "expected_default": "aa #c1\n{\n\tb\n\tc\n} #c2\n",
+      "expected_minify": "aa\n{\nb\nc\n}\n",
+      "expected_single_line": "aa;       #c1\n{ b; c; } #c2\n"
+    },
+    {
+      "index": 142,
+      "input": "a #c1\n'b\ncc' #c2",
+      "expected_default": "a #c1\n'b\ncc' #c2\n",
+      "expected_minify": "a\n'b\ncc'\n",
+      "expected_single_line": "a; #c1\n'b\ncc' #c2\n"
+    },
+    {
+      "index": 143,
+      "input": "echo 'a\u000bb\fc' #c1",
+      "expected_default": "echo 'a\u000bb\fc' #c1\n",
+      "expected_minify": "echo 'a\u000bb\fc'\n",
+      "expected_single_line": "echo 'a\u000bb\fc' #c1\n"
+    },
+    {
+      "index": 144,
+      "input": "echo a #x\u000by\fz",
+      "expected_default": "echo a #x\u000by\fz\n",
+      "expected_minify": "echo a\n",
+      "expected_single_line": "echo a #x\u000by\fz\n"
+    },
+    {
+      "index": 145,
+      "input": "echo `#a\tb`",
+      "expected_default": "echo `#a\tb`\n",
+      "expected_minify": "echo `#a\tb`\n",
+      "expected_single_line": "echo `#a\tb`\n"
+    },
+    {
+      "index": 146,
+      "input": "{ #c1\nfoobar #c2\n}",
+      "expected_default": "{ #c1\n\tfoobar #c2\n}\n",
+      "expected_minify": "{\nfoobar\n}\n",
+      "expected_single_line": "{ #c1\n\tfoobar #c2\n}\n"
+    },
+    {
+      "index": 147,
+      "input": "if a; then #c1\nfoobar #c2\nfi",
+      "expected_default": "if a; then #c1\n\tfoobar #c2\nfi\n",
+      "expected_minify": "if a;then\nfoobar\nfi\n",
+      "expected_single_line": "if a; then #c1\n\tfoobar #c2\nfi\n"
+    },
+    {
+      "index": 148,
+      "input": "{\nfoo #c1\n} #c2",
+      "expected_default": "{\n\tfoo #c1\n} #c2\n",
+      "expected_minify": "{\nfoo\n}\n",
+      "expected_single_line": "{ foo #c1\n}     #c2\n"
+    },
+    {
+      "index": 149,
+      "input": "f() {\nfoo #c1\n} #c2",
+      "expected_default": "f() {\n\tfoo #c1\n} #c2\n",
+      "expected_minify": "f(){\nfoo\n}\n",
+      "expected_single_line": "f() { foo #c1\n}         #c2\n"
+    },
+    {
+      "index": 150,
+      "input": "(\nfoo #c1\n) #c2",
+      "expected_default": "(\n\tfoo #c1\n) #c2\n",
+      "expected_minify": "(foo)\n",
+      "expected_single_line": "(foo #c1\n)    #c2\n"
+    },
+    {
+      "index": 151,
+      "input": "a=$(\nfoo #c1\n) #c2",
+      "expected_default": "a=$(\n\tfoo #c1\n) #c2\n",
+      "expected_minify": "a=$(foo)\n",
+      "expected_single_line": "a=$(foo #c1\n)       #c2\n"
+    },
+    {
+      "index": 152,
+      "input": "a=(\nb #c1\n) #c2",
+      "expected_default": "a=(\n\tb #c1\n) #c2\n",
+      "expected_minify": "a=(\nb)\n",
+      "expected_single_line": "a=(b #c1\n)    #c2\n"
+    },
+    {
+      "index": 153,
+      "input": "if a; then\nfoo #c1\nfi #c2",
+      "expected_default": "if a; then\n\tfoo #c1\nfi #c2\n",
+      "expected_minify": "if a;then\nfoo\nfi\n",
+      "expected_single_line": "if a; then foo #c1\nfi             #c2\n"
+    },
+    {
+      "index": 154,
+      "input": "if a; then\nfoobar #c1\nelse #c2\nb\nfi",
+      "expected_default": "if a; then\n\tfoobar #c1\nelse #c2\n\tb\nfi\n",
+      "expected_minify": "if a;then\nfoobar\nelse\nb\nfi\n",
+      "expected_single_line": "if a; then foobar #c1\nelse              #c2\n\tb; fi\n"
+    },
+    {
+      "index": 155,
+      "input": "for a; do\nfoobar #c1\ndone #c2",
+      "expected_default": "for a; do\n\tfoobar #c1\ndone #c2\n",
+      "expected_minify": "for a;do\nfoobar\ndone\n",
+      "expected_single_line": "for a; do foobar #c1\ndone             #c2\n"
+    },
+    {
+      "index": 156,
+      "input": "a <(\nfoo #c1\n) #c2",
+      "expected_default": "a <(\n\tfoo #c1\n) #c2\n",
+      "expected_minify": "a <(foo)\n",
+      "expected_single_line": "a <(foo #c1\n)       #c2\n"
+    },
+    {
+      "index": 157,
+      "input": "{\nfoo #c1\n} #c2\nfoobar #c3",
+      "expected_default": "{\n\tfoo #c1\n}      #c2\nfoobar #c3\n",
+      "expected_minify": "{\nfoo\n}\nfoobar\n",
+      "expected_single_line": "{ foo  #c1\n};     #c2\nfoobar #c3\n"
+    },
+    {
+      "index": 158,
+      "input": "for a; do\nif b; then\nfoobar #c1\nfi #c2\ndone #c3",
+      "expected_default": "for a; do\n\tif b; then\n\t\tfoobar #c1\n\tfi #c2\ndone #c3\n",
+      "expected_minify": "for a;do\nif b;then\nfoobar\nfi\ndone\n",
+      "expected_single_line": "for a; do if b; then foobar #c1\nfi                          #c2\ndone                        #c3\n"
+    },
+    {
+      "index": 159,
+      "input": "case a in\nb) foo;; #c1\nesac #c2",
+      "expected_default": "case a in\nb) foo ;; #c1\nesac      #c2\n",
+      "expected_minify": "case a in\nb)foo\nesac\n",
+      "expected_single_line": "case a in b) foo ;; #c1\nesac                #c2\n"
+    },
+    {
+      "index": 160,
+      "input": "case a in\nb)\n\tfoo #c1\n\t;;  #c2\nesac",
+      "expected_default": "case a in\nb)\n\tfoo #c1\n\t;;  #c2\nesac\n",
+      "expected_minify": "case a in\nb)foo\nesac\n",
+      "expected_single_line": "case a in b) foo #c1\n\t;; #c2\nesac\n"
+    },
+    {
+      "index": 161,
+      "input": "{\nfoooooooo <<EOF #c0\n$({ #c1\na\n})\nEOF\n}",
+      "expected_default": "{\n\tfoooooooo <<EOF #c0\n$({ #c1\n\t\ta\n\t})\nEOF\n}\n",
+      "expected_minify": "{\nfoooooooo <<EOF\n$({\na\n})\nEOF\n}\n",
+      "expected_single_line": "{ foooooooo <<EOF #c0\n$({ #c1\n\ta; })\nEOF\n}\n"
+    },
+    {
+      "index": 162,
+      "input": "(\nbar\n# extra\n)",
+      "expected_default": "(\n\tbar\n\t# extra\n)\n",
+      "expected_minify": "(bar)\n",
+      "expected_single_line": "(bar\n\t# extra\n)\n"
+    },
+    {
+      "index": 163,
+      "input": "for a in 1 2\ndo\n\t# bar\n\tx\ndone",
+      "expected_default": "for a in 1 2; do\n\t# bar\n\tx\ndone\n",
+      "expected_minify": "for a in 1 2;do\nx\ndone\n",
+      "expected_single_line": "for a in 1 2; do\n\t# bar\n\tx; done\n"
+    },
+    {
+      "index": 164,
+      "input": "#before\nfoo | bar",
+      "expected_default": "#before\nfoo | bar\n",
+      "expected_minify": "foo|bar\n",
+      "expected_single_line": "#before\nfoo | bar\n"
+    },
+    {
+      "index": 165,
+      "input": "#before\nfoo && bar",
+      "expected_default": "#before\nfoo && bar\n",
+      "expected_minify": "foo&&bar\n",
+      "expected_single_line": "#before\nfoo && bar\n"
+    },
+    {
+      "index": 166,
+      "input": "foo | bar # inline",
+      "expected_default": "foo | bar # inline\n",
+      "expected_minify": "foo|bar\n",
+      "expected_single_line": "foo | bar # inline\n"
+    },
+    {
+      "index": 167,
+      "input": "foo && bar # inline",
+      "expected_default": "foo && bar # inline\n",
+      "expected_minify": "foo&&bar\n",
+      "expected_single_line": "foo && bar # inline\n"
+    },
+    {
+      "index": 168,
+      "input": "foo `# inline` \\\n\tbar",
+      "expected_default": "foo `# inline` \\\n\tbar\n",
+      "expected_minify": "foo `# inline` \\\nbar\n",
+      "expected_single_line": "foo `# inline` bar\n"
+    },
+    {
+      "index": 169,
+      "input": "for a in 1 2; do\n\n\tbar\ndone",
+      "expected_default": "for a in 1 2; do\n\n\tbar\ndone\n",
+      "expected_minify": "for a in 1 2;do\nbar\ndone\n",
+      "expected_single_line": "for a in 1 2; do bar; done\n"
+    },
+    {
+      "index": 170,
+      "input": "a \\\n\t&& b",
+      "expected_default": "a &&\n\tb\n",
+      "expected_minify": "a&&b\n",
+      "expected_single_line": "a && b\n"
+    },
+    {
+      "index": 171,
+      "input": "a \\\n\t&& b\nc",
+      "expected_default": "a &&\n\tb\nc\n",
+      "expected_minify": "a&&b\nc\n",
+      "expected_single_line": "a && b; c\n"
+    },
+    {
+      "index": 172,
+      "input": "{\n(a \\\n&& b)\nc\n}",
+      "expected_default": "{\n\t(a &&\n\t\tb)\n\tc\n}\n",
+      "expected_minify": "{\n(a&&b)\nc\n}\n",
+      "expected_single_line": "{ (a && b); c; }\n"
+    },
+    {
+      "index": 173,
+      "input": "a && b \\\n&& c",
+      "expected_default": "a && b &&\n\tc\n",
+      "expected_minify": "a&&b&&c\n",
+      "expected_single_line": "a && b && c\n"
+    },
+    {
+      "index": 174,
+      "input": "a \\\n&& $(b) && c \\\n&& d",
+      "expected_default": "a &&\n\t$(b) && c &&\n\td\n",
+      "expected_minify": "a&&$(b)&&c&&d\n",
+      "expected_single_line": "a && $(b) && c && d\n"
+    },
+    {
+      "index": 175,
+      "input": "a \\\n&& b\nc \\\n&& d",
+      "expected_default": "a &&\n\tb\nc &&\n\td\n",
+      "expected_minify": "a&&b\nc&&d\n",
+      "expected_single_line": "a && b; c && d\n"
+    },
+    {
+      "index": 176,
+      "input": "a \\\n&&\n#c\nb",
+      "expected_default": "a &&\n\t#c\n\tb\n",
+      "expected_minify": "a&&b\n",
+      "expected_single_line": "a && b #c\n"
+    },
+    {
+      "index": 177,
+      "input": "a | {\nb \\\n| c\n}",
+      "expected_default": "a | {\n\tb |\n\t\tc\n}\n",
+      "expected_minify": "a|{\nb|c\n}\n",
+      "expected_single_line": "a | { b | c; }\n"
+    },
+    {
+      "index": 178,
+      "input": "a \\\n\t&& if foo; then\nbar\nfi",
+      "expected_default": "a &&\n\tif foo; then\n\t\tbar\n\tfi\n",
+      "expected_minify": "a&&if foo;then\nbar\nfi\n",
+      "expected_single_line": "a && if foo; then bar; fi\n"
+    },
+    {
+      "index": 179,
+      "input": "a &&\nb | {\nc &&\nd\n}",
+      "expected_default": "a &&\n\tb | {\n\t\tc &&\n\t\t\td\n\t}\n",
+      "expected_minify": "a&&b|{\nc&&d\n}\n",
+      "expected_single_line": "a && b | { c && d; }\n"
+    },
+    {
+      "index": 180,
+      "input": "a &&\n(\nb &&\nc\n) | d",
+      "expected_default": "a &&\n\t(\n\t\tb &&\n\t\t\tc\n\t) | d\n",
+      "expected_minify": "a&&(b&&c)|d\n",
+      "expected_single_line": "a && (b && c) | d\n"
+    },
+    {
+      "index": 181,
+      "input": "a &&\nb |\nc |\nd",
+      "expected_default": "a &&\n\tb |\n\tc |\n\td\n",
+      "expected_minify": "a&&b|c|d\n",
+      "expected_single_line": "a && b | c | d\n"
+    },
+    {
+      "index": 182,
+      "input": "a && b && {\n\tc\n}",
+      "expected_default": "a && b && {\n\tc\n}\n",
+      "expected_minify": "a&&b&&{\nc\n}\n",
+      "expected_single_line": "a && b && { c; }\n"
+    },
+    {
+      "index": 183,
+      "input": "a &&\n\tb |\n\tc | case x in\n\ty) z ;;\n\tesac",
+      "expected_default": "a &&\n\tb |\n\tc | case x in\n\ty) z ;;\n\tesac\n",
+      "expected_minify": "a&&b|c|case x in\ny)z\nesac\n",
+      "expected_single_line": "a && b | c | case x in y) z ;; esac\n"
+    },
+    {
+      "index": 184,
+      "input": "a &&\n\tb && c |\n\td",
+      "expected_default": "a &&\n\tb && c |\n\td\n",
+      "expected_minify": "a&&b&&c|d\n",
+      "expected_single_line": "a && b && c | d\n"
+    },
+    {
+      "index": 185,
+      "input": "a &&\nb && {\nc\n}",
+      "expected_default": "a &&\n\tb && {\n\t\tc\n\t}\n",
+      "expected_minify": "a&&b&&{\nc\n}\n",
+      "expected_single_line": "a && b && { c; }\n"
+    },
+    {
+      "index": 186,
+      "input": "a ||\nb || (\nc\n)",
+      "expected_default": "a ||\n\tb || (\n\t\tc\n\t)\n",
+      "expected_minify": "a||b||(c)\n",
+      "expected_single_line": "a || b || (c)\n"
+    },
+    {
+      "index": 187,
+      "input": "a |\nb | $(\nc\n)",
+      "expected_default": "a |\n\tb | $(\n\t\tc\n\t)\n",
+      "expected_minify": "a|b|$(c)\n",
+      "expected_single_line": "a | b | $(c)\n"
+    },
+    {
+      "index": 188,
+      "input": "a &&\nb && if foo; then\nbar\nfi",
+      "expected_default": "a &&\n\tb && if foo; then\n\t\tbar\n\tfi\n",
+      "expected_minify": "a&&b&&if foo;then\nbar\nfi\n",
+      "expected_single_line": "a && b && if foo; then bar; fi\n"
+    },
+    {
+      "index": 189,
+      "input": "a &&\nb && {\nc\n} &&\nd",
+      "expected_default": "a &&\n\tb && {\n\t\tc\n\t} &&\n\td\n",
+      "expected_minify": "a&&b&&{\nc\n}&&d\n",
+      "expected_single_line": "a && b && { c; } && d\n"
+    },
+    {
+      "index": 190,
+      "input": "a && b |\nc && {\nd\n}",
+      "expected_default": "a && b |\n\tc && {\n\t\td\n\t}\n",
+      "expected_minify": "a&&b|c&&{\nd\n}\n",
+      "expected_single_line": "a && b | c && { d; }\n"
+    },
+    {
+      "index": 191,
+      "input": "[[ a &&\nb ]] && {\nc\n}",
+      "expected_default": "[[ a &&\n\tb ]] && {\n\t\tc\n\t}\n",
+      "expected_minify": "[[ a &&\nb ]]&&{\nc\n}\n",
+      "expected_single_line": "[[ a && b ]] && { c; }\n"
+    },
+    {
+      "index": 192,
+      "input": "a \\\nb && {\nc\n}",
+      "expected_default": "a \\\n\tb && {\n\t\tc\n\t}\n",
+      "expected_minify": "a \\\nb&&{\nc\n}\n",
+      "expected_single_line": "a b && { c; }\n"
+    },
+    {
+      "index": 193,
+      "input": "a &&\nb && [[ c &&\nd ]]",
+      "expected_default": "a &&\n\tb && [[ c &&\n\t\td ]]\n",
+      "expected_minify": "a&&b&&[[ c &&\nd ]]\n",
+      "expected_single_line": "a && b && [[ c && d ]]\n"
+    },
+    {
+      "index": 194,
+      "input": "a &&\nb && foo \\\nbar",
+      "expected_default": "a &&\n\tb && foo \\\n\t\tbar\n",
+      "expected_minify": "a&&b&&foo \\\nbar\n",
+      "expected_single_line": "a && b && foo bar\n"
+    },
+    {
+      "index": 195,
+      "input": "a &&\nb && c | {\nd &&\ne\n}",
+      "expected_default": "a &&\n\tb && c | {\n\t\td &&\n\t\t\te\n\t}\n",
+      "expected_minify": "a&&b&&c|{\nd&&e\n}\n",
+      "expected_single_line": "a && b && c | { d && e; }\n"
+    },
+    {
+      "index": 196,
+      "input": "if\nfoo\nthen\nbar\nfi",
+      "expected_default": "if\n\tfoo\nthen\n\tbar\nfi\n",
+      "expected_minify": "if\nfoo\nthen\nbar\nfi\n",
+      "expected_single_line": "if foo; then bar; fi\n"
+    },
+    {
+      "index": 197,
+      "input": "if foo \\\nbar\nthen\nbar\nfi",
+      "expected_default": "if foo \\\n\tbar\nthen\n\tbar\nfi\n",
+      "expected_minify": "if foo \\\nbar;then\nbar\nfi\n",
+      "expected_single_line": "if foo bar; then bar; fi\n"
+    },
+    {
+      "index": 198,
+      "input": "if foo \\\n&& bar\nthen\nbar\nfi",
+      "expected_default": "if foo &&\n\tbar\nthen\n\tbar\nfi\n",
+      "expected_minify": "if foo&&bar;then\nbar\nfi\n",
+      "expected_single_line": "if foo && bar; then bar; fi\n"
+    },
+    {
+      "index": 199,
+      "input": "if foo &&\n\tbar\nthen\n\tbar\nfi",
+      "expected_default": "if foo &&\n\tbar\nthen\n\tbar\nfi\n",
+      "expected_minify": "if foo&&bar;then\nbar\nfi\n",
+      "expected_single_line": "if foo && bar; then bar; fi\n"
+    },
+    {
+      "index": 200,
+      "input": "if foo &&\n\tbar; then\n\tbar\nfi",
+      "expected_default": "if foo &&\n\tbar; then\n\tbar\nfi\n",
+      "expected_minify": "if foo&&bar;then\nbar\nfi\n",
+      "expected_single_line": "if foo && bar; then bar; fi\n"
+    },
+    {
+      "index": 201,
+      "input": "if a; then\n\tb\nelif c &&\n\td\nthen\n\te\nfi",
+      "expected_default": "if a; then\n\tb\nelif c &&\n\td\nthen\n\te\nfi\n",
+      "expected_minify": "if a;then\nb\nelif c&&d;then\ne\nfi\n",
+      "expected_single_line": "if a; then b; elif c && d; then e; fi\n"
+    },
+    {
+      "index": 202,
+      "input": "while foo &&\n\tbar\ndo\n\tbar\ndone",
+      "expected_default": "while foo &&\n\tbar\ndo\n\tbar\ndone\n",
+      "expected_minify": "while foo&&bar;do\nbar\ndone\n",
+      "expected_single_line": "while foo && bar; do bar; done\n"
+    },
+    {
+      "index": 203,
+      "input": "until foo &&\n\tbar\ndo\n\tbar\ndone",
+      "expected_default": "until foo &&\n\tbar\ndo\n\tbar\ndone\n",
+      "expected_minify": "until foo&&bar;do\nbar\ndone\n",
+      "expected_single_line": "until foo && bar; do bar; done\n"
+    },
+    {
+      "index": 204,
+      "input": "for i in a b \\\n\tc\ndo\n\td\ndone",
+      "expected_default": "for i in a b \\\n\tc\ndo\n\td\ndone\n",
+      "expected_minify": "for i in a b \\\nc;do\nd\ndone\n",
+      "expected_single_line": "for i in a b c; do d; done\n"
+    },
+    {
+      "index": 205,
+      "input": "a |\nb |\nc",
+      "expected_default": "a |\n\tb |\n\tc\n",
+      "expected_minify": "a|b|c\n",
+      "expected_single_line": "a | b | c\n"
+    },
+    {
+      "index": 206,
+      "input": "a |\n\tb | c |\n\td",
+      "expected_default": "a |\n\tb | c |\n\td\n",
+      "expected_minify": "a|b|c|d\n",
+      "expected_single_line": "a | b | c | d\n"
+    },
+    {
+      "index": 207,
+      "input": "a | b |\n\tc |\n\td",
+      "expected_default": "a | b |\n\tc |\n\td\n",
+      "expected_minify": "a|b|c|d\n",
+      "expected_single_line": "a | b | c | d\n"
+    },
+    {
+      "index": 208,
+      "input": "foo |\n# misplaced\nbar",
+      "expected_default": "foo |\n\t# misplaced\n\tbar\n",
+      "expected_minify": "foo|bar\n",
+      "expected_single_line": "foo | bar # misplaced\n"
+    },
+    {
+      "index": 209,
+      "input": "{\n\tfoo\n\t#a\n\tbar\n} | etc",
+      "expected_default": "{\n\tfoo\n\t#a\n\tbar\n} | etc\n",
+      "expected_minify": "{\nfoo\nbar\n}|etc\n",
+      "expected_single_line": "{ foo;\n\t#a\n\tbar; } | etc\n"
+    },
+    {
+      "index": 210,
+      "input": "foo &&\n#a1\n#a2\n$(bar)",
+      "expected_default": "foo &&\n\t#a1\n\t#a2\n\t$(bar)\n",
+      "expected_minify": "foo&&$(bar)\n",
+      "expected_single_line": "foo && $( #a1\n\t#a2\n\tbar)\n"
+    },
+    {
+      "index": 211,
+      "input": "{\n\tfoo\n\t#a\n} |\n# misplaced\nbar",
+      "expected_default": "{\n\tfoo\n\t#a\n} |\n\t# misplaced\n\tbar\n",
+      "expected_minify": "{\nfoo\n}|bar\n",
+      "expected_single_line": "{ foo\n\t#a\n} | bar # misplaced\n"
+    },
+    {
+      "index": 212,
+      "input": "foo | bar\n#after",
+      "expected_default": "foo | bar\n#after\n",
+      "expected_minify": "foo|bar\n",
+      "expected_single_line": "foo | bar\n#after\n"
+    },
+    {
+      "index": 213,
+      "input": "a |\nb | #c2\nc",
+      "expected_default": "a |\n\tb | #c2\n\tc\n",
+      "expected_minify": "a|b|c\n",
+      "expected_single_line": "a | b | c #c2\n"
+    },
+    {
+      "index": 214,
+      "input": "{\nfoo &&\n#a1\n#a2\n$(bar)\n}",
+      "expected_default": "{\n\tfoo &&\n\t\t#a1\n\t\t#a2\n\t\t$(bar)\n}\n",
+      "expected_minify": "{\nfoo&&$(bar)\n}\n",
+      "expected_single_line": "{ foo && $( #a1\n\t#a2\n\tbar); }\n"
+    },
+    {
+      "index": 215,
+      "input": "foo | while read l; do\nbar\ndone",
+      "expected_default": "foo | while read l; do\n\tbar\ndone\n",
+      "expected_minify": "foo|while read l;do\nbar\ndone\n",
+      "expected_single_line": "foo | while read l; do bar; done\n"
+    },
+    {
+      "index": 216,
+      "input": "while x; do\n\t#comment\n\ty\ndone",
+      "expected_default": "while x; do\n\t#comment\n\ty\ndone\n",
+      "expected_minify": "while x;do\ny\ndone\n",
+      "expected_single_line": "while x; do\n\t#comment\n\ty; done\n"
+    },
+    {
+      "index": 217,
+      "input": "while x\ndo\n\ty\ndone",
+      "expected_default": "while x; do\n\ty\ndone\n",
+      "expected_minify": "while x;do\ny\ndone\n",
+      "expected_single_line": "while x; do y; done\n"
+    },
+    {
+      "index": 218,
+      "input": "\"\\\nfoo\"",
+      "expected_default": "\"\\\nfoo\"\n",
+      "expected_minify": "\"\\\nfoo\"\n",
+      "expected_single_line": "\"foo\"\n"
+    },
+    {
+      "index": 219,
+      "input": "'\\\nfoo'",
+      "expected_default": "'\\\nfoo'\n",
+      "expected_minify": "'\\\nfoo'\n",
+      "expected_single_line": "'\\\nfoo'\n"
+    },
+    {
+      "index": 220,
+      "input": "\"foo\\\n  bar\"",
+      "expected_default": "\"foo\\\n  bar\"\n",
+      "expected_minify": "\"foo\\\n  bar\"\n",
+      "expected_single_line": "\"foo  bar\"\n"
+    },
+    {
+      "index": 221,
+      "input": "'foo\\\n  bar'",
+      "expected_default": "'foo\\\n  bar'\n",
+      "expected_minify": "'foo\\\n  bar'\n",
+      "expected_single_line": "'foo\\\n  bar'\n"
+    },
+    {
+      "index": 222,
+      "input": "v=\"\\\nfoo\"",
+      "expected_default": "v=\"\\\nfoo\"\n",
+      "expected_minify": "v=\"\\\nfoo\"\n",
+      "expected_single_line": "v=\"foo\"\n"
+    },
+    {
+      "index": 223,
+      "input": "v=foo\\\nbar",
+      "expected_default": "v=foobar\n",
+      "expected_minify": "v=foobar\n",
+      "expected_single_line": "v=foobar\n"
+    },
+    {
+      "index": 224,
+      "input": "v='foo'\\\n'bar'",
+      "expected_default": "v='foo''bar'\n",
+      "expected_minify": "v='foo''bar'\n",
+      "expected_single_line": "v='foo''bar'\n"
+    },
+    {
+      "index": 225,
+      "input": "v=\\\n\"foo\"",
+      "expected_default": "v=\"foo\"\n",
+      "expected_minify": "v=\"foo\"\n",
+      "expected_single_line": "v=\"foo\"\n"
+    },
+    {
+      "index": 226,
+      "input": "v=\\\nfoo\\\n$bar",
+      "expected_default": "v=foo$bar\n",
+      "expected_minify": "v=foo$bar\n",
+      "expected_single_line": "v=foo$bar\n"
+    },
+    {
+      "index": 227,
+      "input": "\"\\\n\\\nfoo\\\n\\\n\"",
+      "expected_default": "\"\\\n\\\nfoo\\\n\\\n\"\n",
+      "expected_minify": "\"\\\n\\\nfoo\\\n\\\n\"\n",
+      "expected_single_line": "\"foo\\\n\\\n\"\n"
+    },
+    {
+      "index": 228,
+      "input": "'\\\n\\\nfoo\\\n\\\n'",
+      "expected_default": "'\\\n\\\nfoo\\\n\\\n'\n",
+      "expected_minify": "'\\\n\\\nfoo\\\n\\\n'\n",
+      "expected_single_line": "'\\\n\\\nfoo\\\n\\\n'\n"
+    },
+    {
+      "index": 229,
+      "input": "foo \\\n>bar\netc",
+      "expected_default": "foo \\\n\t>bar\netc\n",
+      "expected_minify": "foo > \\\nbar\netc\n",
+      "expected_single_line": "foo >bar; etc\n"
+    },
+    {
+      "index": 230,
+      "input": "foo \\\nfoo2 \\\n>bar",
+      "expected_default": "foo \\\n\tfoo2 \\\n\t>bar\n",
+      "expected_minify": "foo \\\nfoo2 > \\\nbar\n",
+      "expected_single_line": "foo foo2 >bar\n"
+    },
+    {
+      "index": 231,
+      "input": "> >(foo)",
+      "expected_default": "> >(foo)\n",
+      "expected_minify": "> >(foo)\n",
+      "expected_single_line": "> >(foo)\n"
+    },
+    {
+      "index": 232,
+      "input": "x > >(foo) y",
+      "expected_default": "x > >(foo) y\n",
+      "expected_minify": "x > >(foo) y\n",
+      "expected_single_line": "x > >(foo) y\n"
+    },
+    {
+      "index": 233,
+      "input": "a | (x) |\n\tb",
+      "expected_default": "a | (x) |\n\tb\n",
+      "expected_minify": "a|(x)|b\n",
+      "expected_single_line": "a | (x) | b\n"
+    },
+    {
+      "index": 234,
+      "input": "a | (\n\tx\n\ty\n) |\n\tb",
+      "expected_default": "a | (\n\tx\n\ty\n) |\n\tb\n",
+      "expected_minify": "a|(x\ny)|b\n",
+      "expected_single_line": "a | (x; y) | b\n"
+    },
+    {
+      "index": 235,
+      "input": "a |\n\tif foo; then\n\t\tbar\n\tfi |\n\tb",
+      "expected_default": "a |\n\tif foo; then\n\t\tbar\n\tfi |\n\tb\n",
+      "expected_minify": "a|if foo;then\nbar\nfi|b\n",
+      "expected_single_line": "a | if foo; then bar; fi | b\n"
+    },
+    {
+      "index": 236,
+      "input": "a | if foo; then\n\tbar\nfi",
+      "expected_default": "a | if foo; then\n\tbar\nfi\n",
+      "expected_minify": "a|if foo;then\nbar\nfi\n",
+      "expected_single_line": "a | if foo; then bar; fi\n"
+    },
+    {
+      "index": 237,
+      "input": "a | b | if foo; then\n\tbar\nfi",
+      "expected_default": "a | b | if foo; then\n\tbar\nfi\n",
+      "expected_minify": "a|b|if foo;then\nbar\nfi\n",
+      "expected_single_line": "a | b | if foo; then bar; fi\n"
+    },
+    {
+      "index": 238,
+      "input": "case $i in\n1)\nfoo\n;;\nesac",
+      "expected_default": "case $i in\n1)\n\tfoo\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo\nesac\n",
+      "expected_single_line": "case $i in 1) foo ;; esac\n"
+    },
+    {
+      "index": 239,
+      "input": "case $i in\n1)\nfoo\nesac",
+      "expected_default": "case $i in\n1)\n\tfoo\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo\nesac\n",
+      "expected_single_line": "case $i in 1) foo ;; esac\n"
+    },
+    {
+      "index": 240,
+      "input": "case $i in\n1) foo\nesac",
+      "expected_default": "case $i in\n1) foo ;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo\nesac\n",
+      "expected_single_line": "case $i in 1) foo ;; esac\n"
+    },
+    {
+      "index": 241,
+      "input": "case $i in\n1) foo; bar\nesac",
+      "expected_default": "case $i in\n1)\n\tfoo\n\tbar\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo\nbar\nesac\n",
+      "expected_single_line": "case $i in 1) foo; bar ;; esac\n"
+    },
+    {
+      "index": 242,
+      "input": "case $i in\n1) foo; bar;;\nesac",
+      "expected_default": "case $i in\n1)\n\tfoo\n\tbar\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo\nbar\nesac\n",
+      "expected_single_line": "case $i in 1) foo; bar ;; esac\n"
+    },
+    {
+      "index": 243,
+      "input": "case $i in\n1)\n#foo \t\n;;\nesac",
+      "expected_default": "case $i in\n1)\n\t#foo\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)\nesac\n",
+      "expected_single_line": "case $i in 1)\n\t#foo\n\t;; esac\n"
+    },
+    {
+      "index": 244,
+      "input": "case $i in\n1)\n\t;;\n\n2)\n\t;;\nesac",
+      "expected_default": "case $i in\n1)\n\t;;\n\n2)\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)\n;;\n2)\nesac\n",
+      "expected_single_line": "case $i in 1) ;; 2) ;; esac\n"
+    },
+    {
+      "index": 245,
+      "input": "case $i\nin\n1)\n\t;;\nesac",
+      "expected_default": "case $i in\n1)\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)\nesac\n",
+      "expected_single_line": "case $i in 1) ;; esac\n"
+    },
+    {
+      "index": 246,
+      "input": "case $i in\n1)\n\ta\n\t#b\n\t;;\nesac",
+      "expected_default": "case $i in\n1)\n\ta\n\t#b\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)a\nesac\n",
+      "expected_single_line": "case $i in 1) a\n\t#b\n\t;; esac\n"
+    },
+    {
+      "index": 247,
+      "input": "case $i in\n1) foo() { bar; } ;;\nesac",
+      "expected_default": "case $i in\n1) foo() { bar; } ;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo(){ bar;}\nesac\n",
+      "expected_single_line": "case $i in 1) foo() { bar; } ;; esac\n"
+    },
+    {
+      "index": 248,
+      "input": "case $i in\n1) ;; #foo\nesac",
+      "expected_default": "case $i in\n1) ;; #foo\nesac\n",
+      "expected_minify": "case $i in\n1)\nesac\n",
+      "expected_single_line": "case $i in 1) ;; #foo\nesac\n"
+    },
+    {
+      "index": 249,
+      "input": "case $i in\n#foo\nesac",
+      "expected_default": "case $i in\n#foo\nesac\n",
+      "expected_minify": "case $i in\nesac\n",
+      "expected_single_line": "case $i in\n#foo\nesac\n"
+    },
+    {
+      "index": 250,
+      "input": "case $i in\n#before\n1) ;;\nesac",
+      "expected_default": "case $i in\n#before\n1) ;;\nesac\n",
+      "expected_minify": "case $i in\n1)\nesac\n",
+      "expected_single_line": "case $i in\n#before\n1) ;; esac\n"
+    },
+    {
+      "index": 251,
+      "input": "case $i in\n#bef\n1) ;; #inl\nesac",
+      "expected_default": "case $i in\n#bef\n1) ;; #inl\nesac\n",
+      "expected_minify": "case $i in\n1)\nesac\n",
+      "expected_single_line": "case $i in\n#bef\n1) ;; #inl\nesac\n"
+    },
+    {
+      "index": 252,
+      "input": "case $i in\n#before1\n'1') ;;\n#before2\n'2') ;;\nesac",
+      "expected_default": "case $i in\n#before1\n'1') ;;\n#before2\n'2') ;;\nesac\n",
+      "expected_minify": "case $i in\n'1');;\n'2')\nesac\n",
+      "expected_single_line": "case $i in\n#before1\n'1') ;;\n#before2\n'2') ;; esac\n"
+    },
+    {
+      "index": 253,
+      "input": "case $i in\n1) ;; #inl1\n2) ;; #inl2\nesac",
+      "expected_default": "case $i in\n1) ;; #inl1\n2) ;; #inl2\nesac\n",
+      "expected_minify": "case $i in\n1);;\n2)\nesac\n",
+      "expected_single_line": "case $i in 1) ;; #inl1\n2) ;;            #inl2\nesac\n"
+    },
+    {
+      "index": 254,
+      "input": "case $i in\n#bef\n1) #inl\n\tfoo\n\t;;\nesac",
+      "expected_default": "case $i in\n#bef\n1) #inl\n\tfoo\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)foo\nesac\n",
+      "expected_single_line": "case $i in\n#bef\n1) #inl\n\tfoo ;; esac\n"
+    },
+    {
+      "index": 255,
+      "input": "case $i in\n1) #inl\n\t;;\nesac",
+      "expected_default": "case $i in\n1) #inl\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)\nesac\n",
+      "expected_single_line": "case $i in 1) #inl\n\t;; esac\n"
+    },
+    {
+      "index": 256,
+      "input": "case $i in\n1) a \\\n\tb ;;\nesac",
+      "expected_default": "case $i in\n1) a \\\n\tb ;;\nesac\n",
+      "expected_minify": "case $i in\n1)a \\\nb\nesac\n",
+      "expected_single_line": "case $i in 1) a b ;; esac\n"
+    },
+    {
+      "index": 257,
+      "input": "case $i in\n1 | 2 | \\\n\t3 | 4) a b ;;\nesac",
+      "expected_default": "case $i in\n1 | 2 | \\\n\t3 | 4) a b ;;\nesac\n",
+      "expected_minify": "case $i in\n1|2|\\\n3|4)a b\nesac\n",
+      "expected_single_line": "case $i in 1 | 2 | 3 | 4) a b ;; esac\n"
+    },
+    {
+      "index": 258,
+      "input": "case $i in\n1 | 2 | \\\n\t3 | 4)\n\ta b\n\t;;\nesac",
+      "expected_default": "case $i in\n1 | 2 | \\\n\t3 | 4)\n\ta b\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1|2|\\\n3|4)a b\nesac\n",
+      "expected_single_line": "case $i in 1 | 2 | 3 | 4) a b ;; esac\n"
+    },
+    {
+      "index": 259,
+      "input": "case $i in\nx) ;;\ny) for n in 1; do echo $n; done ;;\nesac",
+      "expected_default": "case $i in\nx) ;;\ny) for n in 1; do echo $n; done ;;\nesac\n",
+      "expected_minify": "case $i in\nx);;\ny)for n in 1;do echo $n;done\nesac\n",
+      "expected_single_line": "case $i in x) ;; y) for n in 1; do echo $n; done ;; esac\n"
+    },
+    {
+      "index": 260,
+      "input": "case a in b) [[ x =~ y ]] ;; esac",
+      "expected_default": "case a in b) [[ x =~ y ]] ;; esac\n",
+      "expected_minify": "case a in b)[[ x =~ y ]];esac\n",
+      "expected_single_line": "case a in b) [[ x =~ y ]] ;; esac\n"
+    },
+    {
+      "index": 261,
+      "input": "case a in b) [[ a =~ b$ || c =~ d$ ]] ;; esac",
+      "expected_default": "case a in b) [[ a =~ b$ || c =~ d$ ]] ;; esac\n",
+      "expected_minify": "case a in b)[[ a =~ b$ || c =~ d$ ]];esac\n",
+      "expected_single_line": "case a in b) [[ a =~ b$ || c =~ d$ ]] ;; esac\n"
+    },
+    {
+      "index": 262,
+      "input": "case a in b) [[ a =~ (b) ]] ;; esac",
+      "expected_default": "case a in b) [[ a =~ (b) ]] ;; esac\n",
+      "expected_minify": "case a in b)[[ a =~ (b) ]];esac\n",
+      "expected_single_line": "case a in b) [[ a =~ (b) ]] ;; esac\n"
+    },
+    {
+      "index": 263,
+      "input": "[[ (a =~ b$) ]]",
+      "expected_default": "[[ (a =~ b$) ]]\n",
+      "expected_minify": "[[ (a =~ b$) ]]\n",
+      "expected_single_line": "[[ (a =~ b$) ]]\n"
+    },
+    {
+      "index": 264,
+      "input": "[[ a && ((b || c) && d) ]]",
+      "expected_default": "[[ a && ((b || c) && d) ]]\n",
+      "expected_minify": "[[ a && ((b || c) && d) ]]\n",
+      "expected_single_line": "[[ a && ((b || c) && d) ]]\n"
+    },
+    {
+      "index": 265,
+      "input": "[[ a &&\n\tb ]]",
+      "expected_default": "[[ a &&\n\tb ]]\n",
+      "expected_minify": "[[ a &&\nb ]]\n",
+      "expected_single_line": "[[ a && b ]]\n"
+    },
+    {
+      "index": 266,
+      "input": "[[ a ||\n\tb ]]",
+      "expected_default": "[[ a ||\n\tb ]]\n",
+      "expected_minify": "[[ a ||\nb ]]\n",
+      "expected_single_line": "[[ a || b ]]\n"
+    },
+    {
+      "index": 267,
+      "input": "[[ -f \\\n\tfoo ]]",
+      "expected_default": "[[ -f foo ]]\n",
+      "expected_minify": "[[ -f foo ]]\n",
+      "expected_single_line": "[[ -f foo ]]\n"
+    },
+    {
+      "index": 268,
+      "input": "[[ foo \\\n\t-ef \\\n\tbar ]]",
+      "expected_default": "[[ foo -ef bar ]]\n",
+      "expected_minify": "[[ foo -ef bar ]]\n",
+      "expected_single_line": "[[ foo -ef bar ]]\n"
+    },
+    {
+      "index": 269,
+      "input": "[[ a && \\\nb \\\n && c ]]",
+      "expected_default": "[[ a &&\n\tb &&\n\tc ]]\n",
+      "expected_minify": "[[ a &&\nb &&\nc ]]\n",
+      "expected_single_line": "[[ a && b && c ]]\n"
+    },
+    {
+      "index": 270,
+      "input": "[[ a\n]]; foo",
+      "expected_default": "[[ a ]]\nfoo\n",
+      "expected_minify": "[[ a ]]\nfoo\n",
+      "expected_single_line": "[[ a ]]; foo\n"
+    },
+    {
+      "index": 271,
+      "input": "[[ a\n]] # comment",
+      "expected_default": "[[ a ]] # comment\n",
+      "expected_minify": "[[ a ]]\n",
+      "expected_single_line": "[[ a ]] # comment\n"
+    },
+    {
+      "index": 272,
+      "input": "[[ a ]] &&\n# 1\n[[ b && $(c) == d ||\n# 2\ne || f ||\n# 3\ng ]]",
+      "expected_default": "[[ a ]] &&\n\t# 1\n\t[[ b && $(c) == d ||\n\t\t# 2\n\t\te || f ||\n\t\t# 3\n\t\tg ]]\n",
+      "expected_minify": "[[ a ]]&&[[ b && $(c) == d ||\ne || f ||\ng ]]\n",
+      "expected_single_line": "[[ a ]] && [[ b && $( # 1\n\tc) == d ||\n# 2\ne || f ||\n# 3\ng ]]\n"
+    },
+    {
+      "index": 273,
+      "input": "x && [[ a ||\n#c\nb ]]",
+      "expected_default": "x && [[ a ||\n\t#c\n\tb ]]\n",
+      "expected_minify": "x&&[[ a ||\nb ]]\n",
+      "expected_single_line": "x && [[ a ||\n\t#c\n\tb ]]\n"
+    },
+    {
+      "index": 274,
+      "input": "[[ a ||\n# c\n$(b) ]]",
+      "expected_default": "[[ a ||\n\t# c\n\t$(b) ]]\n",
+      "expected_minify": "[[ a ||\n$(b) ]]\n",
+      "expected_single_line": "[[ a ||\n\t# c\n\t$(b) ]]\n"
+    },
+    {
+      "index": 275,
+      "input": "((a\n)) && b",
+      "expected_default": "((a)) && b\n",
+      "expected_minify": "((a))&&b\n",
+      "expected_single_line": "((a)) && b\n"
+    },
+    {
+      "index": 276,
+      "input": "((a\n)) # comment",
+      "expected_default": "((a)) # comment\n",
+      "expected_minify": "((a))\n",
+      "expected_single_line": "((a)) # comment\n"
+    },
+    {
+      "index": 277,
+      "input": "((a + (1\n) + 2))",
+      "expected_default": "((a + (1) + 2))\n",
+      "expected_minify": "((a+(1)+2))\n",
+      "expected_single_line": "((a + (1) + 2))\n"
+    },
+    {
+      "index": 278,
+      "input": "((\n a > 2\n &&\n a < 10\n)) && echo in range",
+      "expected_default": "((\na > 2 &&\na < 10)) && echo in range\n",
+      "expected_minify": "((a>2&&a<10))&&echo in range\n",
+      "expected_single_line": "((a > 2 && a < 10)) && echo in range\n"
+    },
+    {
+      "index": 279,
+      "input": "if x; then\n((a &&\nb))\nfi",
+      "expected_default": "if x; then\n\t((a &&\n\tb))\nfi\n",
+      "expected_minify": "if x;then\n((a&&b))\nfi\n",
+      "expected_single_line": "if x; then ((a && b)); fi\n"
+    },
+    {
+      "index": 280,
+      "input": "echo $((a +\n\tb)) \"$((c,\n\td))\"",
+      "expected_default": "echo $((a +\nb)) \"$((c,\nd))\"\n",
+      "expected_minify": "echo $((a+b)) \"$((c,d))\"\n",
+      "expected_single_line": "echo $((a + b)) \"$((c, d))\"\n"
+    },
+    {
+      "index": 281,
+      "input": "for ((i = 0;\n\ti < 3;\n\ti++)); do\n\tfoo\ndone",
+      "expected_default": "for ((i = 0;\ni < 3;\ni++)); do\n\tfoo\ndone\n",
+      "expected_minify": "for ((i=0; i<3; i++));do\nfoo\ndone\n",
+      "expected_single_line": "for ((i = 0; i < 3; i++)); do foo; done\n"
+    },
+    {
+      "index": 282,
+      "input": "echo $((a[b +\nc] +\nd)) ${a[b +\nc]} ${a:b +\nc}",
+      "expected_default": "echo $((a[b + \\\nc] +\nd)) ${a[b + \\\nc]} ${a:b+ \\\nc}\n",
+      "expected_minify": "echo $((a[b+c]+d)) ${a[b+c]} ${a:b+c}\n",
+      "expected_single_line": "echo $((a[b + c] + d)) ${a[b + c]} ${a:b+c}\n"
+    },
+    {
+      "index": 283,
+      "input": "echo ${a[$((b +\nc))]}\na[$((b +\nc))]=x",
+      "expected_default": "echo ${a[$((b + \\\nc))]}\na[$((b + \\\n\tc))]=x\n",
+      "expected_minify": "echo ${a[$((b+c))]}\na[$((b+c))]=x\n",
+      "expected_single_line": "echo ${a[$((b + c))]}; a[$((b + c))]=x\n"
+    },
+    {
+      "index": 284,
+      "input": "let a+\\\nb y=e[f+\\\ng] a[i+1]=x",
+      "expected_default": "let a+b y=e[f+g] a[i+1]=x\n",
+      "expected_minify": "let a+b y=e[f+g] a[i+1]=x\n",
+      "expected_single_line": "let a+b y=e[f+g] a[i+1]=x\n"
+    },
+    {
+      "index": 285,
+      "input": "f() {\n\tlet a+\\\nb x=$((c +\nd))\n}",
+      "expected_default": "f() {\n\tlet a+b x=$((c + d))\n}\n",
+      "expected_minify": "f(){\nlet a+b x=$((c+d))\n}\n",
+      "expected_single_line": "f() { let a+b x=$((c + d)); }\n"
+    },
+    {
+      "index": 286,
+      "input": "echo $((a +\n-b)) $((\n(a + b))) $((\n! a))",
+      "expected_default": "echo $((a +\n-b)) $((\n(a + b))) $((\n! a))\n",
+      "expected_minify": "echo $((a+-b)) $(((a + b))) $((!a))\n",
+      "expected_single_line": "echo $((a + -b)) $(((a + b))) $((! a))\n"
+    },
+    {
+      "index": 287,
+      "input": "[[ (a\n) && b ]]",
+      "expected_default": "[[ (a) && b ]]\n",
+      "expected_minify": "[[ (a) && b ]]\n",
+      "expected_single_line": "[[ (a) && b ]]\n"
+    },
+    {
+      "index": 288,
+      "input": "{\n\t[[ a || b ]]\n}",
+      "expected_default": "{\n\t[[ a || b ]]\n}\n",
+      "expected_minify": "{\n[[ a || b ]]\n}\n",
+      "expected_single_line": "{ [[ a || b ]]; }\n"
+    },
+    {
+      "index": 289,
+      "input": "a=(\nb\nc\n) b=c",
+      "expected_default": "a=(\n\tb\n\tc\n) b=c\n",
+      "expected_minify": "a=(\nb\nc) b=c\n",
+      "expected_single_line": "a=(b c) b=c\n"
+    },
+    {
+      "index": 290,
+      "input": "a=(\n\t#before\n\tb #inline\n)",
+      "expected_default": "a=(\n\t#before\n\tb #inline\n)\n",
+      "expected_minify": "a=(\nb)\n",
+      "expected_single_line": "a=(\n\t#before\n\tb #inline\n)\n"
+    },
+    {
+      "index": 291,
+      "input": "a=(\n\tb #foo\n\tc #bar\n)",
+      "expected_default": "a=(\n\tb #foo\n\tc #bar\n)\n",
+      "expected_minify": "a=(\nb\nc)\n",
+      "expected_single_line": "a=(b #foo\n\tc #bar\n)\n"
+    },
+    {
+      "index": 292,
+      "input": "a=(\n\tb\n\n\t#foo\n\t#bar\n\tc\n)",
+      "expected_default": "a=(\n\tb\n\n\t#foo\n\t#bar\n\tc\n)\n",
+      "expected_minify": "a=(\nb\nc)\n",
+      "expected_single_line": "a=(b\n\n\t#foo\n\t#bar\n\tc)\n"
+    },
+    {
+      "index": 293,
+      "input": "a=(\n\t#foo\n\t#bar\n\tc\n)",
+      "expected_default": "a=(\n\t#foo\n\t#bar\n\tc\n)\n",
+      "expected_minify": "a=(\nc)\n",
+      "expected_single_line": "a=(\n\t#foo\n\t#bar\n\tc)\n"
+    },
+    {
+      "index": 294,
+      "input": "a=(\n\t#lone\n)",
+      "expected_default": "a=(\n\t#lone\n)\n",
+      "expected_minify": "a=()\n",
+      "expected_single_line": "a=(\n\t#lone\n)\n"
+    },
+    {
+      "index": 295,
+      "input": "a=(\n\n)",
+      "expected_default": "a=(\n\n)\n",
+      "expected_minify": "a=()\n",
+      "expected_single_line": "a=()\n"
+    },
+    {
+      "index": 296,
+      "input": "a=(\n\tx\n\n\ty\n)",
+      "expected_default": "a=(\n\tx\n\n\ty\n)\n",
+      "expected_minify": "a=(\nx\ny)\n",
+      "expected_single_line": "a=(x y)\n"
+    },
+    {
+      "index": 297,
+      "input": "foo <<EOF | $(bar)\n3\nEOF",
+      "expected_default": "foo <<EOF | $(bar)\n3\nEOF\n",
+      "expected_minify": "foo <<EOF|$(bar)\n3\nEOF\n",
+      "expected_single_line": "foo <<EOF | $(bar)\n3\nEOF\n"
+    },
+    {
+      "index": 298,
+      "input": "cat <<EOF | tee >({ a; b; } >&2)\nbody\nEOF",
+      "expected_default": "cat <<EOF | tee >({\n\ta\n\tb\n} >&2)\nbody\nEOF\n",
+      "expected_minify": "cat <<EOF|tee >({\na\nb\n} >&2)\nbody\nEOF\n",
+      "expected_single_line": "cat <<EOF | tee >({ a; b; } >&2)\nbody\nEOF\n"
+    },
+    {
+      "index": 299,
+      "input": "cat <<EOF | tee $(\n\ta\n\tb\n)\nbody\nEOF",
+      "expected_default": "cat <<EOF | tee $(\n\ta\n\tb\n)\nbody\nEOF\n",
+      "expected_minify": "cat <<EOF|tee $(a\nb)\nbody\nEOF\n",
+      "expected_single_line": "cat <<EOF | tee $(a; b)\nbody\nEOF\n"
+    },
+    {
+      "index": 300,
+      "input": "cat <<EOF <$(a; b)\nbody\nEOF",
+      "expected_default": "cat <<EOF <$(\n\ta\n\tb\n)\nbody\nEOF\n",
+      "expected_minify": "cat <<EOF <$(a\nb)\nbody\nEOF\n",
+      "expected_single_line": "cat <<EOF <$(a; b)\nbody\nEOF\n"
+    },
+    {
+      "index": 301,
+      "input": "a <<EOF\n$(\n\tb\n\tc)\nEOF",
+      "expected_default": "a <<EOF\n$(\n\tb\n\tc\n)\nEOF\n",
+      "expected_minify": "a <<EOF\n$(b\nc)\nEOF\n",
+      "expected_single_line": "a <<EOF\n$(b; c)\nEOF\n"
+    },
+    {
+      "index": 302,
+      "input": "<<EOF1\n$(\n\t<<EOF2\ninner\nEOF2\n)\nEOF1",
+      "expected_default": "<<EOF1\n$(\n\t<<EOF2\ninner\nEOF2\n)\nEOF1\n",
+      "expected_minify": "<<EOF1\n$(<<EOF2\ninner\nEOF2\n)\nEOF1\n",
+      "expected_single_line": "<<EOF1\n$(<<EOF2)\nEOF1\n\ninner\nEOF2"
+    },
+    {
+      "index": 303,
+      "input": "<(<<EOF\nbody\nEOF\n)",
+      "expected_default": "<(<<EOF\nbody\nEOF\n)\n",
+      "expected_minify": "<(<<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "<(<<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 304,
+      "input": "$(cat <<EOF\nbody\nEOF\n)",
+      "expected_default": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 305,
+      "input": "\"$(cat <<EOF | sed x\nbody\nEOF\n)\"",
+      "expected_default": "\"$(cat <<EOF | sed x\nbody\nEOF\n)\"\n",
+      "expected_minify": "\"$(cat <<EOF|sed x\nbody\nEOF\n)\"\n",
+      "expected_single_line": "\"$(cat <<EOF | sed x)\"\nbody\nEOF\n"
+    },
+    {
+      "index": 306,
+      "input": "$(cat <<EOF\nEOF\n)",
+      "expected_default": "$(cat <<EOF\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF)\nEOF\n"
+    },
+    {
+      "index": 307,
+      "input": "$(cat <<-EOF\n\tEOF\n)",
+      "expected_default": "$(cat <<-EOF\nEOF\n)\n",
+      "expected_minify": "$(cat <<-EOF\n\tEOF\n)\n",
+      "expected_single_line": "$(cat <<-EOF)\nEOF\n"
+    },
+    {
+      "index": 308,
+      "input": "${ cat <<EOF\nbody\nEOF\n}",
+      "expected_default": "${ cat <<EOF\nbody\nEOF\n}\n",
+      "expected_minify": "${ cat <<EOF\nbody\nEOF\n}\n",
+      "expected_single_line": "${ cat <<EOF;}\nbody\nEOF\n"
+    },
+    {
+      "index": 309,
+      "input": "f() {\n\tx=$(cat <<-EOF\n\t\tbody\n\tEOF\n\t)\n}",
+      "expected_default": "f() {\n\tx=$(cat <<-EOF\n\t\tbody\n\tEOF\n\t)\n}\n",
+      "expected_minify": "f(){\nx=$(cat <<-EOF\n\t\tbody\n\tEOF\n)\n}\n",
+      "expected_single_line": "f() { x=$(cat <<-EOF); }\n\tbody\nEOF\n"
+    },
+    {
+      "index": 310,
+      "input": "`cat <<EOF\nbody\nEOF`",
+      "expected_default": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 311,
+      "input": "{ cat <<EOF\nbody\nEOF\n}",
+      "expected_default": "{ cat <<EOF\nbody\nEOF\n}\n",
+      "expected_minify": "{ cat <<EOF\nbody\nEOF\n}\n",
+      "expected_single_line": "{ cat <<EOF; }\nbody\nEOF\n"
+    },
+    {
+      "index": 312,
+      "input": "usage() { cat <<EOF\nbody\nEOF\n}",
+      "expected_default": "usage() { cat <<EOF\nbody\nEOF\n}\n",
+      "expected_minify": "usage(){ cat <<EOF\nbody\nEOF\n}\n",
+      "expected_single_line": "usage() { cat <<EOF; }\nbody\nEOF\n"
+    },
+    {
+      "index": 313,
+      "input": "if a; then cat <<EOF\nbody\nEOF\nfi",
+      "expected_default": "if a; then cat <<EOF\nbody\nEOF\nfi\n",
+      "expected_minify": "if a;then cat <<EOF\nbody\nEOF\nfi\n",
+      "expected_single_line": "if a; then cat <<EOF; fi\nbody\nEOF\n"
+    },
+    {
+      "index": 314,
+      "input": "$(if a; then cat <<EOF\nbody\nEOF\nfi)",
+      "expected_default": "$(if a; then cat <<EOF\nbody\nEOF\nfi)\n",
+      "expected_minify": "$(if a;then cat <<EOF\nbody\nEOF\nfi)\n",
+      "expected_single_line": "$(if a; then cat <<EOF; fi)\nbody\nEOF\n"
+    },
+    {
+      "index": 315,
+      "input": "$(cat \"$(a; b)\" <<EOF\nbody\nEOF\n)",
+      "expected_default": "$(cat \"$(\n\ta\n\tb\n)\" <<EOF\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat \"$(a\nb)\" <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat \"$(a; b)\" <<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 316,
+      "input": "$(a &&\n\tcat <<EOF\nbody\nEOF\n)",
+      "expected_default": "$(a &&\n\tcat <<EOF\nbody\nEOF\n)\n",
+      "expected_minify": "$(a&&cat <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(a && cat <<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 317,
+      "input": "$(cat <<EOF >\"$(dirname x)/y\"\nbody\nEOF\n)",
+      "expected_default": "$(cat <<EOF >\"$(dirname x)/y\"\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF >\"$(dirname x)/y\"\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF >\"$(dirname x)/y\")\nbody\nEOF\n"
+    },
+    {
+      "index": 318,
+      "input": "$(cat <<EOF | tee $(a && b)\nbody\nEOF\n)",
+      "expected_default": "$(cat <<EOF | tee $(a && b)\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF|tee $(a&&b)\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF | tee $(a && b))\nbody\nEOF\n"
+    },
+    {
+      "index": 319,
+      "input": "$(cat <<A | cat - <<B\na\nA\n$(\n\tb\n\tc\n)\nB\n)",
+      "expected_default": "$(cat <<A | cat - <<B\na\nA\n$(\n\tb\n\tc\n)\nB\n)\n",
+      "expected_minify": "$(cat <<A|cat - <<B\na\nA\n$(b\nc)\nB\n)\n",
+      "expected_single_line": "$(cat <<A | cat - <<B)\na\nA\n$(b; c)\nB\n"
+    },
+    {
+      "index": 320,
+      "input": "$(cat <<EOF | tee $(a; b)\nbody\nEOF\n)",
+      "expected_default": "$(cat <<EOF | tee $(\n\ta\n\tb\n)\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF|tee $(a\nb)\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF | tee $(a; b))\nbody\nEOF\n"
+    },
+    {
+      "index": 321,
+      "input": "$(cat <<EOF <$(a; b)\nbody\nEOF\n)",
+      "expected_default": "$(cat <<EOF <$(\n\ta\n\tb\n)\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF <$(a\nb)\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF <$(a; b))\nbody\nEOF\n"
+    },
+    {
+      "index": 322,
+      "input": "$(cat <<EOF \"a\nb\" >\"c\nd\"\nbody\nEOF\n)",
+      "expected_default": "$(cat \"a\nb\" <<EOF >\"c\nd\"\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat \"a\nb\" <<EOF >\"c\nd\"\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat \"a\nb\" <<EOF >\"c\nd\")\nbody\nEOF\n"
+    },
+    {
+      "index": 323,
+      "input": "$({ cat <<EOF; }\nbody\nEOF\n)",
+      "expected_default": "$(\n\t{ cat <<EOF; }\nbody\nEOF\n)\n",
+      "expected_minify": "$({\ncat <<EOF\nbody\nEOF\n})\n",
+      "expected_single_line": "$({ cat <<EOF; })\nbody\nEOF\n"
+    },
+    {
+      "index": 324,
+      "input": "$({ a; cat <<EOF; }\nbody\nEOF\n)",
+      "expected_default": "$(\n\t{\n\t\ta\n\t\tcat <<EOF\nbody\nEOF\n\t}\n)\n",
+      "expected_minify": "$({\na\ncat <<EOF\nbody\nEOF\n})\n",
+      "expected_single_line": "$({ a; cat <<EOF; })\nbody\nEOF\n"
+    },
+    {
+      "index": 325,
+      "input": "$(cat <<EOF && { a; b; }\nbody\nEOF\n)",
+      "expected_default": "$(\n\tcat <<EOF && {\nbody\nEOF\n\t\ta\n\t\tb\n\t}\n)\n",
+      "expected_minify": "$(cat <<EOF&&{\nbody\nEOF\na\nb\n})\n",
+      "expected_single_line": "$(cat <<EOF && { a; b; })\nbody\nEOF\n"
+    },
+    {
+      "index": 326,
+      "input": "$(\n\tcat <<EOF\nbody\nEOF\n)",
+      "expected_default": "$(\n\tcat <<EOF\nbody\nEOF\n)\n",
+      "expected_minify": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 327,
+      "input": "$(\n\tcat <<EOF\nbody\nEOF\n\n)",
+      "expected_default": "$(\n\tcat <<EOF\nbody\nEOF\n\n)\n",
+      "expected_minify": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF)\nbody\nEOF\n"
+    },
+    {
+      "index": 328,
+      "input": "$(\n\tcat <<EOF\nbody\nEOF\n\t# c\n)",
+      "expected_default": "$(\n\tcat <<EOF\nbody\nEOF\n\t# c\n)\n",
+      "expected_minify": "$(cat <<EOF\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF\nbody\nEOF\n\t# c\n)\n"
+    },
+    {
+      "index": 329,
+      "input": "$(if a; then\n\tcat <<EOF\nbody\nEOF\nfi)",
+      "expected_default": "$(if a; then\n\tcat <<EOF\nbody\nEOF\nfi)\n",
+      "expected_minify": "$(if a;then\ncat <<EOF\nbody\nEOF\nfi)\n",
+      "expected_single_line": "$(if a; then cat <<EOF; fi)\nbody\nEOF\n"
+    },
+    {
+      "index": 330,
+      "input": "$(cat <<EOF \\\n\t| sed x\nbody\nEOF\n)",
+      "expected_default": "$(\n\tcat <<EOF |\nbody\nEOF\n\t\tsed x\n)\n",
+      "expected_minify": "$(cat <<EOF|sed x\nbody\nEOF\n)\n",
+      "expected_single_line": "$(cat <<EOF | sed x)\nbody\nEOF\n"
+    },
+    {
+      "index": 331,
+      "input": "( (foo) )\n$( (foo) )\n<( (foo) )",
+      "expected_default": "( (foo) )\n$( (foo) )\n<((foo))\n",
+      "expected_minify": "( (foo) )\n$( (foo) )\n<((foo))\n",
+      "expected_single_line": "( (foo) ); $( (foo) ); <((foo))\n"
+    },
+    {
+      "index": 332,
+      "input": "if ( ((foo)) || bar ); then baz; fi",
+      "expected_default": "if ( ((foo)) || bar); then baz; fi\n",
+      "expected_minify": "if ( ((foo))||bar);then baz;fi\n",
+      "expected_single_line": "if ( ((foo)) || bar); then baz; fi\n"
+    },
+    {
+      "index": 333,
+      "input": "if x; then (\n\ty\n) & fi",
+      "expected_default": "if x; then (\n\ty\n) & fi\n",
+      "expected_minify": "if x;then (y)&fi\n",
+      "expected_single_line": "if x; then (y) & fi\n"
+    },
+    {
+      "index": 334,
+      "input": "\"foo\n$(bar)\"",
+      "expected_default": "\"foo\n$(bar)\"\n",
+      "expected_minify": "\"foo\n$(bar)\"\n",
+      "expected_single_line": "\"foo\n$(bar)\"\n"
+    },
+    {
+      "index": 335,
+      "input": "\"foo\\\n$(bar)\"",
+      "expected_default": "\"foo\\\n$(bar)\"\n",
+      "expected_minify": "\"foo\\\n$(bar)\"\n",
+      "expected_single_line": "\"foo$(bar)\"\n"
+    },
+    {
+      "index": 336,
+      "input": "\"foo\\\nbar\"",
+      "expected_default": "\"foo\\\nbar\"\n",
+      "expected_minify": "\"foo\\\nbar\"\n",
+      "expected_single_line": "\"foobar\"\n"
+    },
+    {
+      "index": 337,
+      "input": "((foo++)) || bar",
+      "expected_default": "((foo++)) || bar\n",
+      "expected_minify": "((foo++))||bar\n",
+      "expected_single_line": "((foo++)) || bar\n"
+    },
+    {
+      "index": 338,
+      "input": "(( ! 0 )) && echo true",
+      "expected_default": "((! 0)) && echo true\n",
+      "expected_minify": "((!0))&&echo true\n",
+      "expected_single_line": "((! 0)) && echo true\n"
+    },
+    {
+      "index": 339,
+      "input": "a=b \\\nc=d \\\nfoo",
+      "expected_default": "a=b \\\n\tc=d \\\n\tfoo\n",
+      "expected_minify": "a=b c=d \\\nfoo\n",
+      "expected_single_line": "a=b c=d foo\n"
+    },
+    {
+      "index": 340,
+      "input": "a=b \\\nc=d \\\nfoo \\\nbar",
+      "expected_default": "a=b \\\n\tc=d \\\n\tfoo \\\n\tbar\n",
+      "expected_minify": "a=b c=d \\\nfoo \\\nbar\n",
+      "expected_single_line": "a=b c=d foo bar\n"
+    },
+    {
+      "index": 341,
+      "input": "a=b \\\nlocal c",
+      "expected_default": "a=b \\\n\tlocal c\n",
+      "expected_minify": "a=b local c\n",
+      "expected_single_line": "a=b local c\n"
+    },
+    {
+      "index": 342,
+      "input": "a=b \\\nexport \\\nc=d",
+      "expected_default": "a=b \\\n\texport \\\n\tc=d\n",
+      "expected_minify": "a=b export c=d\n",
+      "expected_single_line": "a=b export c=d\n"
+    },
+    {
+      "index": 343,
+      "input": "a $(x) \\\n\tb",
+      "expected_default": "a $(x) \\\n\tb\n",
+      "expected_minify": "a $(x) \\\nb\n",
+      "expected_single_line": "a $(x) b\n"
+    },
+    {
+      "index": 344,
+      "input": "a=$(b) \\\nc=d \\\nfoo",
+      "expected_default": "a=$(b) \\\n\tc=d \\\n\tfoo\n",
+      "expected_minify": "a=$(b) c=d \\\nfoo\n",
+      "expected_single_line": "a=$(b) c=d foo\n"
+    },
+    {
+      "index": 345,
+      "input": "a=`b` \\\nc=d \\\nfoo",
+      "expected_default": "a=$(b) \\\n\tc=d \\\n\tfoo\n",
+      "expected_minify": "a=$(b) c=d \\\nfoo\n",
+      "expected_single_line": "a=$(b) c=d foo\n"
+    },
+    {
+      "index": 346,
+      "input": "a=<(b) \\\nc=d \\\nfoo",
+      "expected_default": "a=<(b) \\\n\tc=d \\\n\tfoo\n",
+      "expected_minify": "a=<(b) c=d \\\nfoo\n",
+      "expected_single_line": "a=<(b) c=d foo\n"
+    },
+    {
+      "index": 347,
+      "input": "a=${ b;} \\\nc=d \\\nfoo",
+      "expected_default": "a=${ b;} \\\n\tc=d \\\n\tfoo\n",
+      "expected_minify": "a=${ b;} c=d \\\nfoo\n",
+      "expected_single_line": "a=${ b;} c=d foo\n"
+    },
+    {
+      "index": 348,
+      "input": "a=$((1 + $(b))) \\\nc=d \\\nfoo",
+      "expected_default": "a=$((1 + $(b))) \\\n\tc=d \\\n\tfoo\n",
+      "expected_minify": "a=$((1+$(b))) c=d \\\nfoo\n",
+      "expected_single_line": "a=$((1 + $(b))) c=d foo\n"
+    },
+    {
+      "index": 349,
+      "input": "a=$(b >c) \\\nd=e \\\nfoo",
+      "expected_default": "a=$(b >c) \\\n\td=e \\\n\tfoo\n",
+      "expected_minify": "a=$(b >c) d=e \\\nfoo\n",
+      "expected_single_line": "a=$(b >c) d=e foo\n"
+    },
+    {
+      "index": 350,
+      "input": "foo >$(a) \\\n2>b",
+      "expected_default": "foo >$(a) \\\n\t2>b\n",
+      "expected_minify": "foo >$(a) 2> \\\nb\n",
+      "expected_single_line": "foo >$(a) 2>b\n"
+    },
+    {
+      "index": 351,
+      "input": "x=${b:-\\\nc}",
+      "expected_default": "x=${b:-\\\nc}\n",
+      "expected_minify": "x=${b:-\\\nc}\n",
+      "expected_single_line": "x=${b:-c}\n"
+    },
+    {
+      "index": 352,
+      "input": "echo $(a)${b:-\\\nc} ${b:-x\\\n$c}",
+      "expected_default": "echo $(a)${b:-\\\nc} ${b:-x\\\n$c}\n",
+      "expected_minify": "echo $(a)${b:-\\\nc} ${b:-x\\\n$c}\n",
+      "expected_single_line": "echo $(a)${b:-c} ${b:-x$c}\n"
+    },
+    {
+      "index": 353,
+      "input": "echo \"$(a)${b/x/\\\nc}\" ${b//\\\nx/y}",
+      "expected_default": "echo \"$(a)${b/x/\\\nc}\" ${b//\\\nx/y}\n",
+      "expected_minify": "echo \"$(a)${b/x/\\\nc}\" ${b//\\\nx/y}\n",
+      "expected_single_line": "echo \"$(a)${b/x/c}\" ${b//x/y}\n"
+    },
+    {
+      "index": 354,
+      "input": "cat <<<\"${b:-\\\nc}\"",
+      "expected_default": "cat <<<\"${b:-\\\nc}\"\n",
+      "expected_minify": "cat <<<\"${b:-\\\nc}\"\n",
+      "expected_single_line": "cat <<<\"${b:-c}\"\n"
+    },
+    {
+      "index": 355,
+      "input": "f() { echo \"${b:-\\\nc}\"; }",
+      "expected_default": "f() { echo \"${b:-\\\nc}\"; }\n",
+      "expected_minify": "f(){ echo \"${b:-\\\nc}\";}\n",
+      "expected_single_line": "f() { echo \"${b:-c}\"; }\n"
+    },
+    {
+      "index": 356,
+      "input": "a=($(b)\nc)",
+      "expected_default": "a=($(b)\n\tc)\n",
+      "expected_minify": "a=($(b)\nc)\n",
+      "expected_single_line": "a=($(b) c)\n"
+    },
+    {
+      "index": 357,
+      "input": "a=(`b`\nc)",
+      "expected_default": "a=($(b)\n\tc)\n",
+      "expected_minify": "a=($(b)\nc)\n",
+      "expected_single_line": "a=($(b) c)\n"
+    },
+    {
+      "index": 358,
+      "input": "a=(\"$(b)\" <(c)\nd\n$(e))",
+      "expected_default": "a=(\"$(b)\" <(c)\n\td\n\t$(e))\n",
+      "expected_minify": "a=(\"$(b)\" <(c)\nd\n$(e))\n",
+      "expected_single_line": "a=(\"$(b)\" <(c) d $(e))\n"
+    },
+    {
+      "index": 359,
+      "input": "case a in\nb) case \"$(c)\" in\nd) e ;;\nesac ;;\nesac",
+      "expected_default": "case a in\nb) case \"$(c)\" in\n\td) e ;;\n\tesac ;;\nesac\n",
+      "expected_minify": "case a in\nb)case \"$(c)\" in\nd)e\nesac\nesac\n",
+      "expected_single_line": "case a in b) case \"$(c)\" in d) e ;; esac ;; esac\n"
+    },
+    {
+      "index": 360,
+      "input": "foo $(case a in b) c ;;\nd) e ;;\nesac)",
+      "expected_default": "foo $(case a in b) c ;;\n\td) e ;;\n\tesac)\n",
+      "expected_minify": "foo $(case a in b)c;;\nd)e\nesac)\n",
+      "expected_single_line": "foo $(case a in b) c ;; d) e ;; esac)\n"
+    },
+    {
+      "index": 361,
+      "input": "a=(${b}\n\tc)",
+      "expected_default": "a=(${b}\n\tc)\n",
+      "expected_minify": "a=($b\nc)\n",
+      "expected_single_line": "a=(${b} c)\n"
+    },
+    {
+      "index": 362,
+      "input": "a=($(b)\n)",
+      "expected_default": "a=($(b)\n)\n",
+      "expected_minify": "a=($(b))\n",
+      "expected_single_line": "a=($(b))\n"
+    },
+    {
+      "index": 363,
+      "input": "a=(\n\t$(b)\n\tc\n)",
+      "expected_default": "a=(\n\t$(b)\n\tc\n)\n",
+      "expected_minify": "a=(\n$(b)\nc)\n",
+      "expected_single_line": "a=($(b) c)\n"
+    },
+    {
+      "index": 364,
+      "input": "a=$(\n\tb\n)",
+      "expected_default": "a=$(\n\tb\n)\n",
+      "expected_minify": "a=$(b)\n",
+      "expected_single_line": "a=$(b)\n"
+    },
+    {
+      "index": 365,
+      "input": "a=$(b $(c) \\\n\td)",
+      "expected_default": "a=$(b $(c) \\\n\td)\n",
+      "expected_minify": "a=$(b $(c) \\\nd)\n",
+      "expected_single_line": "a=$(b $(c) d)\n"
+    },
+    {
+      "index": 366,
+      "input": "foo $(if a \"x\ny\"\nthen\n\tb\nfi)",
+      "expected_default": "foo $(if a \"x\ny\"\nthen\n\tb\nfi)\n",
+      "expected_minify": "foo $(if a \"x\ny\";then\nb\nfi)\n",
+      "expected_single_line": "foo $(if a \"x\ny\"; then b; fi)\n"
+    },
+    {
+      "index": 367,
+      "input": "foo $(case a in b) c ;;\nesac)",
+      "expected_default": "foo $(case a in b) c ;;\nesac)\n",
+      "expected_minify": "foo $(case a in b)c\nesac)\n",
+      "expected_single_line": "foo $(case a in b) c ;; esac)\n"
+    },
+    {
+      "index": 368,
+      "input": "case a in\nb) case c in d) e ;;\nesac ;;\nesac",
+      "expected_default": "case a in\nb) case c in d) e ;;\nesac ;;\nesac\n",
+      "expected_minify": "case a in\nb)case c in d)e\nesac\nesac\n",
+      "expected_single_line": "case a in b) case c in d) e ;; esac ;; esac\n"
+    },
+    {
+      "index": 369,
+      "input": "a=$(if b; then\n\tc\nfi) \\\nd=$(e) \\\nf=g",
+      "expected_default": "a=$(if b; then\n\tc\nfi) \\\nd=$(e) \\\nf=g\n",
+      "expected_minify": "a=$(if b;then\nc\nfi) d=$(e) f=g\n",
+      "expected_single_line": "a=$(if b; then c; fi) d=$(e) f=g\n"
+    },
+    {
+      "index": 370,
+      "input": "\"foo\nbar\"\netc",
+      "expected_default": "\"foo\nbar\"\netc\n",
+      "expected_minify": "\"foo\nbar\"\netc\n",
+      "expected_single_line": "\"foo\nbar\"; etc\n"
+    },
+    {
+      "index": 371,
+      "input": "\"foo\nbar\nbar2\"\netc",
+      "expected_default": "\"foo\nbar\nbar2\"\netc\n",
+      "expected_minify": "\"foo\nbar\nbar2\"\netc\n",
+      "expected_single_line": "\"foo\nbar\nbar2\"; etc\n"
+    },
+    {
+      "index": 372,
+      "input": "a=\"$b\n\"\nd=e",
+      "expected_default": "a=\"$b\n\"\nd=e\n",
+      "expected_minify": "a=\"$b\n\"\nd=e\n",
+      "expected_single_line": "a=\"$b\n\"; d=e\n"
+    },
+    {
+      "index": 373,
+      "input": "\"\n\"\n\nfoo",
+      "expected_default": "\"\n\"\n\nfoo\n",
+      "expected_minify": "\"\n\"\nfoo\n",
+      "expected_single_line": "\"\n\"; foo\n"
+    },
+    {
+      "index": 374,
+      "input": "$\"\n\"\n\nfoo",
+      "expected_default": "$\"\n\"\n\nfoo\n",
+      "expected_minify": "$\"\n\"\nfoo\n",
+      "expected_single_line": "$\"\n\"; foo\n"
+    },
+    {
+      "index": 375,
+      "input": "'\n'\n\nfoo",
+      "expected_default": "'\n'\n\nfoo\n",
+      "expected_minify": "'\n'\nfoo\n",
+      "expected_single_line": "'\n'; foo\n"
+    },
+    {
+      "index": 376,
+      "input": "$'\n'\n\nfoo",
+      "expected_default": "$'\n'\n\nfoo\n",
+      "expected_minify": "$'\n'\nfoo\n",
+      "expected_single_line": "$'\n'; foo\n"
+    },
+    {
+      "index": 377,
+      "input": "foo <<EOF\na\nb\nc\nd\nEOF\n{\n\tbar\n}",
+      "expected_default": "foo <<EOF\na\nb\nc\nd\nEOF\n{\n\tbar\n}\n",
+      "expected_minify": "foo <<EOF\na\nb\nc\nd\nEOF\n{\nbar\n}\n",
+      "expected_single_line": "foo <<EOF; { bar; }\na\nb\nc\nd\nEOF\n"
+    },
+    {
+      "index": 378,
+      "input": "foo bar # one\nif a; then\n\tb\nfi # two",
+      "expected_default": "foo bar # one\nif a; then\n\tb\nfi # two\n",
+      "expected_minify": "foo bar\nif a;then\nb\nfi\n",
+      "expected_single_line": "foo bar;         # one\nif a; then b; fi # two\n"
+    },
+    {
+      "index": 379,
+      "input": "# foo\n\n\nbar",
+      "expected_default": "# foo\n\nbar\n",
+      "expected_minify": "bar\n",
+      "expected_single_line": "# foo\n\nbar\n"
+    },
+    {
+      "index": 380,
+      "input": "# foo\n\n\nbar\nbaz",
+      "expected_default": "# foo\n\nbar\nbaz\n",
+      "expected_minify": "bar\nbaz\n",
+      "expected_single_line": "# foo\n\nbar; baz\n"
+    },
+    {
+      "index": 381,
+      "input": "#foo\n#\n#bar",
+      "expected_default": "#foo\n#\n#bar\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#foo\n#\n#bar\n"
+    },
+    {
+      "index": 382,
+      "input": "(0 #\n0)#\n0",
+      "expected_default": "(\n\t0 #\n\t0\n) #\n0\n",
+      "expected_minify": "(0\n0)\n0\n",
+      "expected_single_line": "(0; #\n\t0); #\n0\n"
+    },
+    {
+      "index": 383,
+      "input": "a | #c1\n\t(\n\t\tb\n\t)",
+      "expected_default": "a | #c1\n\t(\n\t\tb\n\t)\n",
+      "expected_minify": "a|(b)\n",
+      "expected_single_line": "a | ( #c1\n\tb)\n"
+    },
+    {
+      "index": 384,
+      "input": "a | #c1\n\t{\n\t\tb\n\t}",
+      "expected_default": "a | #c1\n\t{\n\t\tb\n\t}\n",
+      "expected_minify": "a|{\nb\n}\n",
+      "expected_single_line": "a | { #c1\n\tb; }\n"
+    },
+    {
+      "index": 385,
+      "input": "a | #c1\n\tif b; then\n\t\tc\n\tfi",
+      "expected_default": "a | #c1\n\tif b; then\n\t\tc\n\tfi\n",
+      "expected_minify": "a|if b;then\nc\nfi\n",
+      "expected_single_line": "a | if #c1\n\tb; then c; fi\n"
+    },
+    {
+      "index": 386,
+      "input": "a | #c1\n\t#c2\n\t#c3\n\tb",
+      "expected_default": "a | #c1\n\t#c2\n\t#c3\n\tb\n",
+      "expected_minify": "a|b\n",
+      "expected_single_line": "a | b #c1\n#c2\n#c3\n"
+    },
+    {
+      "index": 387,
+      "input": "a && #c1\n\t(\n\t\tb\n\t)",
+      "expected_default": "a && #c1\n\t(\n\t\tb\n\t)\n",
+      "expected_minify": "a&&(b)\n",
+      "expected_single_line": "a && ( #c1\n\tb)\n"
+    },
+    {
+      "index": 388,
+      "input": "f() body # comment",
+      "expected_default": "f() body # comment\n",
+      "expected_minify": "f()body\n",
+      "expected_single_line": "f() body # comment\n"
+    },
+    {
+      "index": 389,
+      "input": "f <<EOF\nbody\nEOF",
+      "expected_default": "f <<EOF\nbody\nEOF\n",
+      "expected_minify": "f <<EOF\nbody\nEOF\n",
+      "expected_single_line": "f <<EOF\nbody\nEOF\n"
+    },
+    {
+      "index": 390,
+      "input": "f <<EOF\nEOF",
+      "expected_default": "f <<EOF\nEOF\n",
+      "expected_minify": "f <<EOF\nEOF\n",
+      "expected_single_line": "f <<EOF\nEOF\n"
+    },
+    {
+      "index": 391,
+      "input": "f <<-EOF\n\tbody\nEOF",
+      "expected_default": "f <<-EOF\n\tbody\nEOF\n",
+      "expected_minify": "f <<-EOF\n\tbody\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\tbody\nEOF\n"
+    },
+    {
+      "index": 392,
+      "input": "f <<-EOF\nbody\nEOF",
+      "expected_default": "f <<-EOF\n\tbody\nEOF\n",
+      "expected_minify": "f <<-EOF\nbody\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\tbody\nEOF\n"
+    },
+    {
+      "index": 393,
+      "input": "f <<-EOF\nEOF",
+      "expected_default": "f <<-EOF\nEOF\n",
+      "expected_minify": "f <<-EOF\nEOF\n",
+      "expected_single_line": "f <<-EOF\nEOF\n"
+    },
+    {
+      "index": 394,
+      "input": "f <<-EOF\n\n\nEOF",
+      "expected_default": "f <<-EOF\n\n\nEOF\n",
+      "expected_minify": "f <<-EOF\n\n\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\n\nEOF\n"
+    },
+    {
+      "index": 395,
+      "input": "f <<-EOF\n\n\tindented\n\nEOF",
+      "expected_default": "f <<-EOF\n\n\tindented\n\nEOF\n",
+      "expected_minify": "f <<-EOF\n\n\tindented\n\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\n\tindented\n\nEOF\n"
+    },
+    {
+      "index": 396,
+      "input": "{\n\tf <<EOF\nEOF\n}",
+      "expected_default": "{\n\tf <<EOF\nEOF\n}\n",
+      "expected_minify": "{\nf <<EOF\nEOF\n}\n",
+      "expected_single_line": "{ f <<EOF; }\nEOF\n"
+    },
+    {
+      "index": 397,
+      "input": "{\n\tf <<-EOF\n\t\tbody\n\tEOF\n}",
+      "expected_default": "{\n\tf <<-EOF\n\t\tbody\n\tEOF\n}\n",
+      "expected_minify": "{\nf <<-EOF\n\t\tbody\n\tEOF\n}\n",
+      "expected_single_line": "{ f <<-EOF; }\n\tbody\nEOF\n"
+    },
+    {
+      "index": 398,
+      "input": "{\n\tf <<-EOF\n\t\tbody\n\tEOF\n\tf2\n}",
+      "expected_default": "{\n\tf <<-EOF\n\t\tbody\n\tEOF\n\tf2\n}\n",
+      "expected_minify": "{\nf <<-EOF\n\t\tbody\n\tEOF\nf2\n}\n",
+      "expected_single_line": "{ f <<-EOF; f2; }\n\tbody\nEOF\n"
+    },
+    {
+      "index": 399,
+      "input": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF",
+      "expected_default": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF\n",
+      "expected_minify": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF\n"
+    },
+    {
+      "index": 400,
+      "input": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF",
+      "expected_default": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF\n",
+      "expected_minify": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\t{\n\t\tnicely indented\n\t}\nEOF\n"
+    },
+    {
+      "index": 401,
+      "input": "f <<-EOF\n\t{\nbadly indented\n\t}\nEOF",
+      "expected_default": "f <<-EOF\n\t{\n\tbadly indented\n\t}\nEOF\n",
+      "expected_minify": "f <<-EOF\n\t{\nbadly indented\n\t}\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\t{\n\tbadly indented\n\t}\nEOF\n"
+    },
+    {
+      "index": 402,
+      "input": "f <<-EOF\n\t\t{\n\t\t\ttoo indented\n\t\t}\nEOF",
+      "expected_default": "f <<-EOF\n\t{\n\t\ttoo indented\n\t}\nEOF\n",
+      "expected_minify": "f <<-EOF\n\t\t{\n\t\t\ttoo indented\n\t\t}\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\t{\n\t\ttoo indented\n\t}\nEOF\n"
+    },
+    {
+      "index": 403,
+      "input": "f <<-EOF\n{\n\ttoo little indented\n}\nEOF",
+      "expected_default": "f <<-EOF\n\t{\n\t\ttoo little indented\n\t}\nEOF\n",
+      "expected_minify": "f <<-EOF\n{\n\ttoo little indented\n}\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\t{\n\t\ttoo little indented\n\t}\nEOF\n"
+    },
+    {
+      "index": 404,
+      "input": "<<-EOF\n\t$foo\nEOF\n\n{\n\tbar\n}",
+      "expected_default": "<<-EOF\n\t$foo\nEOF\n\n{\n\tbar\n}\n",
+      "expected_minify": "<<-EOF\n\t$foo\nEOF\n{\nbar\n}\n",
+      "expected_single_line": "<<-EOF; { bar; }\n\t$foo\nEOF\n"
+    },
+    {
+      "index": 405,
+      "input": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb1\n\t\t\tb2\n\t\tB\n\t)\nA",
+      "expected_default": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb1\n\t\t\tb2\n\t\tB\n\t)\nA\n",
+      "expected_minify": "f <<-A\n\ta $(g <<-B\n\t\t\tb1\n\t\t\tb2\n\t\tB\n)\nA\n",
+      "expected_single_line": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb1\n\t\t\tb2\n\t\tB\n\t)\nA\n"
+    },
+    {
+      "index": 406,
+      "input": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb $(\n\t\t\t\th <<-C\n\t\t\t\t\tc1\n\t\t\t\tC\n\t\t\t)\n\t\tB\n\t)\nA",
+      "expected_default": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb $(\n\t\t\t\th <<-C\n\t\t\t\t\tc1\n\t\t\t\tC\n\t\t\t)\n\t\tB\n\t)\nA\n",
+      "expected_minify": "f <<-A\n\ta $(g <<-B\n\t\t\tb $(h <<-C\n\t\t\t\t\tc1\n\t\t\t\tC\n)\n\t\tB\n)\nA\n",
+      "expected_single_line": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb $(\n\t\t\t\th <<-C\n\t\t\t\t\tc1\n\t\t\t\tC\n\t\t\t)\n\t\tB\n\t)\nA\n"
+    },
+    {
+      "index": 407,
+      "input": "f <<-EOF\n\tfoo\tbar\nEOF",
+      "expected_default": "f <<-EOF\n\tfoo\tbar\nEOF\n",
+      "expected_minify": "f <<-EOF\n\tfoo\tbar\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\tfoo\tbar\nEOF\n"
+    },
+    {
+      "index": 408,
+      "input": "f <<EOF\na\u000bb\fc\nEOF",
+      "expected_default": "f <<EOF\na\u000bb\fc\nEOF\n",
+      "expected_minify": "f <<EOF\na\u000bb\fc\nEOF\n",
+      "expected_single_line": "f <<EOF\na\u000bb\fc\nEOF\n"
+    },
+    {
+      "index": 409,
+      "input": "f <<-EOF\n\ta\u000bb\f\tc\nEOF",
+      "expected_default": "f <<-EOF\n\ta\u000bb\f\tc\nEOF\n",
+      "expected_minify": "f <<-EOF\n\ta\u000bb\f\tc\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\ta\u000bb\f\tc\nEOF\n"
+    },
+    {
+      "index": 410,
+      "input": "f <<-EOF\n\ta $(\n\t\techo \"x\ty\"\n\t)\nEOF",
+      "expected_default": "f <<-EOF\n\ta $(\n\t\techo \"x\ty\"\n\t)\nEOF\n",
+      "expected_minify": "f <<-EOF\n\ta $(echo \"x\ty\")\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\ta $(\n\t\techo \"x\ty\"\n\t)\nEOF\n"
+    },
+    {
+      "index": 411,
+      "input": "f <<-EOF\n\t$(\n\tfoo #c1\n\tfoobar #c2\n\t)\nEOF",
+      "expected_default": "f <<-EOF\n\t$(\n\t\tfoo    #c1\n\t\tfoobar #c2\n\t)\nEOF\n",
+      "expected_minify": "f <<-EOF\n\t$(foo\nfoobar)\nEOF\n",
+      "expected_single_line": "f <<-EOF\n\t$(\n\t\tfoo    #c1\n\t\tfoobar #c2\n\t)\nEOF\n"
+    },
+    {
+      "index": 412,
+      "input": "f <<-A\n\ta $(\n\t\tg <<B\nb1\nB\n\t)\nA",
+      "expected_default": "f <<-A\n\ta $(\n\t\tg <<B\nb1\nB\n\t)\nA\n",
+      "expected_minify": "f <<-A\n\ta $(g <<B\nb1\nB\n)\nA\n",
+      "expected_single_line": "f <<-A\n\ta $(\n\t\tg <<B\nb1\nB\n\t)\nA\n"
+    },
+    {
+      "index": 413,
+      "input": "f <<-A\n\ta $(\n\t\tg <<B\nb1\tx\n\t\tkeep\nB\n\t)\nA",
+      "expected_default": "f <<-A\n\ta $(\n\t\tg <<B\nb1\tx\n\t\tkeep\nB\n\t)\nA\n",
+      "expected_minify": "f <<-A\n\ta $(g <<B\nb1\tx\n\t\tkeep\nB\n)\nA\n",
+      "expected_single_line": "f <<-A\n\ta $(\n\t\tg <<B\nb1\tx\n\t\tkeep\nB\n\t)\nA\n"
+    },
+    {
+      "index": 414,
+      "input": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb $(\n\t\t\t\th <<C\nc1\nC\n\t\t\t)\n\t\tB\n\t)\nA",
+      "expected_default": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb $(\n\t\t\t\th <<C\nc1\nC\n\t\t\t)\n\t\tB\n\t)\nA\n",
+      "expected_minify": "f <<-A\n\ta $(g <<-B\n\t\t\tb $(h <<C\nc1\nC\n)\n\t\tB\n)\nA\n",
+      "expected_single_line": "f <<-A\n\ta $(\n\t\tg <<-B\n\t\t\tb $(\n\t\t\t\th <<C\nc1\nC\n\t\t\t)\n\t\tB\n\t)\nA\n"
+    },
+    {
+      "index": 415,
+      "input": "f <<EOF\nEOF\n# comment",
+      "expected_default": "f <<EOF\nEOF\n# comment\n",
+      "expected_minify": "f <<EOF\nEOF\n",
+      "expected_single_line": "f <<EOF\nEOF\n# comment\n"
+    },
+    {
+      "index": 416,
+      "input": "f <<EOF\nEOF\n# comment\nbar",
+      "expected_default": "f <<EOF\nEOF\n# comment\nbar\n",
+      "expected_minify": "f <<EOF\nEOF\nbar\n",
+      "expected_single_line": "f <<EOF;\nEOF\n# comment\nbar\n"
+    },
+    {
+      "index": 417,
+      "input": "f <<EOF # inline\n$(\n\t# inside\n)\nEOF\n# outside\nbar",
+      "expected_default": "f <<EOF # inline\n$(\n\t# inside\n)\nEOF\n# outside\nbar\n",
+      "expected_minify": "f <<EOF\n$()\nEOF\nbar\n",
+      "expected_single_line": "f <<EOF; # inline\n$(\n\t# inside\n)\nEOF\n# outside\nbar\n"
+    },
+    {
+      "index": 418,
+      "input": "while foo; do\n\tbar\ndone <<-EOF # inline\n\tbaz\nEOF",
+      "expected_default": "while foo; do\n\tbar\ndone <<-EOF # inline\n\tbaz\nEOF\n",
+      "expected_minify": "while foo;do\nbar\ndone <<-EOF\n\tbaz\nEOF\n",
+      "expected_single_line": "while foo; do bar; done <<-EOF # inline\n\tbaz\nEOF\n"
+    },
+    {
+      "index": 419,
+      "input": "{\n\tcat <<EOF\nEOF\n\t# comment\n}",
+      "expected_default": "{\n\tcat <<EOF\nEOF\n\t# comment\n}\n",
+      "expected_minify": "{\ncat <<EOF\nEOF\n}\n",
+      "expected_single_line": "{ cat <<EOF\nEOF\n\t# comment\n}\n"
+    },
+    {
+      "index": 420,
+      "input": "foo \\\n\tbar \\\n\t# comment\n\nbaz",
+      "expected_default": "foo \\\n\tbar \\\n\t# comment\n\nbaz\n",
+      "expected_minify": "foo \\\nbar\nbaz\n",
+      "expected_single_line": "foo bar; # comment\n\nbaz\n"
+    },
+    {
+      "index": 421,
+      "input": "foo \\\n\t# comment\nbar",
+      "expected_default": "foo \\\n\t# comment\nbar\n",
+      "expected_minify": "foo\nbar\n",
+      "expected_single_line": "foo; # comment\nbar\n"
+    },
+    {
+      "index": 422,
+      "input": "{\n\tfoo \\\n\t\tbar \\\n\t\t# comment\n}",
+      "expected_default": "{\n\tfoo \\\n\t\tbar \\\n\t\t# comment\n}\n",
+      "expected_minify": "{\nfoo \\\nbar\n}\n",
+      "expected_single_line": "{ foo bar # comment\n}\n"
+    },
+    {
+      "index": 423,
+      "input": "case x in\na)\n\tfoo \\\n\t\t# comment\n\t;;\nesac",
+      "expected_default": "case x in\na)\n\tfoo \\\n\t\t# comment\n\t;;\nesac\n",
+      "expected_minify": "case x in\na)foo\nesac\n",
+      "expected_single_line": "case x in a) foo # comment\n\t;; esac\n"
+    },
+    {
+      "index": 424,
+      "input": "foo >bar \\\n\t# comment",
+      "expected_default": "foo >bar \\\n\t# comment\n",
+      "expected_minify": "foo >bar\n",
+      "expected_single_line": "foo >bar # comment\n"
+    },
+    {
+      "index": 425,
+      "input": "foo & \\\n\t# comment",
+      "expected_default": "foo & \\\n\t# comment\n",
+      "expected_minify": "foo&\n",
+      "expected_single_line": "foo & # comment\n"
+    },
+    {
+      "index": 426,
+      "input": "f() { foo; } \\\n\t# comment",
+      "expected_default": "f() { foo; } \\\n\t# comment\n",
+      "expected_minify": "f(){ foo;}\n",
+      "expected_single_line": "f() { foo; } # comment\n"
+    },
+    {
+      "index": 427,
+      "input": "foo &&\n\tbar \\\n\t# comment",
+      "expected_default": "foo &&\n\tbar \\\n\t# comment\n",
+      "expected_minify": "foo&&bar\n",
+      "expected_single_line": "foo && bar # comment\n"
+    },
+    {
+      "index": 428,
+      "input": "foo |\n\tbar \\\n\t# comment",
+      "expected_default": "foo |\n\tbar \\\n\t# comment\n",
+      "expected_minify": "foo|bar\n",
+      "expected_single_line": "foo | bar # comment\n"
+    },
+    {
+      "index": 429,
+      "input": "cat <<EOF \\\n\t# comment\nbody\nEOF",
+      "expected_default": "cat <<EOF \\\n\t# comment\nbody\nEOF\n",
+      "expected_minify": "cat <<EOF\nbody\nEOF\n",
+      "expected_single_line": "cat <<EOF # comment\nbody\nEOF\n"
+    },
+    {
+      "index": 430,
+      "input": "<<EOF \\\n\t# comment\nbody\nEOF",
+      "expected_default": "<<EOF \\\n\t# comment\nbody\nEOF\n",
+      "expected_minify": "<<EOF\nbody\nEOF\n",
+      "expected_single_line": "<<EOF # comment\nbody\nEOF\n"
+    },
+    {
+      "index": 431,
+      "input": "foo <<EOF \\\n\tbar \\\n\t# comment\nbody\nEOF",
+      "expected_default": "foo \\\n\tbar <<EOF \\\n\t# comment\nbody\nEOF\n",
+      "expected_minify": "foo \\\nbar <<EOF\nbody\nEOF\n",
+      "expected_single_line": "foo bar <<EOF # comment\nbody\nEOF\n"
+    },
+    {
+      "index": 432,
+      "input": "foo; \\\n\t# comment",
+      "expected_default": "foo \\\n\t# comment\n",
+      "expected_minify": "foo\n",
+      "expected_single_line": "foo # comment\n"
+    },
+    {
+      "index": 433,
+      "input": "foo \\\n\\\n\t\t# comment",
+      "expected_default": "foo \\\n\t# comment\n",
+      "expected_minify": "foo\n",
+      "expected_single_line": "foo # comment\n"
+    },
+    {
+      "index": 434,
+      "input": "foo && \\\n\t# comment\n\tbar",
+      "expected_default": "foo &&\n\t# comment\n\tbar\n",
+      "expected_minify": "foo&&bar\n",
+      "expected_single_line": "foo && bar # comment\n"
+    },
+    {
+      "index": 435,
+      "input": "a=(x \\\n\t# comment\n)",
+      "expected_default": "a=(x\n\t# comment\n)\n",
+      "expected_minify": "a=(x)\n",
+      "expected_single_line": "a=(x\n\t# comment\n)\n"
+    },
+    {
+      "index": 436,
+      "input": "if foo # inline\nthen\n\tbar\nfi",
+      "expected_default": "if foo; then # inline\n\tbar\nfi\n",
+      "expected_minify": "if foo;then\nbar\nfi\n",
+      "expected_single_line": "if foo; then # inline\n\tbar; fi\n"
+    },
+    {
+      "index": 437,
+      "input": "for i; do echo $i; done",
+      "expected_default": "for i; do echo $i; done\n",
+      "expected_minify": "for i;do echo $i;done\n",
+      "expected_single_line": "for i; do echo $i; done\n"
+    },
+    {
+      "index": 438,
+      "input": "for i in; do echo $i; done",
+      "expected_default": "for i in; do echo $i; done\n",
+      "expected_minify": "for i in;do echo $i;done\n",
+      "expected_single_line": "for i in; do echo $i; done\n"
+    },
+    {
+      "index": 439,
+      "input": "x && for i in a # c\ndo :; done",
+      "expected_default": "x && for i in a; do # c\n\t:\ndone\n",
+      "expected_minify": "x&&for i in a;do :;done\n",
+      "expected_single_line": "x && for i in a; do # c\n\t:; done\n"
+    },
+    {
+      "index": 440,
+      "input": "for foo in a b # inline\ndo\n\tbar\ndone",
+      "expected_default": "for foo in a b; do # inline\n\tbar\ndone\n",
+      "expected_minify": "for foo in a b;do\nbar\ndone\n",
+      "expected_single_line": "for foo in a b; do # inline\n\tbar; done\n"
+    },
+    {
+      "index": 441,
+      "input": "if x # inline\nthen bar; fi",
+      "expected_default": "if x; then # inline\n\tbar\nfi\n",
+      "expected_minify": "if x;then bar;fi\n",
+      "expected_single_line": "if x; then # inline\n\tbar; fi\n"
+    },
+    {
+      "index": 442,
+      "input": "for i in a b # inline\ndo bar; done",
+      "expected_default": "for i in a b; do # inline\n\tbar\ndone\n",
+      "expected_minify": "for i in a b;do bar;done\n",
+      "expected_single_line": "for i in a b; do # inline\n\tbar; done\n"
+    },
+    {
+      "index": 443,
+      "input": "for i #a\n\tin 1; do #b\nx\ndone",
+      "expected_default": "for i in \\\n\t1; do #a\n\t#b\n\tx\ndone\n",
+      "expected_minify": "for i in \\\n1;do\nx\ndone\n",
+      "expected_single_line": "for i in 1; do #a\n\t#b\n\tx; done\n"
+    },
+    {
+      "index": 444,
+      "input": "foo() # inline\n{\n\tbar\n}",
+      "expected_default": "foo() { # inline\n\tbar\n}\n",
+      "expected_minify": "foo(){\nbar\n}\n",
+      "expected_single_line": "foo() { # inline\n\tbar; }\n"
+    },
+    {
+      "index": 445,
+      "input": "foo() #before\n(\n\tbar #inline\n)",
+      "expected_default": "foo() ( #before\n\tbar #inline\n)\n",
+      "expected_minify": "foo()(bar)\n",
+      "expected_single_line": "foo() ( #before\n\tbar #inline\n)\n"
+    },
+    {
+      "index": 446,
+      "input": "foo() (#before\n\tbar #inline\n)",
+      "expected_default": "foo() ( #before\n\tbar #inline\n)\n",
+      "expected_minify": "foo()(bar)\n",
+      "expected_single_line": "foo() ( #before\n\tbar #inline\n)\n"
+    },
+    {
+      "index": 447,
+      "input": "foo()\n#before-1\n(#before-2\n\tbar #inline\n)",
+      "expected_default": "foo() ( #before-1\n\t#before-2\n\tbar #inline\n)\n",
+      "expected_minify": "foo()(bar)\n",
+      "expected_single_line": "foo() ( #before-1\n\t#before-2\n\tbar #inline\n)\n"
+    },
+    {
+      "index": 448,
+      "input": "(#before\n\tbar #inline\n)",
+      "expected_default": "( #before\n\tbar #inline\n)\n",
+      "expected_minify": "(bar)\n",
+      "expected_single_line": "( #before\n\tbar #inline\n)\n"
+    },
+    {
+      "index": 449,
+      "input": "(\n#before\n\tbar #inline\n)",
+      "expected_default": "(\n\t#before\n\tbar #inline\n)\n",
+      "expected_minify": "(bar)\n",
+      "expected_single_line": "(\n\t#before\n\tbar #inline\n)\n"
+    },
+    {
+      "index": 450,
+      "input": "foo=$(#before\n\tbar #inline\n)",
+      "expected_default": "foo=$( #before\n\tbar #inline\n)\n",
+      "expected_minify": "foo=$(bar)\n",
+      "expected_single_line": "foo=$( #before\n\tbar #inline\n)\n"
+    },
+    {
+      "index": 451,
+      "input": "foo=`#before\nbar`",
+      "expected_default": "foo=$( #before\n\tbar\n)\n",
+      "expected_minify": "foo=$(bar)\n",
+      "expected_single_line": "foo=$( #before\n\tbar)\n"
+    },
+    {
+      "index": 452,
+      "input": "if foo; then\n\tbar\n\t# comment\nfi",
+      "expected_default": "if foo; then\n\tbar\n\t# comment\nfi\n",
+      "expected_minify": "if foo;then\nbar\nfi\n",
+      "expected_single_line": "if foo; then bar\n\t# comment\nfi\n"
+    },
+    {
+      "index": 453,
+      "input": "if foo; then\n\tbar\n# else commented out\nfi",
+      "expected_default": "if foo; then\n\tbar\n# else commented out\nfi\n",
+      "expected_minify": "if foo;then\nbar\nfi\n",
+      "expected_single_line": "if foo; then bar\n# else commented out\nfi\n"
+    },
+    {
+      "index": 454,
+      "input": "if foo; then\n\tx\nelse\n\tbar\n\t# comment\nfi",
+      "expected_default": "if foo; then\n\tx\nelse\n\tbar\n\t# comment\nfi\n",
+      "expected_minify": "if foo;then\nx\nelse\nbar\nfi\n",
+      "expected_single_line": "if foo; then x; else bar\n\t# comment\nfi\n"
+    },
+    {
+      "index": 455,
+      "input": "if foo; then\n\tx\n#comment\nelse\n\ty\nfi",
+      "expected_default": "if foo; then\n\tx\n#comment\nelse\n\ty\nfi\n",
+      "expected_minify": "if foo;then\nx\nelse\ny\nfi\n",
+      "expected_single_line": "if foo; then x\n#comment\nelse y; fi\n"
+    },
+    {
+      "index": 456,
+      "input": "if foo; then\n\tx\n\t#comment\nelse\n\ty\nfi",
+      "expected_default": "if foo; then\n\tx\n\t#comment\nelse\n\ty\nfi\n",
+      "expected_minify": "if foo;then\nx\nelse\ny\nfi\n",
+      "expected_single_line": "if foo; then x\n\t#comment\nelse y; fi\n"
+    },
+    {
+      "index": 457,
+      "input": "if foo; then\n\tx\n#a\n\t#b\n\t#c\nelse\n\ty\nfi",
+      "expected_default": "if foo; then\n\tx\n\t#a\n\t#b\n\t#c\nelse\n\ty\nfi\n",
+      "expected_minify": "if foo;then\nx\nelse\ny\nfi\n",
+      "expected_single_line": "if foo; then x\n\t#a\n\t#b\n\t#c\nelse y; fi\n"
+    },
+    {
+      "index": 458,
+      "input": "if foo; then\n\tx\nelse #comment\n\ty\nfi",
+      "expected_default": "if foo; then\n\tx\nelse #comment\n\ty\nfi\n",
+      "expected_minify": "if foo;then\nx\nelse\ny\nfi\n",
+      "expected_single_line": "if foo; then x; else\n\t#comment\n\ty; fi\n"
+    },
+    {
+      "index": 459,
+      "input": "if foo; then\n\tx\n#comment\nelif bar; then\n\ty\nfi",
+      "expected_default": "if foo; then\n\tx\n#comment\nelif bar; then\n\ty\nfi\n",
+      "expected_minify": "if foo;then\nx\nelif bar;then\ny\nfi\n",
+      "expected_single_line": "if foo; then x\n#comment\nelif bar; then y; fi\n"
+    },
+    {
+      "index": 460,
+      "input": "if foo; then\n\tx\n\t#comment\nelif bar; then\n\ty\nfi",
+      "expected_default": "if foo; then\n\tx\n\t#comment\nelif bar; then\n\ty\nfi\n",
+      "expected_minify": "if foo;then\nx\nelif bar;then\ny\nfi\n",
+      "expected_single_line": "if foo; then x\n\t#comment\nelif bar; then y; fi\n"
+    },
+    {
+      "index": 461,
+      "input": "case i in\nx)\n\ta\n\t;;\n#comment\ny) ;;\nesac",
+      "expected_default": "case i in\nx)\n\ta\n\t;;\n#comment\ny) ;;\nesac\n",
+      "expected_minify": "case i in\nx)a\n;;\ny)\nesac\n",
+      "expected_single_line": "case i in x) a ;;\n#comment\ny) ;; esac\n"
+    },
+    {
+      "index": 462,
+      "input": "case i in\nx)\n\ta\n\t;;\n\t#comment\ny) ;;\nesac",
+      "expected_default": "case i in\nx)\n\ta\n\t;;\n\t#comment\ny) ;;\nesac\n",
+      "expected_minify": "case i in\nx)a\n;;\ny)\nesac\n",
+      "expected_single_line": "case i in x) a ;;\n\t#comment\ny) ;; esac\n"
+    },
+    {
+      "index": 463,
+      "input": "case i in\nx)\n\ta\n\t;;\n\t#a\n#b\n\t#c\ny) ;;\nesac",
+      "expected_default": "case i in\nx)\n\ta\n\t;;\n\t#a\n\t#b\n\t#c\ny) ;;\nesac\n",
+      "expected_minify": "case i in\nx)a\n;;\ny)\nesac\n",
+      "expected_single_line": "case i in x) a ;;\n\t#a\n\t#b\n\t#c\ny) ;; esac\n"
+    },
+    {
+      "index": 464,
+      "input": "'foo\tbar'\n'foooo\tbar'",
+      "expected_default": "'foo\tbar'\n'foooo\tbar'\n",
+      "expected_minify": "'foo\tbar'\n'foooo\tbar'\n",
+      "expected_single_line": "'foo\tbar'; 'foooo\tbar'\n"
+    },
+    {
+      "index": 465,
+      "input": "\"foo\tbar\"\n\"foooo\tbar\"",
+      "expected_default": "\"foo\tbar\"\n\"foooo\tbar\"\n",
+      "expected_minify": "\"foo\tbar\"\n\"foooo\tbar\"\n",
+      "expected_single_line": "\"foo\tbar\"; \"foooo\tbar\"\n"
+    },
+    {
+      "index": 466,
+      "input": "foo\\\tbar\nfoooo\\\tbar",
+      "expected_default": "foo\\\tbar\nfoooo\\\tbar\n",
+      "expected_minify": "foo\\\tbar\nfoooo\\\tbar\n",
+      "expected_single_line": "foo\\\tbar; foooo\\\tbar\n"
+    },
+    {
+      "index": 467,
+      "input": "#foo\tbar\n#foooo\tbar",
+      "expected_default": "#foo\tbar\n#foooo\tbar\n",
+      "expected_minify": "\n",
+      "expected_single_line": "#foo\tbar\n#foooo\tbar\n"
+    },
+    {
+      "index": 468,
+      "input": "array=('one'\n\t\t# 'two'\n\t\t'three')",
+      "expected_default": "array=('one'\n\t# 'two'\n\t'three')\n",
+      "expected_minify": "array=('one'\n'three')\n",
+      "expected_single_line": "array=('one'\n\t# 'two'\n\t'three')\n"
+    },
+    {
+      "index": 469,
+      "input": "#comment\n>redir",
+      "expected_default": "#comment\n>redir\n",
+      "expected_minify": ">redir\n",
+      "expected_single_line": "#comment\n>redir\n"
+    },
+    {
+      "index": 470,
+      "input": ">redir \\\n\tfoo",
+      "expected_default": ">redir foo\n",
+      "expected_minify": ">redir foo\n",
+      "expected_single_line": ">redir foo\n"
+    },
+    {
+      "index": 471,
+      "input": "$(declare)",
+      "expected_default": "$(declare)\n",
+      "expected_minify": "$(declare)\n",
+      "expected_single_line": "$(declare)\n"
+    },
+    {
+      "index": 472,
+      "input": "`declare`",
+      "expected_default": "$(declare)\n",
+      "expected_minify": "$(declare)\n",
+      "expected_single_line": "$(declare)\n"
+    },
+    {
+      "index": 473,
+      "input": "(\n(foo >redir))",
+      "expected_default": "(\n\t(foo >redir)\n)\n",
+      "expected_minify": "(\n(foo >redir) )\n",
+      "expected_single_line": "( (foo >redir) )\n"
+    },
+    {
+      "index": 474,
+      "input": "( (foo) )",
+      "expected_default": "( (foo) )\n",
+      "expected_minify": "( (foo) )\n",
+      "expected_single_line": "( (foo) )\n"
+    },
+    {
+      "index": 475,
+      "input": "$( (foo) )",
+      "expected_default": "$( (foo) )\n",
+      "expected_minify": "$( (foo) )\n",
+      "expected_single_line": "$( (foo) )\n"
+    },
+    {
+      "index": 476,
+      "input": "$( ((foo++)) )",
+      "expected_default": "$( ((foo++)) )\n",
+      "expected_minify": "$( ((foo++)) )\n",
+      "expected_single_line": "$( ((foo++)) )\n"
+    },
+    {
+      "index": 477,
+      "input": "$( (foo); bar )",
+      "expected_default": "$(\n\t(foo)\n\tbar\n)\n",
+      "expected_minify": "$(\n(foo)\nbar)\n",
+      "expected_single_line": "$( (foo); bar)\n"
+    },
+    {
+      "index": 478,
+      "input": "( (foo); bar )",
+      "expected_default": "(\n\t(foo)\n\tbar\n)\n",
+      "expected_minify": "(\n(foo)\nbar)\n",
+      "expected_single_line": "( (foo); bar)\n"
+    },
+    {
+      "index": 479,
+      "input": "( ((foo++)) )",
+      "expected_default": "( ((foo++)) )\n",
+      "expected_minify": "( ((foo++)) )\n",
+      "expected_single_line": "( ((foo++)) )\n"
+    },
+    {
+      "index": 480,
+      "input": "( ((foo++)); bar )",
+      "expected_default": "(\n\t((foo++))\n\tbar\n)\n",
+      "expected_minify": "(\n((foo++))\nbar)\n",
+      "expected_single_line": "( ((foo++)); bar)\n"
+    },
+    {
+      "index": 481,
+      "input": "(foo && (bar) )",
+      "expected_default": "(foo && (bar) )\n",
+      "expected_minify": "(foo&&(bar) )\n",
+      "expected_single_line": "(foo && (bar) )\n"
+    },
+    {
+      "index": 482,
+      "input": "$( (\n\tfoo\n\tbar\n) )",
+      "expected_default": "$( (\n\tfoo\n\tbar\n) )\n",
+      "expected_minify": "$( (foo\nbar) )\n",
+      "expected_single_line": "$( (foo; bar) )\n"
+    },
+    {
+      "index": 483,
+      "input": "( (\n\tfoo\n\tbar\n) )",
+      "expected_default": "( (\n\tfoo\n\tbar\n) )\n",
+      "expected_minify": "( (foo\nbar) )\n",
+      "expected_single_line": "( (foo; bar) )\n"
+    },
+    {
+      "index": 484,
+      "input": "$(foo && (\n\tbar\n\tbaz\n) )",
+      "expected_default": "$(foo && (\n\tbar\n\tbaz\n) )\n",
+      "expected_minify": "$(foo&&(bar\nbaz) )\n",
+      "expected_single_line": "$(foo && (bar; baz) )\n"
+    },
+    {
+      "index": 485,
+      "input": "( (foo) >redir)",
+      "expected_default": "( (foo) >redir)\n",
+      "expected_minify": "( (foo) >redir)\n",
+      "expected_single_line": "( (foo) >redir)\n"
+    },
+    {
+      "index": 486,
+      "input": "(\n\t((foo++))\n)",
+      "expected_default": "(\n\t((foo++))\n)\n",
+      "expected_minify": "(\n((foo++)) )\n",
+      "expected_single_line": "( ((foo++)) )\n"
+    },
+    {
+      "index": 487,
+      "input": "(foo && bar)",
+      "expected_default": "(foo && bar)\n",
+      "expected_minify": "(foo&&bar)\n",
+      "expected_single_line": "(foo && bar)\n"
+    },
+    {
+      "index": 488,
+      "input": "$foo#bar ${foo}#bar 'foo'#bar \"foo\"#bar",
+      "expected_default": "$foo#bar ${foo}#bar 'foo'#bar \"foo\"#bar\n",
+      "expected_minify": "$foo#bar $foo#bar 'foo'#bar \"foo\"#bar\n",
+      "expected_single_line": "$foo#bar ${foo}#bar 'foo'#bar \"foo\"#bar\n"
+    },
+    {
+      "index": 489,
+      "input": "`\nfoo $bar#baz\n`",
+      "expected_default": "$(\n\tfoo $bar#baz\n)\n",
+      "expected_minify": "$(foo $bar#baz)\n",
+      "expected_single_line": "$(foo $bar#baz)\n"
+    },
+    {
+      "index": 490,
+      "input": "cat <<\"EOF\"#x\nbody\nEOF#x",
+      "expected_default": "cat <<\"EOF\"#x\nbody\nEOF#x\n",
+      "expected_minify": "cat <<\"EOF\"#x\nbody\nEOF#x\n",
+      "expected_single_line": "cat <<\"EOF\"#x\nbody\nEOF#x\n"
+    },
+    {
+      "index": 491,
+      "input": "case $i in\n1)\n\ta\n\t;;\n(esac)\n\tb\n\t;;\nesac",
+      "expected_default": "case $i in\n1)\n\ta\n\t;;\n(esac)\n\tb\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)a\n;;\n(esac)\nb\nesac\n",
+      "expected_single_line": "case $i in 1) a ;; (esac) b ;; esac\n"
+    },
+    {
+      "index": 492,
+      "input": "case $i in\n1)\n\ta\n\t;;\n(esac | 2)\n\tb\n\t;;\nesac",
+      "expected_default": "case $i in\n1)\n\ta\n\t;;\n(esac | 2)\n\tb\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)a\n;;\n(esac|2)\nb\nesac\n",
+      "expected_single_line": "case $i in 1) a ;; (esac | 2) b ;; esac\n"
+    },
+    {
+      "index": 493,
+      "input": "case $i in\n1)\n\ta\n\t;;\n2 | esac)\n\tb\n\t;;\nesac",
+      "expected_default": "case $i in\n1)\n\ta\n\t;;\n2 | esac)\n\tb\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)a\n;;\n2|esac)b\nesac\n",
+      "expected_single_line": "case $i in 1) a ;; 2 | esac) b ;; esac\n"
+    },
+    {
+      "index": 494,
+      "input": "case $i in (1 | 2) a ;; (*) b ;; esac",
+      "expected_default": "case $i in (1 | 2) a ;; (*) b ;; esac\n",
+      "expected_minify": "case $i in 1|2)a;;*)b;esac\n",
+      "expected_single_line": "case $i in (1 | 2) a ;; (*) b ;; esac\n"
+    },
+    {
+      "index": 495,
+      "input": "case $i in\n#c\n(1)\n\ta\n\t;;\n(esac | 2)\n\tb\n\t;;\nesac",
+      "expected_default": "case $i in\n#c\n(1)\n\ta\n\t;;\n(esac | 2)\n\tb\n\t;;\nesac\n",
+      "expected_minify": "case $i in\n1)a\n;;\n(esac|2)\nb\nesac\n",
+      "expected_single_line": "case $i in\n#c\n(1) a ;; (esac | 2) b ;; esac\n"
+    },
+    {
+      "index": 496,
+      "input": "case $i in\n(1) a ;;\n2) b ;;\n(3) c ;;\nesac",
+      "expected_default": "case $i in\n1) a ;;\n2) b ;;\n3) c ;;\nesac\n",
+      "expected_minify": "case $i in\n1)a;;\n2)b;;\n3)c\nesac\n",
+      "expected_single_line": "case $i in 1) a ;; 2) b ;; 3) c ;; esac\n"
+    },
+    {
+      "index": 497,
+      "input": "case $i in\n(esac) a ;;\n(2) b ;;\n3) c ;;\nesac",
+      "expected_default": "case $i in\n(esac) a ;;\n2) b ;;\n3) c ;;\nesac\n",
+      "expected_minify": "case $i in\n(esac) a;;\n2)b;;\n3)c\nesac\n",
+      "expected_single_line": "case $i in (esac) a ;; 2) b ;; 3) c ;; esac\n"
+    },
+    {
+      "index": 498,
+      "input": "case $i in (\\\n\t1) a ;; (2) b ;; esac",
+      "expected_default": "case $i in (\\\n\t1) a ;; (2) b ;; esac\n",
+      "expected_minify": "case $i in\n1)a;;2)b;esac\n",
+      "expected_single_line": "case $i in (1) a ;; (2) b ;; esac\n"
+    },
+    {
+      "index": 499,
+      "input": "case $i in (\\\n1) a ;; 2) b ;; esac",
+      "expected_default": "case $i in\n1) a ;; 2) b ;; esac\n",
+      "expected_minify": "case $i in\n1)a;;2)b;esac\n",
+      "expected_single_line": "case $i in 1) a ;; 2) b ;; esac\n"
+    },
+    {
+      "index": 500,
+      "input": "$(\"foo\"#bar)#bar",
+      "expected_default": "$(\"foo\"#bar)#bar\n",
+      "expected_minify": "$(\"foo\"#bar)#bar\n",
+      "expected_single_line": "$(\"foo\"#bar)#bar\n"
+    },
+    {
+      "index": 501,
+      "input": "${array[dash - string]}",
+      "expected_default": "${array[dash - string]}\n",
+      "expected_minify": "${array[dash-string]}\n",
+      "expected_single_line": "${array[dash - string]}\n"
+    },
+    {
+      "index": 502,
+      "input": "array[dash - string]=123",
+      "expected_default": "array[dash - string]=123\n",
+      "expected_minify": "array[dash-string]=123\n",
+      "expected_single_line": "array[dash - string]=123\n"
+    },
+    {
+      "index": 503,
+      "input": "${arr[0,1]}",
+      "expected_default": "${arr[0,1]}\n",
+      "expected_minify": "${arr[0,1]}\n",
+      "expected_single_line": "${arr[0,1]}\n"
+    },
+    {
+      "index": 504,
+      "input": "arr[0,1]=x",
+      "expected_default": "arr[0,1]=x\n",
+      "expected_minify": "arr[0,1]=x\n",
+      "expected_single_line": "arr[0,1]=x\n"
+    }
+  ]
+}

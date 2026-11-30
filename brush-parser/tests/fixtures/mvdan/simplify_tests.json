@@ -1,0 +1,284 @@
+[
+  {
+    "index": 0,
+    "input": "$((a + ((b - c))))",
+    "expected": "$((a + (b - c)))",
+    "modified": true
+  },
+  {
+    "index": 1,
+    "input": "$((a + (((b - c)))))",
+    "expected": "$((a + (b - c)))",
+    "modified": true
+  },
+  {
+    "index": 2,
+    "input": "$(((b - c)))",
+    "expected": "$((b - c))",
+    "modified": true
+  },
+  {
+    "index": 3,
+    "input": "(((b - c)))",
+    "expected": "((b - c))",
+    "modified": true
+  },
+  {
+    "index": 4,
+    "input": "${foo[(1)]}",
+    "expected": "${foo[1]}",
+    "modified": true
+  },
+  {
+    "index": 5,
+    "input": "${foo:(1):(2)}",
+    "expected": "${foo:1:2}",
+    "modified": true
+  },
+  {
+    "index": 6,
+    "input": "a[(1)]=2",
+    "expected": "a[1]=2",
+    "modified": true
+  },
+  {
+    "index": 7,
+    "input": "$(($a + ${b}))",
+    "expected": "$((a + b))",
+    "modified": true
+  },
+  {
+    "index": 8,
+    "input": "$((${!a} + ${#b}))",
+    "expected": "$((${!a} + ${#b}))",
+    "modified": false
+  },
+  {
+    "index": 9,
+    "input": "a[$b]=2",
+    "expected": "a[$b]=2",
+    "modified": false
+  },
+  {
+    "index": 10,
+    "input": "${a[$b]}",
+    "expected": "${a[$b]}",
+    "modified": false
+  },
+  {
+    "index": 11,
+    "input": "${a[x,$b]}",
+    "expected": "${a[x,$b]}",
+    "modified": false
+  },
+  {
+    "index": 12,
+    "input": "${a[$b + 1]}",
+    "expected": "${a[$b + 1]}",
+    "modified": false
+  },
+  {
+    "index": 13,
+    "input": "a=([x,$b]=v)",
+    "expected": "a=([x,$b]=v)",
+    "modified": false
+  },
+  {
+    "index": 14,
+    "input": "${a[@]}",
+    "expected": "${a[@]}",
+    "modified": false
+  },
+  {
+    "index": 15,
+    "input": "((${a[@]}))",
+    "expected": "((${a[@]}))",
+    "modified": false
+  },
+  {
+    "index": 16,
+    "input": "((${a[*]}))",
+    "expected": "((${a[*]}))",
+    "modified": false
+  },
+  {
+    "index": 17,
+    "input": "((${a[0]}))",
+    "expected": "((${a[0]}))",
+    "modified": false
+  },
+  {
+    "index": 18,
+    "input": "(($3 == $#))",
+    "expected": "(($3 == $#))",
+    "modified": false
+  },
+  {
+    "index": 19,
+    "input": "[[ \"$foo\" == \"bar\" ]]",
+    "expected": "[[ $foo == \"bar\" ]]",
+    "modified": true
+  },
+  {
+    "index": 20,
+    "input": "[[ (-z \"$foo\") ]]",
+    "expected": "[[ -z $foo ]]",
+    "modified": true
+  },
+  {
+    "index": 21,
+    "input": "[[ \"a b\" > \"$c\" ]]",
+    "expected": "[[ \"a b\" > $c ]]",
+    "modified": true
+  },
+  {
+    "index": 22,
+    "input": "[[ ! -n $foo ]]",
+    "expected": "[[ -z $foo ]]",
+    "modified": true
+  },
+  {
+    "index": 23,
+    "input": "[[ ! ! -e a && ! -z $b ]]",
+    "expected": "[[ -e a && -n $b ]]",
+    "modified": true
+  },
+  {
+    "index": 24,
+    "input": "[[ (! a == b) || (! c != d) ]]",
+    "expected": "[[ (a != b) || (c == d) ]]",
+    "modified": true
+  },
+  {
+    "index": 25,
+    "input": "[[ -n a$b && -n $c ]]",
+    "expected": "[[ -n a$b && -n $c ]]",
+    "modified": false
+  },
+  {
+    "index": 26,
+    "input": "[[ ! -e foo ]]",
+    "expected": "[[ ! -e foo ]]",
+    "modified": false
+  },
+  {
+    "index": 27,
+    "input": "[[ foo == bar ]]",
+    "expected": "[[ foo == bar ]]",
+    "modified": false
+  },
+  {
+    "index": 28,
+    "input": "[[ foo = bar ]]",
+    "expected": "[[ foo == bar ]]",
+    "modified": true
+  },
+  {
+    "index": 29,
+    "input": "[[ foo =~ \"$bar\" ]]",
+    "expected": "[[ foo =~ \"$bar\" ]]",
+    "modified": false
+  },
+  {
+    "index": 30,
+    "input": "[[ \"$foo\" =~ bar ]]",
+    "expected": "[[ $foo =~ bar ]]",
+    "modified": true
+  },
+  {
+    "index": 31,
+    "input": "$( (sts))",
+    "expected": "$(sts)",
+    "modified": true
+  },
+  {
+    "index": 32,
+    "input": "( ( (sts)))",
+    "expected": "(sts)",
+    "modified": true
+  },
+  {
+    "index": 33,
+    "input": "( (sts) >f)",
+    "expected": "( (sts) >f)",
+    "modified": false
+  },
+  {
+    "index": 34,
+    "input": "(\n\tx\n\t(sts)\n)",
+    "expected": "(\n\tx\n\t(sts)\n)",
+    "modified": false
+  },
+  {
+    "index": 35,
+    "input": "\"foo\"",
+    "expected": "\"foo\"",
+    "modified": false
+  },
+  {
+    "index": 36,
+    "input": "\"foo$bar\"",
+    "expected": "\"foo$bar\"",
+    "modified": false
+  },
+  {
+    "index": 37,
+    "input": "\"$bar\"",
+    "expected": "\"$bar\"",
+    "modified": false
+  },
+  {
+    "index": 38,
+    "input": "\"f'o\\\\o\"",
+    "expected": "\"f'o\\\\o\"",
+    "modified": false
+  },
+  {
+    "index": 39,
+    "input": "\"fo\\'o\"",
+    "expected": "\"fo\\'o\"",
+    "modified": false
+  },
+  {
+    "index": 40,
+    "input": "\"fo\\\\'o\"",
+    "expected": "\"fo\\\\'o\"",
+    "modified": false
+  },
+  {
+    "index": 41,
+    "input": "\"fo\\no\"",
+    "expected": "\"fo\\no\"",
+    "modified": false
+  },
+  {
+    "index": 42,
+    "input": "\"fo\\$o\"",
+    "expected": "'fo$o'",
+    "modified": true
+  },
+  {
+    "index": 43,
+    "input": "\"fo\\\"o\"",
+    "expected": "'fo\"o'",
+    "modified": true
+  },
+  {
+    "index": 44,
+    "input": "\"fo\\`o\"",
+    "expected": "'fo`o'",
+    "modified": true
+  },
+  {
+    "index": 45,
+    "input": "fo\"o\"bar",
+    "expected": "fo\"o\"bar",
+    "modified": false
+  },
+  {
+    "index": 46,
+    "input": "foo\"\"bar",
+    "expected": "foo\"\"bar",
+    "modified": false
+  }
+]
