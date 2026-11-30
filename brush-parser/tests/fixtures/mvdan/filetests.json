@@ -1,0 +1,8394 @@
+[
+  {
+    "index": 0,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "",
+      " ",
+      "\t",
+      "\n \n",
+      "\r \r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\n"
+  },
+  {
+    "index": 1,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "",
+      "# foo",
+      "# foo ( bar",
+      "# foo'bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\n"
+  },
+  {
+    "index": 2,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo",
+      "foo ",
+      " foo",
+      "foo # bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\n"
+  },
+  {
+    "index": 3,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo #\\\nbar",
+      "foo #\\\r\nbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\nbar\n"
+  },
+  {
+    "index": 4,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\\"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\\\\\n"
+  },
+  {
+    "index": 5,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\\",
+      "f\\\noo\\"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\\\\\n"
+  },
+  {
+    "index": 6,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\\\\"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\\\\\n"
+  },
+  {
+    "index": 7,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\\\\\\"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\\\\\\\\\n"
+  },
+  {
+    "index": 8,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\\a",
+      "f\\\noo\\a"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\\a\n"
+  },
+  {
+    "index": 9,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\nbar",
+      "foo; bar;",
+      "foo;bar;",
+      "\nfoo\nbar\n",
+      "foo\r\nbar\r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\nbar\n"
+  },
+  {
+    "index": 10,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo a b",
+      " foo  a  b ",
+      "foo \\\n a b",
+      "foo \\\r\n a b",
+      "foo\\\n a\\\n\\\n b",
+      "foo\\\r\n a b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo a b\n"
+  },
+  {
+    "index": 11,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foobar",
+      "foo\\\nbar",
+      "foo\\\nba\\\nr"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foobar\n"
+  },
+  {
+    "index": 12,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo",
+      "foo \\\n",
+      "foo \\\r\n",
+      "foo\\\n",
+      "foo\\\r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\n"
+  },
+  {
+    "index": 13,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo'bar'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo'bar'\n"
+  },
+  {
+    "index": 14,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(foo)",
+      "(foo;)",
+      "(\nfoo\n)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "(foo)\n"
+  },
+  {
+    "index": 15,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(\n\tfoo\n\tbar\n)",
+      "(foo; bar)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "(\n\tfoo\n\tbar\n)\n"
+  },
+  {
+    "index": 16,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo; }",
+      "{\nfoo\n}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{ foo; }\n"
+  },
+  {
+    "index": 17,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ if a; then b; fi; }",
+      "{ if a; then b; fi }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{ if a; then b; fi; }\n"
+  },
+  {
+    "index": 18,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then b; fi",
+      "if a\nthen\nb\nfi",
+      "if a;\nthen\nb\nfi",
+      "if a \nthen\nb\nfi",
+      "if\u0000 a; th\u0000en b; \u0000fi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then b; fi\n"
+  },
+  {
+    "index": 19,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then b; else c; fi",
+      "if a\nthen b\nelse\nc\nfi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then b; else c; fi\n"
+  },
+  {
+    "index": 20,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "else"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: `else` can only be used in an `if`",
+    "posix_expect": "err",
+    "posix_err": "1:1: `else` can only be used in an `if`"
+  },
+  {
+    "index": 21,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then a; elif b; then b; else c; fi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then a; elif b; then b; else c; fi\n"
+  },
+  {
+    "index": 22,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then a; elif b; then b; elif c; then c; else d; fi",
+      "if a\nthen a\nelif b\nthen b\nelif c\nthen c\nelse\nd\nfi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then a; elif b; then b; elif c; then c; else d; fi\n"
+  },
+  {
+    "index": 23,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if\n\ta1\n\ta2 foo\n\ta3 bar\nthen b; fi",
+      "if a1; a2 foo; a3 bar; then b; fi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if\n\ta1\n\ta2 foo\n\ta3 bar\nthen b; fi\n"
+  },
+  {
+    "index": 24,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((a == 2))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "((a == 2))\n"
+  },
+  {
+    "index": 25,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if (($# > 2)); then b; fi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "if (($# > 2)); then b; fi\n"
+  },
+  {
+    "index": 26,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(($(date -u) > DATE))",
+      "((`date -u` > DATE))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "(($(date -u) > DATE))\n"
+  },
+  {
+    "index": 27,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      ": $((0x$foo == 10))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": ": $((0x$foo == 10))\n"
+  },
+  {
+    "index": 28,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((# 1 + 2))",
+      "(( # 1 + 2 ))"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: unsigned expressions are a mksh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 29,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((# 1 + 2))",
+      "$(( # 1 + 2 ))"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: unsigned expressions are a mksh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 30,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((3#20))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "((3#20))\n"
+  },
+  {
+    "index": 31,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((1.2 > 0.3))"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:4: floating point arithmetic is a zsh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 32,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((abs(-5)))"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:7: math function calls are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:7: math function calls are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 33,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((atan(1.0, x) * 4))",
+      "$(( atan( 1.0 ,x )*4 ))",
+      "$((atan(\n1.0,\nx\n)*4))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 34,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((f()))",
+      "(( f( ) ))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 35,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((f(a = g(1), (b, c))))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 36,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a[abs(-2)]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 37,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while a; do b; done",
+      "wh\\\nile a; do b; done",
+      "wh\\\r\nile a; do b; done",
+      "while a\ndo\nb\ndone",
+      "while a;\ndo\nb\ndone"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "while a; do b; done\n"
+  },
+  {
+    "index": 38,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while { a; }; do b; done",
+      "while { a; } do b; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "while { a; }; do b; done\n"
+  },
+  {
+    "index": 39,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while (a); do b; done",
+      "while (a) do b; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "while (a); do b; done\n"
+  },
+  {
+    "index": 40,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while ((1 > 2)); do b; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "while ((1 > 2)); do b; done\n"
+  },
+  {
+    "index": 41,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "until a; do b; done",
+      "until a\ndo\nb\ndone"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "until a; do b; done\n"
+  },
+  {
+    "index": 42,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i; do foo; done",
+      "for i do foo; done",
+      "for i\ndo foo\ndone",
+      "for i;\ndo foo\ndone",
+      "for i in; do foo; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "for i; do foo; done\n"
+  },
+  {
+    "index": 43,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i in 1 2 3; do echo $i; done",
+      "for i in 1 2 3\ndo echo $i\ndone",
+      "for i in 1 2 3;\ndo echo $i\ndone",
+      "for i in 1 2 3 #foo\ndo echo $i\ndone"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "for i in 1 2 3; do echo $i; done\n"
+  },
+  {
+    "index": 44,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i in \\\n\t1 2 3; do #foo\n\techo $i\ndone",
+      "for i #foo\n\tin 1 2 3; do\n\techo $i\ndone"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "for i in \\\n\t1 2 3; do\n\techo $i\ndone\n"
+  },
+  {
+    "index": 45,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i; do foo; done",
+      "for i; { foo; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "for i; do foo; done\n"
+  },
+  {
+    "index": 46,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i in 1 2 3; do echo $i; done",
+      "for i in 1 2 3; { echo $i; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "for i in 1 2 3; do echo $i; done\n"
+  },
+  {
+    "index": 47,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for a b c; do foo; done",
+      "for a b c do foo; done",
+      "for a b c\ndo foo\ndone",
+      "for a b c in; do foo; done"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: multi-name for loops are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:1: multi-name for loops are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 48,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for a b in 1 2 3; do echo $a $b; done",
+      "for a b #foo\n\tin 1 2 3\ndo echo $a $b\ndone"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: multi-name for loops are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:1: multi-name for loops are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 49,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for a b \\\n\tc in x; do foo; done"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: multi-name for loops are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:1: multi-name for loops are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 50,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i (a b); do foo; done",
+      "for i (a b) do foo; done",
+      "for i (a\nb); do foo; done",
+      "for i (a;b); do foo; done",
+      "for i (a b) { foo }",
+      "for i (a b) foo",
+      "foreach i (a b) foo; end",
+      "foreach i (a b); do foo; done"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 51,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i in a b; do foo; done",
+      "for i in a b; foo",
+      "for i in a b\nfoo",
+      "foreach i in a b; foo; end"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 52,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i; do bar; done",
+      "for i\nbar",
+      "for i { bar }",
+      "foreach i; bar; end"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 53,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for a b (1 2 3 4); do foo; done",
+      "for a b (1 2 3 4) foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 54,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i ( ); do foo; done",
+      "for i ( ) foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 55,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i; do () foo; done",
+      "for i () foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 56,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i (a); do foo | bar; done",
+      "for i (a) foo | bar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 57,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i (a); do foo; done &\nbar",
+      "for i (a) foo & bar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 58,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i (a); do; done",
+      "for i (a)",
+      "foreach i (a) end"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 59,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i (a); do; done && foo",
+      "for i (a) && foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 60,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ for i (a); do; done; }",
+      "{ for i (a) }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 61,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i (a); do for j (b); do foo; done; done",
+      "for i (a) for j (b) foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 62,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for ((i = 0; ; )); do foo; done",
+      "for ((i = 0;;)) foo",
+      "for ((i = 0;;)) { foo }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 63,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while ((x)); do foo; done",
+      "while ((x)) do foo; done",
+      "while ((x)) { foo }",
+      "while ((x)) foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 64,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "until [[ x ]]; do foo; done",
+      "until [[ x ]] { foo }",
+      "until [[ x ]] foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 65,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while (a); do b; done",
+      "while (a) { b }",
+      "while (a) b"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 66,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while { a; }; do b; done",
+      "while { a } b"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 67,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while a && (b); do c; done",
+      "while a && (b) c"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 68,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while (a); { b; }; do; done",
+      "while (a); { b }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 69,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while (a); do; done",
+      "while (a)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 70,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select i (a b); do foo; done",
+      "select i (a b) foo",
+      "select i in a b; foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 71,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foreach i x"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foreach i x\n"
+  },
+  {
+    "index": 72,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do foo; done",
+      "repeat 3 do foo; done",
+      "repeat 3\ndo foo\ndone",
+      "repeat 3;\ndo foo\ndone",
+      "repeat 3 #c\ndo foo\ndone",
+      "repeat 3 { foo; }",
+      "repeat 3 { foo }",
+      "repeat 3; { foo; }",
+      "repeat 3\n{ foo; }",
+      "repeat 3 ; ;\n;do foo; done",
+      "repeat 3 foo",
+      "repeat 3; foo",
+      "repeat 3\nfoo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 73,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do foo && bar | baz; done",
+      "repeat 3 foo && bar | baz"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 74,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do foo; done &\nbar",
+      "repeat 3 foo &\nbar",
+      "repeat 3 foo & bar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 75,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do repeat 2; do foo; done; done",
+      "repeat 3 repeat 2 foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 76,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat $((n + 1)); do\n\tfoo\n\tbar\ndone",
+      "repeat $((n+1)) {\nfoo\nbar\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 77,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat \"$(\n\tfoo\n)\"\ndo\n\tbar\ndone",
+      "repeat \"$(foo)\"; do bar; done"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 78,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do; done",
+      "repeat 3 { }",
+      "repeat 3 do\ndone",
+      "repeat 3",
+      "repeat 3;"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 79,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do; done && foo",
+      "repeat 3 && foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 80,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3 & foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 81,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3 &| foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 82,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3 &! foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 83,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ repeat 3; do; done; }",
+      "{ repeat 3 }",
+      "{ repeat 3; }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 84,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while foo; do repeat 3; do; done; done",
+      "while foo; do repeat 3; done"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 85,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3; do foo; done >a | bar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 86,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "repeat 3 foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "repeat 3 foo\n"
+  },
+  {
+    "index": 87,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for ((i = 0; i < 10; i++)); do echo $i; done",
+      "for ((i=0;i<10;i++)) do echo $i; done",
+      "for (( i = 0 ; i < 10 ; i++ ))\ndo echo $i\ndone",
+      "for (( i = 0 ; i < 10 ; i++ ));\ndo echo $i\ndone"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:5: c-style fors are a bash/zsh feature; tried parsing as posix",
+    "canonical": "for ((i = 0; i < 10; i++)); do echo $i; done\n"
+  },
+  {
+    "index": 88,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for (( ; ; )); do foo; done",
+      "for ((;;)); do foo; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "for (( ; ; )); do foo; done\n"
+  },
+  {
+    "index": 89,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for ((i = 0; ; )); do foo; done",
+      "for ((i = 0;;)); do foo; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "for ((i = 0; ; )); do foo; done\n"
+  },
+  {
+    "index": 90,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select i; do foo; done",
+      "select i in; do foo; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "select i; do foo; done\n"
+  },
+  {
+    "index": 91,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select i in 1 2 3; do echo $i; done",
+      "select i in 1 2 3\ndo echo $i\ndone",
+      "select i in 1 2 3 #foo\ndo echo $i\ndone"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "select i in 1 2 3; do echo $i; done\n"
+  },
+  {
+    "index": 92,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select i in 1 2 3; { echo $i; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "select i in 1 2 3; do echo $i; done\n"
+  },
+  {
+    "index": 93,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select foo bar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "err",
+    "posix_err": "1:1: `select` loops are a bash/mksh/zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 94,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select i in a; do b; done"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "err",
+    "posix_err": "1:1: `select` loops are a bash/mksh/zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 95,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo select"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo select\n"
+  },
+  {
+    "index": 96,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "select() { a; }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 97,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "' ' \"foo bar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "' ' \"foo bar\"\n"
+  },
+  {
+    "index": 98,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"foo \\\" bar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"foo \\\" bar\"\n"
+  },
+  {
+    "index": 99,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\">foo\" \"\nbar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\">foo\" \"\nbar\"\n"
+  },
+  {
+    "index": 100,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo \\\" bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo \\\" bar\n"
+  },
+  {
+    "index": 101,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "'\"'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "'\"'\n"
+  },
+  {
+    "index": 102,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "'`'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "'`'\n"
+  },
+  {
+    "index": 103,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"'\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"'\"\n"
+  },
+  {
+    "index": 104,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"\"\n"
+  },
+  {
+    "index": 105,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "=a s{s s=s"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "=a s{s s=s\n"
+  },
+  {
+    "index": 106,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo && bar",
+      "foo&&bar",
+      "foo &&\nbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo && bar\n"
+  },
+  {
+    "index": 107,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo &&\n\tbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo &&\n\tbar\n"
+  },
+  {
+    "index": 108,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo || bar",
+      "foo||bar",
+      "foo ||\nbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo || bar\n"
+  },
+  {
+    "index": 109,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then b; fi || while a; do b; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then b; fi || while a; do b; done\n"
+  },
+  {
+    "index": 110,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo && bar1 || bar2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo && bar1 || bar2\n"
+  },
+  {
+    "index": 111,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a || b || c || d"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a || b || c || d\n"
+  },
+  {
+    "index": 112,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo | bar",
+      "foo|bar",
+      "foo |\n#etc\nbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo | bar\n"
+  },
+  {
+    "index": 113,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo | bar | extra"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo | bar | extra\n"
+  },
+  {
+    "index": 114,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo | a=b bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo | a=b bar\n"
+  },
+  {
+    "index": 115,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo |&"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 116,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo \\\n\t|&"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 117,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo |& bar",
+      "foo|&bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo |& bar\n"
+  },
+  {
+    "index": 118,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo &|",
+      "foo &!"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 119,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo &|\nbar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 120,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo() {\n\ta\n\tb\n}",
+      "foo() { a; b; }",
+      "foo ( ) {\na\nb\n}",
+      "foo()\n{\na\nb\n}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo() {\n\ta\n\tb\n}\n"
+  },
+  {
+    "index": 121,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo() { a; }\nbar",
+      "foo() {\na\n}; bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo() { a; }\nbar\n"
+  },
+  {
+    "index": 122,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foO_123() { a; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foO_123() { a; }\n"
+  },
+  {
+    "index": 123,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "-foo_.,+-bar() { a; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "-foo_.,+-bar() { a; }\n"
+  },
+  {
+    "index": 124,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function foo() {\n\ta\n\tb\n}",
+      "function foo() { a; b; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `function` declarations are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "function foo() {\n\ta\n\tb\n}\n"
+  },
+  {
+    "index": 125,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function foo {\n\ta\n\tb\n}",
+      "function foo { a; b; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "function foo {\n\ta\n\tb\n}\n"
+  },
+  {
+    "index": 126,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function foo\n{\n\ta\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "err",
+    "posix_err": "1:1: `function` declarations are a bash/mksh/zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 127,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function() { a; }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 128,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function foo() (a)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `function` declarations are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "function foo() (a)\n"
+  },
+  {
+    "index": 129,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function f1 f2 f3() {\n\ta\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 130,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function f1 f2 f3() {\n\ta\n}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: multi-name functions are a zsh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 131,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function {\n\ta\n}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: anonymous functions are a zsh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 132,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "() {\n\ta\n}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: anonymous functions are a zsh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 133,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "() { a; } b c",
+      "() { a } b c",
+      "() {\na\n} b c"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 134,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function { a; } \"$@\"",
+      "function { a } \"$@\""
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 135,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "() (a) b"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 136,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "() { a; } b c >d",
+      "() { a; } b >d c"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 137,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "function { a; } b >c"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 138,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "() { a; } b && c",
+      "() { a } b&&c"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 139,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ () { a; } b; }",
+      "{ () { a } b }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 140,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=b foo=$bar foo=start$bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a=b foo=$bar foo=start$bar\n"
+  },
+  {
+    "index": 141,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=\"\nbar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a=\"\nbar\"\n"
+  },
+  {
+    "index": 142,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "A_3a= foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "A_3a= foo\n"
+  },
+  {
+    "index": 143,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=b=c"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a=b=c\n"
+  },
+  {
+    "index": 144,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "à=b foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "à=b foo\n"
+  },
+  {
+    "index": 145,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >a >>b <c",
+      "foo > a >> b < c",
+      ">a >>b <c foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo >a >>b <c\n"
+  },
+  {
+    "index": 146,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo bar >a",
+      "foo >a bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo bar >a\n"
+  },
+  {
+    "index": 147,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      ">a >\\b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": ">a >\\b\n"
+  },
+  {
+    "index": 148,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      ">a\n>b",
+      ">a; >b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": ">a\n>b\n"
+  },
+  {
+    "index": 149,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo1\nfoo2 >r2",
+      "foo1; >r2 foo2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo1\nfoo2 >r2\n"
+  },
+  {
+    "index": 150,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >bar$(etc)",
+      "foo >b\\\nar`etc`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo >bar$(etc)\n"
+  },
+  {
+    "index": 151,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=b c=d foo >x <y",
+      "a=b c=d >x <y foo",
+      ">x a=b c=d <y foo",
+      ">x <y a=b c=d foo",
+      "a=b >x c=d foo <y"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a=b c=d foo >x <y\n"
+  },
+  {
+    "index": 152,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\nEOF",
+      "foo <<EOF \nbar\nEOF",
+      "foo <<EOF\t\nbar\nEOF",
+      "foo <<EOF\r\nbar\r\nEOF\r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 153,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\n\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\n\nbar\nEOF\n"
+  },
+  {
+    "index": 154,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\n\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\n\nEOF\n"
+  },
+  {
+    "index": 155,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\n1\n2\n3\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\n1\n2\n3\nEOF\n"
+  },
+  {
+    "index": 156,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<ÉOF\nbar\nÉOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<ÉOF\nbar\nÉOF\n"
+  },
+  {
+    "index": 157,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<ÉOF\nÉOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<ÉOF\nÉOF\n"
+  },
+  {
+    "index": 158,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'ÉOF'\nbar\nÉOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'ÉOF'\nbar\nÉOF\n"
+  },
+  {
+    "index": 159,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\nfoo$bar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a <<EOF\nfoo$bar\nEOF\n"
+  },
+  {
+    "index": 160,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\n\"$bar\"\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a <<EOF\n\"$bar\"\nEOF\n"
+  },
+  {
+    "index": 161,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\n$''$bar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a <<EOF\n$''$bar\nEOF\n"
+  },
+  {
+    "index": 162,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\n$(b)\nc\nEOF",
+      "a <<EOF\n`b`\nc\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a <<EOF\n$(b)\nc\nEOF\n"
+  },
+  {
+    "index": 163,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\nfoo$(bar)baz\nEOF",
+      "a <<EOF\nfoo`bar`baz\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a <<EOF\nfoo$(bar)baz\nEOF\n"
+  },
+  {
+    "index": 164,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\n\\${\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a <<EOF\n\\${\nEOF\n"
+  },
+  {
+    "index": 165,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{\n\tfoo <<EOF\nbar\nEOF\n}",
+      "{ foo <<EOF\nbar\nEOF\n}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{\n\tfoo <<EOF\nbar\nEOF\n}\n"
+  },
+  {
+    "index": 166,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(\n\tfoo <<EOF\nbar\nEOF\n)",
+      "$(foo <<EOF\nbar\nEOF\n)",
+      "`\nfoo <<EOF\nbar\nEOF\n`",
+      "`foo <<EOF\nbar\nEOF`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo <<EOF\nbar\nEOF\n)\n"
+  },
+  {
+    "index": 167,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\nEOF$(oops)\nEOF",
+      "foo <<EOF\nbar\nEOF`oops`\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\nEOF$(oops)\nEOF\n"
+  },
+  {
+    "index": 168,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\nNOTEOF$(oops)\nEOF",
+      "foo <<EOF\nbar\nNOTEOF`oops`\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\nNOTEOF$(oops)\nEOF\n"
+  },
+  {
+    "index": 169,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(\n\tfoo <<'EOF'\nbar\nEOF\n)",
+      "$(foo <<'EOF'\nbar\nEOF\n)",
+      "`\nfoo <<'EOF'\nbar\nEOF\n`",
+      "`foo <<'EOF'\nbar\nEOF`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo <<'EOF'\nbar\nEOF\n)\n"
+  },
+  {
+    "index": 170,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\nbar\nEOF`oops`\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\nbar\nEOF`oops`\nEOF\n"
+  },
+  {
+    "index": 171,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\nbar\nNOTEOF`oops`\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\nbar\nNOTEOF`oops`\nEOF\n"
+  },
+  {
+    "index": 172,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(<foo)",
+      "`<foo`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(<foo)\n"
+  },
+  {
+    "index": 173,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF >f\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF >f\nbar\nEOF\n"
+  },
+  {
+    "index": 174,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF && {\nbar\nEOF\n\tetc\n}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF && {\nbar\nEOF\n\tetc\n}\n"
+  },
+  {
+    "index": 175,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(\n\tfoo\n) <<EOF\nbar\nEOF",
+      "<<EOF $(\n\tfoo\n)\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$(\n\tfoo\n) <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 176,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(\n\tfoo\n) <<EOF\nbar\nEOF",
+      "`\n\tfoo\n` <<EOF\nbar\nEOF",
+      "<<EOF `\n\tfoo\n`\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo\n) <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 177,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((foo)) <<EOF\nbar\nEOF",
+      "<<EOF $((\n\tfoo\n))\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((foo)) <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 178,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if true; then\n\tfoo <<-EOF\n\t\tbar\n\tEOF\nfi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if true; then\n\tfoo <<-EOF\n\t\tbar\n\tEOF\nfi\n"
+  },
+  {
+    "index": 179,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if true; then\n\tfoo <<-EOF\n\tEOF\nfi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if true; then\n\tfoo <<-EOF\n\tEOF\nfi\n"
+  },
+  {
+    "index": 180,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nEOF_body\nEOF\nfoo2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nEOF_body\nEOF\nfoo2\n"
+  },
+  {
+    "index": 181,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<FOOBAR\nbar\nFOOBAR"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<FOOBAR\nbar\nFOOBAR\n"
+  },
+  {
+    "index": 182,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<\"EOF\"\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<\"EOF\"\nbar\nEOF\n"
+  },
+  {
+    "index": 183,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\nEOF_body\nEOF\nfoo2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\nEOF_body\nEOF\nfoo2\n"
+  },
+  {
+    "index": 184,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\n${\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\n${\nEOF\n"
+  },
+  {
+    "index": 185,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\nEOF\n"
+  },
+  {
+    "index": 186,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<\"EOF\"2\n$bar\nEOF2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<\"EOF\"2\n$bar\nEOF2\n"
+  },
+  {
+    "index": 187,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'2\n$bar\nEOF2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'2\n$bar\nEOF2\n"
+  },
+  {
+    "index": 188,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<\"EOF\\$\\`\\\"\\\\\\q\"\nbar\nEOF$`\"\\\\q\nEOF\\$\\`\\\"\\\\\\q"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<\"EOF\\$\\`\\\"\\\\\\q\"\nbar\nEOF$`\"\\\\q\nEOF\\$\\`\\\"\\\\\\q\n"
+  },
+  {
+    "index": 189,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<\\EOF\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<\\EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 190,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\\\nbaz\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\\\nbaz\nEOF\n"
+  },
+  {
+    "index": 191,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\nbar\\\nEOF",
+      "foo <<'EOF'\nbar\\\r\nEOF",
+      "foo <<'EOF'\nbar\\\r\nEOF\r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\nbar\\\nEOF\n"
+  },
+  {
+    "index": 192,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-EOF\n\tbar\nEOF",
+      "foo <<-EOF\r\n\tbar\r\nEOF\r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-EOF\n\tbar\nEOF\n"
+  },
+  {
+    "index": 193,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nEOF\n"
+  },
+  {
+    "index": 194,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-EOF\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-EOF\nEOF\n"
+  },
+  {
+    "index": 195,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-EOF\n\tbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-EOF\n\tbar\nEOF\n"
+  },
+  {
+    "index": 196,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-'EOF'\n\tbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-'EOF'\n\tbar\nEOF\n"
+  },
+  {
+    "index": 197,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF",
+      "foo <<EOF\n",
+      "foo <<EOF\n\\\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nEOF\n"
+  },
+  {
+    "index": 198,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar",
+      "foo <<EOF\nbar\\\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 199,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 200,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\n$bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\n$bar\nEOF\n"
+  },
+  {
+    "index": 201,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF\nbar\\"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF\nbar\\\\\nEOF\n"
+  },
+  {
+    "index": 202,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<'EOF'\nbar\\"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<'EOF'\nbar\\\nEOF\n"
+  },
+  {
+    "index": 203,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-EOF\n\tbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-EOF\n\tbar\nEOF\n"
+  },
+  {
+    "index": 204,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-EOF\n\tbar\n\t"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-EOF\n\tbar\n\nEOF\n"
+  },
+  {
+    "index": 205,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<-EOF\n$bar\t"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<-EOF\n\t$bar\t\nEOF\n"
+  },
+  {
+    "index": 206,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<EOF || bar <<EOF\nbaz\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo <<EOF || bar <<EOF\nbaz\nEOF\nEOF\n"
+  },
+  {
+    "index": 207,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "`foo <<EOF\nbar`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo <<EOF\nbar\nEOF\n)\n"
+  },
+  {
+    "index": 208,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "`foo <<'EOF'\nbar`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo <<'EOF'\nbar\nEOF\n)\n"
+  },
+  {
+    "index": 209,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "`foo <<EOF`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo <<EOF\nEOF\n)\n"
+  },
+  {
+    "index": 210,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "`foo <<EOF`\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\tfoo <<EOF\nEOF\n)\nbar\nEOF\n"
+  },
+  {
+    "index": 211,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "f1 <<EOF1\nh1\nEOF1\nf2 <<EOF2\nh2\nEOF2",
+      "f1 <<EOF1; f2 <<EOF2\nh1\nEOF1\nh2\nEOF2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "f1 <<EOF1\nh1\nEOF1\nf2 <<EOF2\nh2\nEOF2\n"
+  },
+  {
+    "index": 212,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <<EOF\nfoo\nEOF\nb\nb\nb\nb\nb\nb\nb\nb\nb",
+      "a <<EOF;b;b;b;b;b;b;b;b;b\nfoo\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a <<EOF\nfoo\nEOF\nb\nb\nb\nb\nb\nb\nb\nb\nb\n"
+  },
+  {
+    "index": 213,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo \"\narg\" <<EOF\nbar\nEOF",
+      "foo <<EOF \"\narg\"\nbar\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo \"\narg\" <<EOF\nbar\nEOF\n"
+  },
+  {
+    "index": 214,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >&2 <&0 2>file 345>file <>f2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo >&2 <&0 2>file 345>file <>f2\n"
+  },
+  {
+    "index": 215,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo bar >file",
+      "foo bar>file"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo bar >file\n"
+  },
+  {
+    "index": 216,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "true &>a"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: `&>` redirects are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "true &>a\n"
+  },
+  {
+    "index": 217,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "true &>>b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: `&>>` redirects are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "true &>>b\n"
+  },
+  {
+    "index": 218,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo 2>file bar",
+      "2>file foo bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo 2>file bar\n"
+  },
+  {
+    "index": 219,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a >f1\nb >f2",
+      "a >f1; b >f2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a >f1\nb >f2\n"
+  },
+  {
+    "index": 220,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >|bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo >|bar\n"
+  },
+  {
+    "index": 221,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >>|a &>|b &>>|c"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:5: `>>|` redirects are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:5: `>>|` redirects are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 222,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >|a >>|b &>|c &>>|d",
+      "foo >!a >>!b &>!c &>>!d"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 223,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo &>|a &>>c &>>|d",
+      "foo >&|a >>&c >>&|d",
+      "foo &>!a >>&c >>&!d",
+      "foo >&!a >>&c >>&!d"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 224,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<<input",
+      "foo <<< input"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:5: herestrings are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "foo <<<input\n"
+  },
+  {
+    "index": 225,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo <<<\"spaced input\"",
+      "foo <<< \"spaced input\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo <<<\"spaced input\"\n"
+  },
+  {
+    "index": 226,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >(foo)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo >(foo)\n"
+  },
+  {
+    "index": 227,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo < <(foo)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo < <(foo)\n"
+  },
+  {
+    "index": 228,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a<(b) c>(d)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a<(b) c>(d)\n"
+  },
+  {
+    "index": 229,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a <(b)>(c) $(d)<(e)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a <(b)>(c) $(d)<(e)\n"
+  },
+  {
+    "index": 230,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo =(bar)"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:5: `=(` process substitutions are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:5: `=(` process substitutions are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 231,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo {fd}<f"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo {fd}<f\n"
+  },
+  {
+    "index": 232,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo {fds[3]}<f"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo {fds[3]}<f\n"
+  },
+  {
+    "index": 233,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "! foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "! foo\n"
+  },
+  {
+    "index": 234,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo &\nbar",
+      "foo & bar",
+      "foo&bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo &\nbar\n"
+  },
+  {
+    "index": 235,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "! if foo; then bar; fi >/dev/null &",
+      "! if foo; then bar; fi>/dev/null&"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "! if foo; then bar; fi >/dev/null &\n"
+  },
+  {
+    "index": 236,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if foo; then bar; fi >/dev/null",
+      ">/dev/null if foo; then bar; fi"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 237,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "! foo && bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "! foo && bar\n"
+  },
+  {
+    "index": 238,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "! foo | bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "! foo | bar\n"
+  },
+  {
+    "index": 239,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a && b &\nc",
+      "a && b & c"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a && b &\nc\n"
+  },
+  {
+    "index": 240,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a | b &"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a | b &\n"
+  },
+  {
+    "index": 241,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo#bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo#bar\n"
+  },
+  {
+    "index": 242,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foo#bar foo#$bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$foo#bar foo#$bar\n"
+  },
+  {
+    "index": 243,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo)#bar",
+      "`foo`#bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo)#bar\n"
+  },
+  {
+    "index": 244,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo $bar#baz)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo $bar#baz)\n"
+  },
+  {
+    "index": 245,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${ foo $bar#baz;}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${ foo $bar#baz;}\n"
+  },
+  {
+    "index": 246,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=($foo#bar b)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a=($foo#bar b)\n"
+  },
+  {
+    "index": 247,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo } }; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{ foo } }; }\n"
+  },
+  {
+    "index": 248,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo {"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo {\n"
+  },
+  {
+    "index": 249,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "foo }\n"
+  },
+  {
+    "index": 250,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo; }",
+      "{ foo }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 251,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ }"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: `{` must be followed by a statement list",
+    "posix_expect": "err",
+    "posix_err": "1:1: `{` must be followed by a statement list"
+  },
+  {
+    "index": 252,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ }",
+      "{}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 253,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo; bar baz}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{foo\nbar baz}\n"
+  },
+  {
+    "index": 254,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo bar;}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:10: `}` can only be used to close a block",
+    "posix_expect": "err",
+    "posix_err": "1:10: `}` can only be used to close a block"
+  },
+  {
+    "index": 255,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo bar }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{foo bar }\n"
+  },
+  {
+    "index": 256,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo bar}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 257,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo $bar \"baz\"}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 258,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo {a,b} {$c,d} x{$(e),f}}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 259,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo,bar}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{foo,bar}\n"
+  },
+  {
+    "index": 260,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{true,x} y"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{true,x} y\n"
+  },
+  {
+    "index": 261,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo a}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo a}\n"
+  },
+  {
+    "index": 262,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo {a} a}b }a"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo {a} a}b }a\n"
+  },
+  {
+    "index": 263,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo bar}}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{foo bar}}\n"
+  },
+  {
+    "index": 264,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{{true}}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{{true}}\n"
+  },
+  {
+    "index": 265,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{{true}} }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 266,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{{true} }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 267,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ { true; }}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 268,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      ">f {true}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 269,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo a}<1-5>"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 270,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ a{$(b})}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 271,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "`{foo bar}`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$({foo bar})\n"
+  },
+  {
+    "index": 272,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo {a>f}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 273,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ local a b=c }"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 274,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ local a}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 275,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "x=a}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "x=a}\n"
+  },
+  {
+    "index": 276,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ x=a} }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 277,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ local a=b}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 278,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "for i in a}; do true; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "for i in a}; do true; done\n"
+  },
+  {
+    "index": 279,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in a}) true ;; esac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "case i in a}) true ;; esac\n"
+  },
+  {
+    "index": 280,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in a) {foo};; esac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "case i in a) {foo} ;; esac\n"
+  },
+  {
+    "index": 281,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo a=b}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: reached EOF without matching `{` with `}`",
+    "posix_expect": "err",
+    "posix_err": "1:1: reached EOF without matching `{` with `}`"
+  },
+  {
+    "index": 282,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ x[1]=a} }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 283,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ x[1]=a}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 284,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ local a=b} }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 285,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ let x=1}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 286,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ [[ a ]]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 287,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo <<EOF}\nbar\nEOF"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 288,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo; } always { bar; }",
+      "{ foo; } always\n{ bar; }",
+      "{ foo; } always ; ;\n{ bar; }"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:10: `always` blocks are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:10: `always` blocks are a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 289,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo} always {bar}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 290,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{\n\tfoo\n} always {\n\tbar\n}",
+      "{\nfoo\n} always {\nbar\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 291,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ } always { }",
+      "{} always {}",
+      "{ } always\n{ }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 292,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{ foo; } always { bar; } >a | baz"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 293,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "( )"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: `(` must be followed by a statement list",
+    "posix_expect": "err",
+    "posix_err": "1:1: `(` must be followed by a statement list"
+  },
+  {
+    "index": 294,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if; then; fi"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: `if` must be followed by a statement list",
+    "posix_expect": "err",
+    "posix_err": "1:1: `if` must be followed by a statement list"
+  },
+  {
+    "index": 295,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if foo; then; fi"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:9: `then` must be followed by a statement list",
+    "posix_expect": "err",
+    "posix_err": "1:9: `then` must be followed by a statement list"
+  },
+  {
+    "index": 296,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while; do exit; done",
+      "while\ndo exit\ndone"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:1: `while` must be followed by a statement list",
+    "posix_expect": "err",
+    "posix_err": "1:1: `while` must be followed by a statement list"
+  },
+  {
+    "index": 297,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while false; do; done"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:14: `do` must be followed by a statement list",
+    "posix_expect": "err",
+    "posix_err": "1:14: `do` must be followed by a statement list"
+  },
+  {
+    "index": 298,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$({ foo; })"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$({ foo; })\n"
+  },
+  {
+    "index": 299,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$( (echo foo bar) )",
+      "$( (echo foo bar))",
+      "`(echo foo bar)`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$( (echo foo bar) )\n"
+  },
+  {
+    "index": 300,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$()"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$()\n"
+  },
+  {
+    "index": 301,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(\n\t(a)\n\tb\n)",
+      "$( (a); b)",
+      "`(a); b`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\t(a)\n\tb\n)\n"
+  },
+  {
+    "index": 302,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(echo \\')",
+      "`echo \\\\'`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(echo \\')\n"
+  },
+  {
+    "index": 303,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(echo \\\\)",
+      "`echo \\\\\\\\`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(echo \\\\)\n"
+  },
+  {
+    "index": 304,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(echo '\\' 'a\\b' \"\\\\\" \"a\\a\")",
+      "`echo '\\' 'a\\\\b' \"\\\\\\\\\" \"a\\a\"`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(echo '\\' 'a\\b' \"\\\\\" \"a\\a\")\n"
+  },
+  {
+    "index": 305,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(echo $(x))",
+      "`echo \\`x\\``"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(echo $(x))\n"
+  },
+  {
+    "index": 306,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$($(foo bar))",
+      "`\\`foo bar\\``"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$($(foo bar))\n"
+  },
+  {
+    "index": 307,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$(echo \"foobar\")\"",
+      "\"`echo \\\"foobar\\\"`\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$(echo \"foobar\")\"\n"
+  },
+  {
+    "index": 308,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$(echo '\"')\"",
+      "\"`echo '\\\"'`\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$(echo '\"')\"\n"
+  },
+  {
+    "index": 309,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$( (a) | b)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$( (a) | b)\n"
+  },
+  {
+    "index": 310,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$( (foo) )\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$( (foo) )\"\n"
+  },
+  {
+    "index": 311,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"foo\\\nbar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"foo\\\nbar\"\n"
+  },
+  {
+    "index": 312,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "'foo\\\nbar'",
+      "'foo\\\r\nbar'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "'foo\\\nbar'\n"
+  },
+  {
+    "index": 313,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$({ echo; })",
+      "`{ echo; }`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$({ echo; })\n"
+  },
+  {
+    "index": 314,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{foo}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{foo}\n"
+  },
+  {
+    "index": 315,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "{\"foo\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "{\"foo\"\n"
+  },
+  {
+    "index": 316,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\"bar\"",
+      "fo\\\no\"bar\"",
+      "fo\\\r\no\"bar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\"bar\"\n"
+  },
+  {
+    "index": 317,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "!foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "!foo\n"
+  },
+  {
+    "index": 318,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo bar)",
+      "`foo bar`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo bar)\n"
+  },
+  {
+    "index": 319,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo | bar)",
+      "`foo | bar`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo | bar)\n"
+  },
+  {
+    "index": 320,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo | >f)",
+      "`foo | >f`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo | >f)\n"
+  },
+  {
+    "index": 321,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo $(b1 b2))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo $(b1 b2))\n"
+  },
+  {
+    "index": 322,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$(foo \"bar\")\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$(foo \"bar\")\"\n"
+  },
+  {
+    "index": 323,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo)",
+      "`fo\\\no`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo)\n"
+  },
+  {
+    "index": 324,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo $(bar)",
+      "foo `bar`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo $(bar)\n"
+  },
+  {
+    "index": 325,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo 'bar')",
+      "`foo 'bar'`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo 'bar')\n"
+  },
+  {
+    "index": 326,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo \"bar\")",
+      "`foo \"bar\"`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo \"bar\")\n"
+  },
+  {
+    "index": 327,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$(foo \"bar\")\"",
+      "\"`foo \"bar\"`\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$(foo \"bar\")\"\n"
+  },
+  {
+    "index": 328,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${ foo;}",
+      "${\nfoo; }",
+      "${\n\tfoo; }",
+      "${\tfoo;}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `${ stmts;}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "${ foo;}\n"
+  },
+  {
+    "index": 329,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${\n\tfoo\n\tbar\n}",
+      "${ foo; bar;}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${\n\tfoo\n\tbar\n}\n"
+  },
+  {
+    "index": 330,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${|foo;}",
+      "${| foo; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `${|stmts;}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "${|foo;}\n"
+  },
+  {
+    "index": 331,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${|\n\tfoo\n\tbar\n}",
+      "${|foo; bar;}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${|\n\tfoo\n\tbar\n}\n"
+  },
+  {
+    "index": 332,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"${ foo;}\"",
+      "\"${ foo; }\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:2: `${ stmts;}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "\"${ foo;}\"\n"
+  },
+  {
+    "index": 333,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"${|foo;}\"",
+      "\"${| foo; }\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:2: `${|stmts;}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "\"${|foo;}\"\n"
+  },
+  {
+    "index": 334,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${ foo;}bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `${ stmts;}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "${ foo;}bar\n"
+  },
+  {
+    "index": 335,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$foo\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$foo\"\n"
+  },
+  {
+    "index": 336,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"#foo\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"#foo\"\n"
+  },
+  {
+    "index": 337,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$2foo $3[bar] \"ba$4z\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$2foo $3[bar] \"ba$4z\"\n"
+  },
+  {
+    "index": 338,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$@a $*a $#a $$a $?a $!a $-a $0a $30a $_a"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$@a $*a $#a $$a $?a $!a $-a $0a $30a $_a\n"
+  },
+  {
+    "index": 339,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$!\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$!\"\n"
+  },
+  {
+    "index": 340,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$#\" $#\"$foo\" $#"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$#\" $#\"$foo\" $#\n"
+  },
+  {
+    "index": 341,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$+\" $+\"$foo\" $+"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$+\" $+\"$foo\" $+\n"
+  },
+  {
+    "index": 342,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$%\" $%\"$foo\" $%foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$%\" $%\"$foo\" $%foo\n"
+  },
+  {
+    "index": 343,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$=\"$foo\" $~\"$foo\" $^\"$foo\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$=\"$foo\" $~\"$foo\" $^\"$foo\"\n"
+  },
+  {
+    "index": 344,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$",
+      "$ #"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$\n"
+  },
+  {
+    "index": 345,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${@} ${*} ${#} ${$} ${?} ${!} ${0} ${29} ${-}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${@} ${*} ${#} ${$} ${?} ${!} ${0} ${29} ${-}\n"
+  },
+  {
+    "index": 346,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${#$} ${#@} ${#*} ${##}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${#$} ${#@} ${#*} ${##}\n"
+  },
+  {
+    "index": 347,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo}\n"
+  },
+  {
+    "index": 348,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:3: invalid parameter name",
+    "posix_expect": "err",
+    "posix_err": "1:3: invalid parameter name"
+  },
+  {
+    "index": 349,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo}\"bar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo}\"bar\"\n"
+  },
+  {
+    "index": 350,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$a/b $a-b $a:b $a}b $a]b $a.b $a,b $a*b $a_b $a2b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$a/b $a-b $a:b $a}b $a]b $a.b $a,b $a*b $a_b $a2b\n"
+  },
+  {
+    "index": 351,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$aàb $àb $,b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$aàb $àb $,b\n"
+  },
+  {
+    "index": 352,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$à",
+      "$\\\nà",
+      "$\\\r\nà"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$à\n"
+  },
+  {
+    "index": 353,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foobar",
+      "$foo\\\nbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$foobar\n"
+  },
+  {
+    "index": 354,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foo\\bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$foo\\bar\n"
+  },
+  {
+    "index": 355,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo -e \"$foo\\nbar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo -e \"$foo\\nbar\"\n"
+  },
+  {
+    "index": 356,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo-bar}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo-bar}\n"
+  },
+  {
+    "index": 357,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo+}\"bar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo+}\"bar\"\n"
+  },
+  {
+    "index": 358,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:=<\"bar\"}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo:=<\"bar\"}\n"
+  },
+  {
+    "index": 359,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:=b${c}$(d)}",
+      "${foo:=b${c}`d`}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo:=b${c}$(d)}\n"
+  },
+  {
+    "index": 360,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo?\"${bar}\"}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo?\"${bar}\"}\n"
+  },
+  {
+    "index": 361,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:?bar1 bar2}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo:?bar1 bar2}\n"
+  },
+  {
+    "index": 362,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a:+b}${a:-b}${a=b}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${a:+b}${a:-b}${a=b}\n"
+  },
+  {
+    "index": 363,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${3:-'$x'}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${3:-'$x'}\n"
+  },
+  {
+    "index": 364,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${@:-$x}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${@:-$x}\n"
+  },
+  {
+    "index": 365,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${var#*'=\"'}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${var#*'=\"'}\n"
+  },
+  {
+    "index": 366,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${var/'a'/b'c'd}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${var/'a'/b'c'd}\n"
+  },
+  {
+    "index": 367,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo%bar}${foo%%bar*}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo%bar}${foo%%bar*}\n"
+  },
+  {
+    "index": 368,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${3#bar}${-##bar*}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${3#bar}${-##bar*}\n"
+  },
+  {
+    "index": 369,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo%?}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo%?}\n"
+  },
+  {
+    "index": 370,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo=force_expansion\necho ${foo:#bar}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "2:11: ${name:#arg} is a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "2:11: ${name:#arg} is a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 371,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo=force_expansion\necho ${foo:|bar}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "2:11: ${name:|arg} is a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "2:11: ${name:|arg} is a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 372,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo=force_expansion\necho ${foo:*bar}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "2:11: ${name:*arg} is a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "2:11: ${name:*arg} is a zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 373,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[1]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: arrays are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${foo[1]}\n"
+  },
+  {
+    "index": 374,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[ 1 ]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[1]}\n"
+  },
+  {
+    "index": 375,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[ 1 ]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 376,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foo[1]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 377,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a$foo[1]b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a$foo[1]b\n"
+  },
+  {
+    "index": 378,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"a$foo[1]b\""
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 379,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[1,3]}",
+      "${foo[ 1 , 3 ]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: arrays are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${foo[1,3]}\n"
+  },
+  {
+    "index": 380,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[1,3]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 381,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[ 1 , 3 ]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 382,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${var[1][2]}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:9: multiple subscripts are a zsh feature; tried parsing as bash",
+    "posix_expect": "err",
+    "posix_err": "1:6: arrays are a bash/mksh/zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 383,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${var[(r)f*][1,2][-1]:-x}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 384,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${var[1][2]:u}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 385,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a:(1):(2)}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:4: slicing is a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${a:(1):(2)}\n"
+  },
+  {
+    "index": 386,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${args[cmd,#]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:7: arrays are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${args[cmd,#]}\n"
+  },
+  {
+    "index": 387,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[1,-1]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: arrays are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${foo[1,-1]}\n"
+  },
+  {
+    "index": 388,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${@[-1]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 389,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${*[-1]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 390,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foo[1,3]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 391,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${signals[(i)QUIT]}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:11: subscript flags are a zsh feature; tried parsing as bash",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 392,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${ZSH_VERSION[(s:.:w)2]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 393,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foo[(r)pattern]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 394,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${array[(i)]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 395,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${array[(i)--]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 396,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${array[(R)/*]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 397,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${array[(i)&]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 398,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[(r)ab,(r)cd]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 399,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[(n:2:)4]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 400,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[(1+1)*2]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 401,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[(1+1)*$x]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 402,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[a\\\nb]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 403,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[(e)*]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 404,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[-1]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[-1]}\n"
+  },
+  {
+    "index": 405,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[i + 1]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 406,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[foo-bar]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 407,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$foo[foo-bar]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 408,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[foo:bar]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 409,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[foo bar]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 410,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[x?y!z]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 411,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[a\\]b]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 412,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[a[b]c]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 413,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[\"k\"]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 414,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[$k-1]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 415,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[${k}-1]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 416,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[$(cmd)-x]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 417,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[$bar[1]]}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 418,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((foo[foo-bar]))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 419,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[@]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[@]}\n"
+  },
+  {
+    "index": 420,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[*]-etc}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[*]-etc}\n"
+  },
+  {
+    "index": 421,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[bar]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[bar]}\n"
+  },
+  {
+    "index": 422,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[$bar]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[$bar]}\n"
+  },
+  {
+    "index": 423,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo[${bar}]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo[${bar}]}\n"
+  },
+  {
+    "index": 424,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:1}",
+      "${foo: 1 }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: slicing is a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${foo:1}\n"
+  },
+  {
+    "index": 425,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:1:2}",
+      "${foo: 1 : 2 }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo:1:2}\n"
+  },
+  {
+    "index": 426,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:a:b}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo:a:b}\n"
+  },
+  {
+    "index": 427,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:1:-2}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo:1:-2}\n"
+  },
+  {
+    "index": 428,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo::+3}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo::+3}\n"
+  },
+  {
+    "index": 429,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo: -1}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo: -1}\n"
+  },
+  {
+    "index": 430,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo: +2+3}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo: +2+3}\n"
+  },
+  {
+    "index": 431,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:a?1:2:3}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo:a?1:2:3}\n"
+  },
+  {
+    "index": 432,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo/a/b}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:6: search and replace is a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "${foo/a/b}\n"
+  },
+  {
+    "index": 433,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo/ /\t}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo/ /\t}\n"
+  },
+  {
+    "index": 434,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo/[/]-}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo/[/]-}\n"
+  },
+  {
+    "index": 435,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo/bar/b/a/r}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo/bar/b/a/r}\n"
+  },
+  {
+    "index": 436,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo/$a/$'\\''}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo/$a/$'\\''}\n"
+  },
+  {
+    "index": 437,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo//b1/b2}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo//b1/b2}\n"
+  },
+  {
+    "index": 438,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo///}",
+      "${foo//}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo///}\n"
+  },
+  {
+    "index": 439,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo/-//}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo/-//}\n"
+  },
+  {
+    "index": 440,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo//#/}",
+      "${foo//#}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo//#/}\n"
+  },
+  {
+    "index": 441,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo//[42]/}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo//[42]/}\n"
+  },
+  {
+    "index": 442,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a^b} ${a^^b} ${a,b} ${a,,b}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${a^b} ${a^^b} ${a,b} ${a,,b}\n"
+  },
+  {
+    "index": 443,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a@E} ${b@a} ${@@Q} ${!ref@P}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${a@E} ${b@a} ${@@Q} ${!ref@P}\n"
+  },
+  {
+    "index": 444,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a@K} ${b@k}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${a@K} ${b@k}\n"
+  },
+  {
+    "index": 445,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${a@Q} ${b@#}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 446,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${#foo}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${#foo}\n"
+  },
+  {
+    "index": 447,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${%foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 448,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${!foo} ${!bar[@]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `${!foo}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "${!foo} ${!bar[@]}\n"
+  },
+  {
+    "index": 449,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${!foo*} ${!bar@}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `${!foo}` is a bash/mksh feature; tried parsing as posix",
+    "canonical": "${!foo*} ${!bar@}\n"
+  },
+  {
+    "index": 450,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${#?}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${#?}\n"
+  },
+  {
+    "index": 451,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${#-foo} ${#?bar}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${#-foo} ${#?bar}\n"
+  },
+  {
+    "index": 452,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"${foo}\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"${foo}\"\n"
+  },
+  {
+    "index": 453,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"(foo)\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"(foo)\"\n"
+  },
+  {
+    "index": 454,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"${foo}>\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"${foo}>\"\n"
+  },
+  {
+    "index": 455,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$(foo)\"",
+      "\"`foo`\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$(foo)\"\n"
+  },
+  {
+    "index": 456,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$(foo bar)\"",
+      "\"$(foo  bar)\"",
+      "\"`foo bar`\"",
+      "\"`foo  bar`\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$(foo bar)\"\n"
+  },
+  {
+    "index": 457,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "'${foo}'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "'${foo}'\n"
+  },
+  {
+    "index": 458,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((1))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((1))\n"
+  },
+  {
+    "index": 459,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((1 + 3))",
+      "$((1+3))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((1 + 3))\n"
+  },
+  {
+    "index": 460,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$((foo))\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$((foo))\"\n"
+  },
+  {
+    "index": 461,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a)) b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a)) b\n"
+  },
+  {
+    "index": 462,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((arr[0]++))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$((arr[0]++))\n"
+  },
+  {
+    "index": 463,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((++arr[0]))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$((++arr[0]))\n"
+  },
+  {
+    "index": 464,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((${a:-1}))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$((${a:-1}))\n"
+  },
+  {
+    "index": 465,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((5 * 2 - 1))",
+      "$((5*2-1))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((5 * 2 - 1))\n"
+  },
+  {
+    "index": 466,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((i | 13))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((i | 13))\n"
+  },
+  {
+    "index": 467,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(((a) + ((b))))",
+      "$((\n(a) + \n(\n(b)\n)\n))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(((a) + ((b))))\n"
+  },
+  {
+    "index": 468,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((3 % 7))",
+      "$((3\n% 7))",
+      "$((3\\\n % 7))",
+      "$((3\\\r\n % 7))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((3 % 7))\n"
+  },
+  {
+    "index": 469,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"$((1 / 3))\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"$((1 / 3))\"\n"
+  },
+  {
+    "index": 470,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((2 ** 10))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((2 ** 10))\n"
+  },
+  {
+    "index": 471,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(((1) ^ 3))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(((1) ^ 3))\n"
+  },
+  {
+    "index": 472,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((1 >> (3 << 2)))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((1 >> (3 << 2)))\n"
+  },
+  {
+    "index": 473,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((-(1)))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((-(1)))\n"
+  },
+  {
+    "index": 474,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((i++))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((i++))\n"
+  },
+  {
+    "index": 475,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((--i))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((--i))\n"
+  },
+  {
+    "index": 476,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((! i))",
+      "$((!i))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((! i))\n"
+  },
+  {
+    "index": 477,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((~i))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((~i))\n"
+  },
+  {
+    "index": 478,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((-! +i))",
+      "$((-!+i))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((-! +i))\n"
+  },
+  {
+    "index": 479,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((! ! i))",
+      "$((!!i))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((! ! i))\n"
+  },
+  {
+    "index": 480,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((~~i))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((~~i))\n"
+  },
+  {
+    "index": 481,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((1 < 3))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((1 < 3))\n"
+  },
+  {
+    "index": 482,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((i = 2))",
+      "$((i=2))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((i = 2))\n"
+  },
+  {
+    "index": 483,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((a[i] = 4))",
+      "((a[i]=4))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "((a[i] = 4))\n"
+  },
+  {
+    "index": 484,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a += 2, b -= 3))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a += 2, b -= 3))\n"
+  },
+  {
+    "index": 485,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a >>= 2, b <<= 3))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a >>= 2, b <<= 3))\n"
+  },
+  {
+    "index": 486,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a ^^ 2))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 487,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a ^^= 2, b **= 3))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 488,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a &&= 2, b ||= 3))"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 489,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a == b && c > d))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a == b && c > d))\n"
+  },
+  {
+    "index": 490,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a != b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a != b))\n"
+  },
+  {
+    "index": 491,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a &= b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a &= b))\n"
+  },
+  {
+    "index": 492,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a |= b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a |= b))\n"
+  },
+  {
+    "index": 493,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a %= b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a %= b))\n"
+  },
+  {
+    "index": 494,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a /= b))",
+      "$((a/=b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a /= b))\n"
+  },
+  {
+    "index": 495,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a ^= b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a ^= b))\n"
+  },
+  {
+    "index": 496,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((i *= 3))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((i *= 3))\n"
+  },
+  {
+    "index": 497,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((2 >= 10))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((2 >= 10))\n"
+  },
+  {
+    "index": 498,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((foo ? b1 : b2))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((foo ? b1 : b2))\n"
+  },
+  {
+    "index": 499,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a <= (1 || 2)))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a <= (1 || 2)))\n"
+  },
+  {
+    "index": 500,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo$",
+      "foo$\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo$\n"
+  },
+  {
+    "index": 501,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo$",
+      "foo$\\\n",
+      "foo$\\\r\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo$\n"
+  },
+  {
+    "index": 502,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$''"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$''\n"
+  },
+  {
+    "index": 503,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$\"\"\n"
+  },
+  {
+    "index": 504,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$'foo'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$'foo'\n"
+  },
+  {
+    "index": 505,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$'f+oo${'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$'f+oo${'\n"
+  },
+  {
+    "index": 506,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$'foo bar`'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$'foo bar`'\n"
+  },
+  {
+    "index": 507,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$'a ${b} c'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$'a ${b} c'\n"
+  },
+  {
+    "index": 508,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"a ${b} c\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$\"a ${b} c\"\n"
+  },
+  {
+    "index": 509,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"a $b c\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"a $b c\"\n"
+  },
+  {
+    "index": 510,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"a $b c\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$\"a $b c\"\n"
+  },
+  {
+    "index": 511,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$'f\\'oo\n'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$'f\\'oo\n'\n"
+  },
+  {
+    "index": 512,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"foo\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$\"foo\"\n"
+  },
+  {
+    "index": 513,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"foo$\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$\"foo$\"\n"
+  },
+  {
+    "index": 514,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"foo bar\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$\"foo bar\"\n"
+  },
+  {
+    "index": 515,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$'f\\'oo'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$'f\\'oo'\n"
+  },
+  {
+    "index": 516,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$\"f\\\"oo\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "$\"f\\\"oo\"\n"
+  },
+  {
+    "index": 517,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"foo$\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"foo$\"\n"
+  },
+  {
+    "index": 518,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"foo$$\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"foo$$\"\n"
+  },
+  {
+    "index": 519,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"a $\\\"b\\\" c\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"a $\\\"b\\\" c\"\n"
+  },
+  {
+    "index": 520,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$(foo$)",
+      "`foo$`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(foo$)\n"
+  },
+  {
+    "index": 521,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo$bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo$bar\n"
+  },
+  {
+    "index": 522,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo$(bar)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo$(bar)\n"
+  },
+  {
+    "index": 523,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo${bar}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo${bar}\n"
+  },
+  {
+    "index": 524,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "'foo${bar'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "'foo${bar'\n"
+  },
+  {
+    "index": 525,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(foo)\nbar",
+      "(foo); bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "(foo)\nbar\n"
+  },
+  {
+    "index": 526,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\n(bar)",
+      "foo; (bar)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\n(bar)\n"
+  },
+  {
+    "index": 527,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo\n(bar)",
+      "foo; (bar)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo\n(bar)\n"
+  },
+  {
+    "index": 528,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case $i in 1) foo ;; 2 | 3*) bar ;; esac",
+      "case $i in 1) foo;; 2 | 3*) bar; esac",
+      "case $i in (1) foo;; 2 | 3*) bar;; esac",
+      "case $i\nin\n#etc\n1)\nfoo\n;;\n2 | 3*)\nbar\n;;\nesac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "case $i in 1) foo ;; 2 | 3*) bar ;; esac\n"
+  },
+  {
+    "index": 529,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in 1) a ;& 2) ;; esac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "case i in 1) a ;& 2) ;; esac\n"
+  },
+  {
+    "index": 530,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in 1) a ;; esac",
+      "case i { 1) a ;; }",
+      "case i {\n1) a ;;\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 531,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in 1) a ;;& 2) b ;; esac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "case i in 1) a ;;& 2) b ;; esac\n"
+  },
+  {
+    "index": 532,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in 1) a ;| 2) b ;; esac"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 533,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case $i in 1) cat <<EOF ;;\nfoo\nEOF\nesac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "case $i in 1) cat <<EOF ;;\nfoo\nEOF\nesac\n"
+  },
+  {
+    "index": 534,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case $a in (#i)n(o|)) foo ;; (#i)(y(es|)|)) bar ;; esac"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 535,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in (a|b)c) foo ;; (d)#) bar ;; (e)) baz ;; esac"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 536,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case i in (a)|b) foo ;; esac"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 537,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo | while read a; do b; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo | while read a; do b; done\n"
+  },
+  {
+    "index": 538,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "while read l; do foo || bar; done"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "while read l; do foo || bar; done\n"
+  },
+  {
+    "index": 539,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo if while"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo if while\n"
+  },
+  {
+    "index": 540,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo}if"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "${foo}if\n"
+  },
+  {
+    "index": 541,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$if'|'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$if'|'\n"
+  },
+  {
+    "index": 542,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then b=; fi",
+      "if a; then b=\nfi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then b=; fi\n"
+  },
+  {
+    "index": 543,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then >f; fi",
+      "if a; then >f\nfi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then >f; fi\n"
+  },
+  {
+    "index": 544,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "if a; then (a); fi",
+      "if a; then (a) fi"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "if a; then (a); fi\n"
+  },
+  {
+    "index": 545,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=b\nc=d",
+      "a=b; c=d"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a=b\nc=d\n"
+  },
+  {
+    "index": 546,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo && write | read"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo && write | read\n"
+  },
+  {
+    "index": 547,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "write | read && bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "write | read && bar\n"
+  },
+  {
+    "index": 548,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo >f | bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo >f | bar\n"
+  },
+  {
+    "index": 549,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(foo) >f | bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "(foo) >f | bar\n"
+  },
+  {
+    "index": 550,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo | >f"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo | >f\n"
+  },
+  {
+    "index": 551,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:1: `[[ ]]` tests are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "[[ a ]]\n"
+  },
+  {
+    "index": 552,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo | [[ a ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:7: `[[ ]]` tests are a bash/mksh/zsh feature; tried parsing as posix",
+    "canonical": "foo | [[ a ]]\n"
+  },
+  {
+    "index": 553,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo [[ a ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo [[ a ]]\n"
+  },
+  {
+    "index": 554,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "]] a"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "err",
+    "posix_err": "1:1: `[[ ]]` tests are a bash/mksh/zsh feature; tried parsing as posix"
+  },
+  {
+    "index": 555,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "x=1 [[ a ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "x=1 [[ a ]]\n"
+  },
+  {
+    "index": 556,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      ">f [[ a ]]\n>f ]] a\n>f select x\n>f function foo"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 557,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      ">f }\n>f then\n>f elif\n>f else\n>f fi\n>f do\n>f done\n>f esac\n>f !"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": ">f }\n>f then\n>f elif\n>f else\n>f fi\n>f do\n>f done\n>f esac\n>f !\n"
+  },
+  {
+    "index": 558,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a ]]\nb"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a ]]\nb\n"
+  },
+  {
+    "index": 559,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a > b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a > b ]]\n"
+  },
+  {
+    "index": 560,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ 1 -nt 2 ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ 1 -nt 2 ]]\n"
+  },
+  {
+    "index": 561,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ 1 -eq 2 ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ 1 -eq 2 ]]\n"
+  },
+  {
+    "index": 562,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -1 -eq -1 ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -1 -eq -1 ]]\n"
+  },
+  {
+    "index": 563,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ +3 -eq 1+2 ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ +3 -eq 1+2 ]]\n"
+  },
+  {
+    "index": 564,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -R a ]]",
+      "[[\n-R a\n]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -R a ]]\n"
+  },
+  {
+    "index": 565,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -n $foo#bar ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -n $foo#bar ]]\n"
+  },
+  {
+    "index": 566,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ \"a\"#b == $(c)#d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ \"a\"#b == $(c)#d ]]\n"
+  },
+  {
+    "index": 567,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -n ./(../)#(.jj)(#qN/) ]]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 568,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a ||\n# c\nb ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a ||\n\n\tb ]]\n"
+  },
+  {
+    "index": 569,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a &&#c\nb ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a &&\n\tb ]]\n"
+  },
+  {
+    "index": 570,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[\n#c\na ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[\n\n\ta ]]\n"
+  },
+  {
+    "index": 571,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ (#c\na)#c\n]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ (\n\ta) ]]\n"
+  },
+  {
+    "index": 572,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a ||\n#c\nb ]] | x"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a ||\n\n\tb ]] | x\n"
+  },
+  {
+    "index": 573,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a <#c\nb ]]"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:6: `<` must be followed by a word",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 574,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ b ]]",
+      "[[ a =~ b ]];"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ b ]]\n"
+  },
+  {
+    "index": 575,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ \" foo \"$bar ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ \" foo \"$bar ]]\n"
+  },
+  {
+    "index": 576,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ foo\"bar\" ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ foo\"bar\" ]]\n"
+  },
+  {
+    "index": 577,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ [ab](c |d) ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ [ab](c |d) ]]\n"
+  },
+  {
+    "index": 578,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ ( ]]<>;&) ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ ( ]]<>;&) ]]\n"
+  },
+  {
+    "index": 579,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ ($foo) ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ ($foo) ]]\n"
+  },
+  {
+    "index": 580,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ b\\ c|d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ b\\ c|d ]]\n"
+  },
+  {
+    "index": 581,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a == -n ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a == -n ]]\n"
+  },
+  {
+    "index": 582,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a == (b|c)* ]]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 583,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a == (#i)bar ]]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 584,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo (foo|bar).baz"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 585,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "ls (#i)*.mod"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 586,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo (y(es|)|\\()"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 587,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ -n ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ -n ]]\n"
+  },
+  {
+    "index": 588,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a =~ b$ || c =~ d$ ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a =~ b$ || c =~ d$ ]]\n"
+  },
+  {
+    "index": 589,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -n $a ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -n $a ]]\n"
+  },
+  {
+    "index": 590,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ ! $a < 'b' ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ ! $a < 'b' ]]\n"
+  },
+  {
+    "index": 591,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ ! -e $a ]]",
+      "[[ ! -a $a ]]",
+      "[[\n!\n-a $a\n]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ ! -e $a ]]\n"
+  },
+  {
+    "index": 592,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a && b ]]",
+      "[[\na &&\nb ]]",
+      "[[\n\na &&\n\nb ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a && b ]]\n"
+  },
+  {
+    "index": 593,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ (a && b) ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ (a && b) ]]\n"
+  },
+  {
+    "index": 594,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a && (b) ]]",
+      "[[ a &&\n(\nb) ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a && (b) ]]\n"
+  },
+  {
+    "index": 595,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ (a && b) || -f c ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ (a && b) || -f c ]]\n"
+  },
+  {
+    "index": 596,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -S a && -L b ]]",
+      "[[ -S a && -h b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -S a && -L b ]]\n"
+  },
+  {
+    "index": 597,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -k a && -N b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -k a && -N b ]]\n"
+  },
+  {
+    "index": 598,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -G a && -O b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -G a && -O b ]]\n"
+  },
+  {
+    "index": 599,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -d a && -c b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -d a && -c b ]]\n"
+  },
+  {
+    "index": 600,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -b a && -p b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -b a && -p b ]]\n"
+  },
+  {
+    "index": 601,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -g a && -u b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -g a && -u b ]]\n"
+  },
+  {
+    "index": 602,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -r a && -w b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -r a && -w b ]]\n"
+  },
+  {
+    "index": 603,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -x a && -s b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -x a && -s b ]]\n"
+  },
+  {
+    "index": 604,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -t a && -z b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -t a && -z b ]]\n"
+  },
+  {
+    "index": 605,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ -o a && -v b ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ -o a && -v b ]]\n"
+  },
+  {
+    "index": 606,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a -ot b && c -ef d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a -ot b && c -ef d ]]\n"
+  },
+  {
+    "index": 607,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a = b && c != d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a = b && c != d ]]\n"
+  },
+  {
+    "index": 608,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a -ne b && c -le d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a -ne b && c -le d ]]\n"
+  },
+  {
+    "index": 609,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ c -ge d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ c -ge d ]]\n"
+  },
+  {
+    "index": 610,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ a -lt b && c -gt d ]]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "[[ a -lt b && c -gt d ]]\n"
+  },
+  {
+    "index": 611,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "[[ 1.2 -gt 0.3 ]]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 612,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare -f func"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "declare -f func\n"
+  },
+  {
+    "index": 613,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(local bar)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "(local bar)\n"
+  },
+  {
+    "index": 614,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "local {a,b}_c=1"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "local {a,b}_c=1\n"
+  },
+  {
+    "index": 615,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "typeset"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "typeset\n"
+  },
+  {
+    "index": 616,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "export bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "export bar\n"
+  },
+  {
+    "index": 617,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "readonly -n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "readonly -n\n"
+  },
+  {
+    "index": 618,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "nameref bar="
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "nameref bar=\n"
+  },
+  {
+    "index": 619,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare -a +n -b$o foo=bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare -a +n -b$o foo=bar\n"
+  },
+  {
+    "index": 620,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare -a foo=(b1 $(b2))",
+      "declare -a foo=(b1 `b2`)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:16: the `declare` builtin is a bash feature; tried parsing as posix",
+    "canonical": "declare -a foo=(b1 $(b2))\n"
+  },
+  {
+    "index": 621,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "local -a foo=(b1)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "local -a foo=(b1)\n"
+  },
+  {
+    "index": 622,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=b local c"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a=b local c\n"
+  },
+  {
+    "index": 623,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "IFS=: local x=($(echo a:b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:15: the `local` builtin is a bash feature; tried parsing as posix",
+    "canonical": "IFS=: local x=($(echo a:b))\n"
+  },
+  {
+    "index": 624,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare -A foo=([a]=b)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare -A foo=([a]=b)\n"
+  },
+  {
+    "index": 625,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare foo[a]="
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare foo[a]=\n"
+  },
+  {
+    "index": 626,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare foo[*]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare foo[*]\n"
+  },
+  {
+    "index": 627,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare foo[\"x y\"]"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare foo[\"x y\"]\n"
+  },
+  {
+    "index": 628,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare foo['x y']"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare foo['x y']\n"
+  },
+  {
+    "index": 629,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo=([)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 630,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a && b=(c)\nd",
+      "a && b=(c); d"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a && b=(c)\nd\n"
+  },
+  {
+    "index": 631,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare -f $func >/dev/null"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare -f $func >/dev/null\n"
+  },
+  {
+    "index": 632,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "declare a\n{ x; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "declare a\n{ x; }\n"
+  },
+  {
+    "index": 633,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "eval a=b foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "eval a=b foo\n"
+  },
+  {
+    "index": 634,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time",
+      "time\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "time\n"
+  },
+  {
+    "index": 635,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time -p"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "time -p\n"
+  },
+  {
+    "index": 636,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time -a"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "time -a\n"
+  },
+  {
+    "index": 637,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time --"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "time --\n"
+  },
+  {
+    "index": 638,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time foo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "time foo\n"
+  },
+  {
+    "index": 639,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time { foo; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "time { foo; }\n"
+  },
+  {
+    "index": 640,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "time\nfoo"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "time\nfoo\n"
+  },
+  {
+    "index": 641,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc foo bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "coproc foo bar\n"
+  },
+  {
+    "index": 642,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc name { foo; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc name { foo; }\n"
+  },
+  {
+    "index": 643,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc $namevar { foo; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc $namevar { foo; }\n"
+  },
+  {
+    "index": 644,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc foo",
+      "coproc foo;"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc foo\n"
+  },
+  {
+    "index": 645,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc { foo; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc { foo; }\n"
+  },
+  {
+    "index": 646,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc (foo)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc (foo)\n"
+  },
+  {
+    "index": 647,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc name foo | bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc name foo | bar\n"
+  },
+  {
+    "index": 648,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "coproc $()",
+      "coproc ``"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "coproc $()\n"
+  },
+  {
+    "index": 649,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let i++"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "let i++\n"
+  },
+  {
+    "index": 650,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let a++ b++ c +d"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "let a++ b++ c +d\n"
+  },
+  {
+    "index": 651,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let ++i >/dev/null"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "let ++i >/dev/null\n"
+  },
+  {
+    "index": 652,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let a=(1 + 2) b=3+4",
+      "let a=(1+2) b=3+4"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "err",
+    "posix_err": "1:7: the `let` builtin is a bash feature; tried parsing as posix",
+    "canonical": "let a=(1 + 2) b=3+4\n"
+  },
+  {
+    "index": 653,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let a=$(echo 3)",
+      "let a=`echo 3`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "let a=$(echo 3)\n"
+  },
+  {
+    "index": 654,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "(foo-bar)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "(foo-bar)\n"
+  },
+  {
+    "index": 655,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let i++\nbar",
+      "let i++ \nbar",
+      "let i++; bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "let i++\nbar\n"
+  },
+  {
+    "index": 656,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let i++\nfoo=(bar)",
+      "let i++; foo=(bar)",
+      "let i++; foo=(bar)\n"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "let i++\nfoo=(bar)\n"
+  },
+  {
+    "index": 657,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "case a in b) let i++ ;; esac",
+      "case a in b) let i++;; esac"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "case a in b) let i++ ;; esac\n"
+  },
+  {
+    "index": 658,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a+=1"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a+=1\n"
+  },
+  {
+    "index": 659,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "b+=(2 3)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "b+=(2 3)\n"
+  },
+  {
+    "index": 660,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a[1]=(b c)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 661,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a[2]=b c[3]= d[x]+=e"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a[2]=b c[3]= d[x]+=e\n"
+  },
+  {
+    "index": 662,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a[foo-bar]=b"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 663,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "typeset -A a=([foo-bar]=b)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 664,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "*[i]=x"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "*[i]=x\n"
+  },
+  {
+    "index": 665,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "arr[0,1]=x"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 666,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "b[i]+=2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "b[i]+=2\n"
+  },
+  {
+    "index": 667,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "b[ i ]+=2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "b[i]+=2\n"
+  },
+  {
+    "index": 668,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$((a + \"b + $c\"))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$((a + \"b + $c\"))\n"
+  },
+  {
+    "index": 669,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "let 'i++'"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "let 'i++'\n"
+  },
+  {
+    "index": 670,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo ${a[\"x y\"]}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "echo ${a[\"x y\"]}\n"
+  },
+  {
+    "index": 671,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a[$\"x y\"]=b",
+      "a[ $\"x y\" ]=b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a[$\"x y\"]=b\n"
+  },
+  {
+    "index": 672,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "((a[\"x y\"] = b))",
+      "((a[\"x y\"]=b))"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "((a[\"x y\"] = b))\n"
+  },
+  {
+    "index": 673,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=([\"x y\"]=b)",
+      "a=( [ \"x y\" ]=b)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a=([\"x y\"]=b)\n"
+  },
+  {
+    "index": 674,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=([x]= [y]=)",
+      "a=(\n[x]=\n[y]=\n)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a=([x]= [y]=)\n"
+  },
+  {
+    "index": 675,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=(foo[0-9])"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a=(foo[0-9])\n"
+  },
+  {
+    "index": 676,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a=(\"foo\"[0-9])"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "a=(\"foo\"[0-9])\n"
+  },
+  {
+    "index": 677,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "a]b"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "a]b\n"
+  },
+  {
+    "index": 678,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo a[b c[de]f"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "echo a[b c[de]f\n"
+  },
+  {
+    "index": 679,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "<<EOF | b\nfoo\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "<<EOF | b\nfoo\nEOF\n"
+  },
+  {
+    "index": 680,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "<<EOF1 <<EOF2 | c && d\nEOF1\nEOF2"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "<<EOF1 <<EOF2 | c && d\nEOF1\nEOF2\n"
+  },
+  {
+    "index": 681,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "<<EOF && { bar; }\nhdoc\nEOF",
+      "<<EOF &&\nhdoc\nEOF\n{ bar; }"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "<<EOF && { bar; }\nhdoc\nEOF\n"
+  },
+  {
+    "index": 682,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "foo() {\n\t<<EOF && { bar; }\nhdoc\nEOF\n}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo() {\n\t<<EOF && { bar; }\nhdoc\nEOF\n}\n"
+  },
+  {
+    "index": 683,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"a$(\"\")\"",
+      "\"a`\"\"`\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"a$(\"\")\"\n"
+  },
+  {
+    "index": 684,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo ?(b)*(c)+(d)@(e)!(f)"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "echo ?(b)*(c)+(d)@(e)!(f)\n"
+  },
+  {
+    "index": 685,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo foo@(b*(c|d))bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "echo foo@(b*(c|d))bar\n"
+  },
+  {
+    "index": 686,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo $a@(b)$c?(d)$e*(f)$g+(h)$i!(j)$k"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "echo $a@(b)$c?(d)$e*(f)$g+(h)$i!(j)$k\n"
+  },
+  {
+    "index": 687,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "\"^$1[[:space:]]\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "\"^$1[[:space:]]\"\n"
+  },
+  {
+    "index": 688,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo *(.)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 689,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo **(/)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 690,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo *.txt(@)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 691,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo *(om[1,5])"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 692,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo /bin/sh(:t)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 693,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo .(:a)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 694,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo ~(:t)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 695,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo {go.mod,shfmt}(N*)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 696,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo $var(Nms-3)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 697,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo a(A) b(B)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 698,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo <->"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 699,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo <5-10>"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 700,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo foo<->.txt"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 701,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo <5->.*"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 702,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "echo <2-3"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 703,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "@test \"desc\" { body; }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 704,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "@test 'desc' {\n\tmultiple\n\tstatements\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 705,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${+foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 706,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$+foo $#bar"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 707,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${${foo#head}%tail}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 708,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${#\"${foo}\"}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 709,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${$(echo footail)%tail}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 710,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:u}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip",
+    "canonical": "${foo:u}\n"
+  },
+  {
+    "index": 711,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${foo:t5:h2:l}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 712,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$${foo}"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$${foo}\n"
+  },
+  {
+    "index": 713,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${=foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 714,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${~foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 715,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${^foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 716,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${==foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 717,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${~~foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 718,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${^^foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 719,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "$=foo $^bar $~baz"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 720,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${(o)=items}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 721,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${(aO)foo} ${(s/x/)foo}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 722,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${:-word}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:3: invalid parameter name",
+    "posix_expect": "err",
+    "posix_err": "1:3: invalid parameter name"
+  },
+  {
+    "index": 723,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${:+word}"
+    ],
+    "bash_expect": "err",
+    "bash_err": "1:3: invalid parameter name",
+    "posix_expect": "err",
+    "posix_err": "1:3: invalid parameter name"
+  },
+  {
+    "index": 724,
+    "group": "fileTests",
+    "keep_comments": false,
+    "inputs": [
+      "${(%):-%N}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 725,
+    "group": "fileTestsNoPrint",
+    "keep_comments": false,
+    "inputs": [
+      "$[foo]"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 726,
+    "group": "fileTestsNoPrint",
+    "keep_comments": false,
+    "inputs": [
+      "\"$[foo]\""
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "ok"
+  },
+  {
+    "index": 727,
+    "group": "fileTestsNoPrint",
+    "keep_comments": false,
+    "inputs": [
+      "\"$[1 + 3]\""
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 728,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "# foo\ncmd\n# bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "# foo\ncmd\n# bar\n"
+  },
+  {
+    "index": 729,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "foo # bar",
+      "foo \\\n# bar",
+      "foo \\\n\t# bar\n",
+      "foo \\\n\\\n# bar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo # bar\n"
+  },
+  {
+    "index": 730,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "foo #\\\nbar"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo #\\\nbar\n"
+  },
+  {
+    "index": 731,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "foo bar <<EOF # c\nbody\nEOF",
+      "foo <<EOF bar # c\nbody\nEOF",
+      "foo <<EOF \\\n\tbar \\\n\t# c\nbody\nEOF"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo bar <<EOF # c\nbody\nEOF\n"
+  },
+  {
+    "index": 732,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "foo &&\n\t# bar\n\tbaz",
+      "foo &&\n# bar\nbaz"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo &&\n\t# bar\n\tbaz\n"
+  },
+  {
+    "index": 733,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "foo # bar # baz"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "foo # bar # baz\n"
+  },
+  {
+    "index": 734,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "{ foo; } always { # c\n}",
+      "{ foo; } always # c\n{}",
+      "{ foo; } always # c\n{ }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 735,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "{ foo; } always { # c\n\tbar\n}",
+      "{ foo; } always # c\n{ bar; }"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 736,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "$(\n\t# foo\n)",
+      "`\n\t# foo\n`",
+      "`# foo\n`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "$(\n\t# foo\n)\n"
+  },
+  {
+    "index": 737,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "`# foo`",
+      "` # foo`"
+    ],
+    "bash_expect": "ok",
+    "posix_expect": "ok",
+    "canonical": "`# foo`\n"
+  },
+  {
+    "index": 738,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "if foo; then\n\t# bar\nfi"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 739,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "if foo; then\n\tbar\nelif baz; then\n\t# c\nelse\n\t# d\nfi"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 740,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "while foo; do\n\t# bar\ndone"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 741,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "for i; do\n\t# bar\ndone"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 742,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "{\n\t# foo\n}"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  },
+  {
+    "index": 743,
+    "group": "fileTestsKeepComments",
+    "keep_comments": true,
+    "inputs": [
+      "(\n\t# foo\n)"
+    ],
+    "bash_expect": "skip",
+    "posix_expect": "skip"
+  }
+]

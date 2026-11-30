@@ -1,0 +1,65 @@
+[
+  {
+    "index": 0,
+    "input": "foo{bar,baz}qux",
+    "split": true,
+    "expected_dump": "\"foo\"@1:1-1:4 {@1:4-1:13 [\"bar\"@1:5-1:8] [\"baz\"@1:9-1:12]} \"qux\"@1:13-1:16",
+    "expected_printed": "fooqux"
+  },
+  {
+    "index": 1,
+    "input": "{,a}",
+    "split": true,
+    "expected_dump": "{@1:1-1:5 [] [\"a\"@1:3-1:4]}",
+    "expected_printed": ""
+  },
+  {
+    "index": 2,
+    "input": "{a,}",
+    "split": true,
+    "expected_dump": "{@1:1-1:5 [\"a\"@1:2-1:3] []}",
+    "expected_printed": ""
+  },
+  {
+    "index": 3,
+    "input": "a{b,$x}c",
+    "split": true,
+    "expected_dump": "\"a\"@1:1-1:2 {@1:2-1:8 [\"b\"@1:3-1:4] [*syntax.ParamExp@1:5-1:7]} \"c\"@1:8-1:9",
+    "expected_printed": "ac"
+  },
+  {
+    "index": 4,
+    "input": "{1..3}",
+    "split": true,
+    "expected_dump": "{@1:1-1:7 [\"1\"@1:2-1:3] [\"3\"@1:5-1:6]}",
+    "expected_printed": ""
+  },
+  {
+    "index": 5,
+    "input": "{a,{b,c}}",
+    "split": true,
+    "expected_dump": "{@1:1-1:10 [\"a\"@1:2-1:3] [{@1:4-1:9 [\"b\"@1:5-1:6] [\"c\"@1:7-1:8]}]}",
+    "expected_printed": ""
+  },
+  {
+    "index": 6,
+    "input": "x{a,b}{c,d}",
+    "split": true,
+    "expected_dump": "\"x\"@1:1-1:2 {@1:2-1:7 [\"a\"@1:3-1:4] [\"b\"@1:5-1:6]} {@1:7-1:12 [\"c\"@1:8-1:9] [\"d\"@1:10-1:11]}",
+    "expected_printed": "x"
+  },
+  {
+    "index": 7,
+    "input": "'{'{a,b}",
+    "split": true,
+    "expected_dump": "*syntax.SglQuoted@1:1-1:4 {@1:4-1:9 [\"a\"@1:5-1:6] [\"b\"@1:7-1:8]}",
+    "expected_printed": "'{'"
+  },
+  {
+    "index": 8,
+    "input": "a\\\n{b,c}",
+    "split": true,
+    "expected_dump": "\"a\"@1:1-1:2 {@1:2-2:6 [\"b\"@1:3-1:4] [\"c\"@1:5-1:6]}",
+    "expected_printed": "a"
+  }
+]

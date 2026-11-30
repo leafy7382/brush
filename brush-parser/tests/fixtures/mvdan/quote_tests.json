@@ -1,0 +1,182 @@
+[
+  {
+    "index": 0,
+    "input": "",
+    "bash_expected": "''",
+    "bash_err": false,
+    "posix_expected": "''",
+    "posix_err": false
+  },
+  {
+    "index": 1,
+    "input": "foo",
+    "bash_expected": "foo",
+    "bash_err": false,
+    "posix_expected": "foo",
+    "posix_err": false
+  },
+  {
+    "index": 2,
+    "input": "if",
+    "bash_expected": "'if'",
+    "bash_err": false,
+    "posix_expected": "'if'",
+    "posix_err": false
+  },
+  {
+    "index": 3,
+    "input": "elif",
+    "bash_expected": "'elif'",
+    "bash_err": false,
+    "posix_expected": "'elif'",
+    "posix_err": false
+  },
+  {
+    "index": 4,
+    "input": "repeat",
+    "bash_expected": "repeat",
+    "bash_err": false,
+    "posix_expected": "repeat",
+    "posix_err": false
+  },
+  {
+    "index": 5,
+    "input": "end",
+    "bash_expected": "end",
+    "bash_err": false,
+    "posix_expected": "end",
+    "posix_err": false
+  },
+  {
+    "index": 6,
+    "input": "typeset",
+    "bash_expected": "typeset",
+    "bash_err": false,
+    "posix_expected": "typeset",
+    "posix_err": false
+  },
+  {
+    "index": 7,
+    "input": "a]b",
+    "bash_expected": "'a]b'",
+    "bash_err": false,
+    "posix_expected": "'a]b'",
+    "posix_err": false
+  },
+  {
+    "index": 8,
+    "input": "a}b",
+    "bash_expected": "'a}b'",
+    "bash_err": false,
+    "posix_expected": "'a}b'",
+    "posix_err": false
+  },
+  {
+    "index": 9,
+    "input": "\u0007",
+    "bash_expected": "$'\\a'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 10,
+    "input": "\b",
+    "bash_expected": "$'\\b'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 11,
+    "input": "\f",
+    "bash_expected": "$'\\f'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 12,
+    "input": "\n",
+    "bash_expected": "$'\\n'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 13,
+    "input": "\r",
+    "bash_expected": "$'\\r'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 14,
+    "input": "\t",
+    "bash_expected": "$'\\t'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 15,
+    "input": "\u000b",
+    "bash_expected": "$'\\v'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 16,
+    "input": "null\u0000",
+    "bash_expected": null,
+    "bash_err": true,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 17,
+    "input": "posix\u001b",
+    "bash_expected": "$'posix\\x1b'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 18,
+    "input": "posix\n",
+    "bash_expected": "$'posix\\n'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 19,
+    "input": "mksh16򆆙",
+    "bash_expected": "$'mksh16\\U00086199'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 20,
+    "input": "\u001b\u001caaa",
+    "bash_expected": "$'\\x1b\\x1caaa'",
+    "bash_err": false,
+    "posix_expected": null,
+    "posix_err": true
+  },
+  {
+    "index": 21,
+    "input": "\ufffd\u0000",
+    "input_bytes": [
+      255,
+      0
+    ],
+    "bash_expected": null,
+    "bash_err": true,
+    "posix_expected": null,
+    "posix_err": true
+  }
+]
